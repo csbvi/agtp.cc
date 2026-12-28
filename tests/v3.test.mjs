@@ -162,6 +162,6 @@ test('the site uses Ground Sans, Ground Mono, black, white and off-white only', 
   }
 });
 
-test('everything published for 2.1 keeps its exact bytes', () => {
-  for (const [path, digest] of Object.entries(load('tests/frozen-2.1.json'))) assert.equal(createHash('sha256').update(fs.readFileSync(path)).digest('hex'), digest, path);
+test('every published draft and 2.1 file keeps its exact bytes', () => {
+  for (const [path, digest] of Object.entries(load('tests/frozen.json'))) assert.equal(createHash('sha256').update(fs.readFileSync(path)).digest('hex'), digest, path);
 });

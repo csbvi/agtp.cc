@@ -16,7 +16,7 @@ version is **3.0, Editor's Draft, 28 December 2026**.
 | `reference/agtp.mjs` | A short implementation of every check in the specification. |
 | `tests/` | The tests, including a separate Python implementation in `independent_v3.py`. |
 | `2026/` | Dated drafts. They never change. |
-| `context/`, `json/`, `assets/fonts/`, `test-fixtures/` | Files that 2.1 published or was tested with. `tests/frozen-2.1.json` pins them. |
+| `context/`, `json/`, `assets/fonts/`, `test-fixtures/` | Files that 2.1 published or was tested with. `tests/frozen.json` pins them. |
 
 ## Building and testing
 
@@ -47,7 +47,18 @@ The keys that sign the examples come from published phrases. They are for tests 
 Change the date in `src/part01-head.html`, `reference/make-vectors.mjs`, `package.json` and the CI workflow, build, and
 add the new address to `sitemap.xml`. Never rewrite a draft that has been published.
 
+## Licence
+
+| What | Licence |
+| --- | --- |
+| The text and figures of AGTP 3.0: `src/*.html`, `src/*.svg`, `src/terms.json`, `index.html`, `v3/terms.html`, `2026/ED-agtp-3.0-*` | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) |
+| The schemas, context, examples, test vectors and code: the rest of `v3/`, `reference/`, `tests/`, `src/build.py`, `src/style.css` | [Apache 2.0](LICENSE) |
+
+Copyright 2024–2026 Newfoundation. JSON shown in the text is also available under Apache 2.0.
+
+Not covered: the AGTP name, the 2.1 files (`2026/ED-agtp-2.1-*`, `context/`, `json/`), the fonts, and the files in
+`test-fixtures/`, which keep the licences of their sources.
+
 ## Status
 
-This document is not a product of the W3C, the IETF or any project it refers to. Licence terms have not been published
-yet.
+This document is not a product of the W3C, the IETF or any project it refers to.

@@ -7,7 +7,7 @@ new draft, add a new dated path rather than rewriting an existing one.
 
 Usage:
   python3 src/build.py                                    rebuild https://agtp.cc/
-  python3 src/build.py --snapshot 2026/ED-agtp-3.0-20261228   also write that snapshot
+  python3 src/build.py --snapshot 2026/ED-agtp-3.0-20261228-editorial1   also write that snapshot
 
 Steps: concatenate parts, inline figures and the signed JSON examples, number sections and build the
 table of contents, number examples and figures, add non-normative notices,
@@ -175,7 +175,7 @@ def page(canonical, prefix, content, title=TITLE, description=DESCRIPTION):
 <meta property="og:description" content="{description}">
 <meta property="og:site_name" content="AGTP">
 <meta name="twitter:card" content="summary">
-<link rel="icon" type="image/png" href="{prefix}assets/favicon.png">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://ground.cx" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <style>
