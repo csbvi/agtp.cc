@@ -16,5 +16,7 @@
   "json/learning-signal.schema.json": "12b177fcf1ee726a4f67b852e746a24e6e9d4cb5c843a3a9d5db55bdfcaea3af",
   "json/observation-record.schema.json": "33f3600e062fb42591d82e0daf7aa8bc4db9a26a43fdffb16a95068dbb5a4368",
   "json/receipt.schema.json": "4862c97e9b7a21fd84aa4d084117af2ddaa92c9420a78624747c11d4e34fd988",
-  "json/space-manifest.schema.json": "86696847514ac01d73c67f9a5ad1a6c3b1d086d94100d328bd69f155e0efc2ba"
+  "json/space-manifest.schema.json": "86696847514ac01d73c67f9a5ad1a6c3b1d086d94100d328bd69f155e0efc2ba",
+  "2026/ED-agtp-3.0-20261228/index.html": "35f281d16c202418d26709f86a6b79b0564335aa55fbf9177b2447ca3fc1818f",
+  "assets/favicon.png": "b8cfa2a6afae738a82976e4b05b7511cd3c9c7551669e7c08b6b9aca915a21f8"
 }
