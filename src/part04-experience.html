@@ -1,0 +1,74 @@
+<section id="experience">
+<h2>Experience</h2>
+<p>An experience records one run of one subject. It states facts and MUST NOT contain a judgment of quality.</p>
+
+<section id="experience-members">
+<h3>Members</h3>
+<div class="table-wrap"><table class="props">
+<caption>Members of <code>credentialSubject</code> in an Experience</caption>
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Yes</td><td>The subject: the agent or resource that acted.</td></tr>
+<tr><td><code>relation</code></td><td>Yes</td><td>The recorder's relation to the subject.</td></tr>
+<tr><td><code>parts</code></td><td>Yes</td><td>What went in, what happened and what came out.</td></tr>
+<tr><td><code>release</code></td><td>No</td><td>Which version acted: <code>version</code>, <code>digest</code> or both. RECOMMENDED, because an agent can change its model overnight and keep its name.</td></tr>
+<tr><td><code>task</code></td><td>No</td><td>A URI for the task, so that attempts by different agents can be compared.</td></tr>
+<tr><td><code>run</code></td><td>No</td><td>Keys that link to other systems' records of the same run.</td></tr>
+<tr><td><code>startedAt</code>, <code>endedAt</code></td><td>No</td><td>When the run took place, as the recorder saw it.</td></tr>
+<tr><td><code>learnedFrom</code></td><td>No</td><td>References to the signals and experiences the subject had learned from before this run.</td></tr>
+<tr><td><code>usage</code></td><td>No</td><td>Permission to learn (<a href="#usage">section 3.6</a>).</td></tr>
+</tbody></table></div>
+<p>A recorder that is the subject, or acts for it, MUST set <code>relation</code> to <code>self</code>. Such a record proves what the agent claims it did, not that it did it. Recording by the environment, the client or a third party is stronger evidence.</p>
+</section>
+
+<section id="parts">
+<h3>Parts</h3>
+<p>Each part describes one body of bytes, such as a prompt, a log of steps or a file.</p>
+<div class="table-wrap"><table class="props">
+<caption>Members of a part</caption>
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>Yes</td><td>A short name, unique within the experience.</td></tr>
+<tr><td><code>role</code></td><td>Yes</td><td><code>input</code>, <code>output</code>, <code>trajectory</code> (the steps taken), <code>context</code>, <code>environment</code> or <code>other</code>.</td></tr>
+<tr><td><code>mediaType</code></td><td>Yes</td><td>The media type of the bytes.</td></tr>
+<tr><td><code>format</code></td><td>No</td><td>A URI for the exact format, when the media type is too general.</td></tr>
+<tr><td><code>access</code></td><td>Yes</td><td><code>public</code>, <code>request</code> (ask at <code>href</code>) or <code>none</code>.</td></tr>
+<tr><td><code>digest</code></td><td>If public</td><td>The digest of the bytes.</td></tr>
+<tr><td><code>commitment</code></td><td>If not public</td><td>A salted commitment to the bytes (<a href="#commitments">section 4.3</a>).</td></tr>
+<tr><td><code>href</code></td><td>Unless <code>none</code></td><td>Where to fetch the part or ask for it.</td></tr>
+</tbody></table></div>
+<p>A part carries either <code>digest</code> or <code>commitment</code>, never both. An experience SHOULD include the input and either the output or the trajectory, because a judgment without them teaches nothing. For trajectories, the Agent Trajectory Interchange Format [<cite><a class="bibref" href="#bib-atif">ATIF</a></cite>] is RECOMMENDED.</p>
+<div class="example" data-title="An experience recorded by an independent test harness"><!--JSON:v3/examples/experience.json--></div>
+</section>
+
+<section id="commitments">
+<h3>Commitments</h3>
+<p>The plain hash of a private text can give the text away. Anyone who can guess the content, such as a customer number or a short prompt, can confirm the guess. A part that is not public MUST therefore use a salted commitment:</p>
+<pre><code>commitment = SHA-256( "AGTP-PART-v1" || 0x00 || salt || SHA-256(bytes) )</code></pre>
+<p>The salt is 32 random bytes, fresh for every part. The label is ASCII and <code>||</code> joins bytes. The recorder MUST keep the salt secret, MUST NOT put it in the experience, and gives it only to those allowed to see the part. Whoever holds the bytes and the salt can check that they match.</p>
+<p>Because each part has its own salt, a recorder can reveal the output and keep the input private.</p>
+</section>
+
+<section id="access">
+<h3>Asking for a Part</h3>
+<p>When <code>access</code> is <code>request</code>, <code>href</code> is an HTTPS address that decides who may see the part. AGTP does not define how it decides. A successful answer MUST be a JSON object with <code>part</code> (the name), <code>salt</code> (64 hexadecimal digits) and <code>href</code> (where to fetch the bytes). The reader MUST check the bytes against the commitment before using them.</p>
+</section>
+
+<section id="run">
+<h3>Linking to a Run</h3>
+<p>The <code>run</code> object holds any of these keys. A producer copies them from the protocol in use and does not invent them.</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Key</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>trace</code></td><td>The 32-digit trace id from <code>traceparent</code> [<cite><a class="bibref" href="#bib-trace">TRACE-CONTEXT</a></cite>], as used by MCP and OpenTelemetry.</td></tr>
+<tr><td><code>a2aTask</code></td><td>The A2A task id.</td></tr>
+<tr><td><code>aguiThread</code>, <code>aguiRun</code></td><td>The AG-UI <code>threadId</code> and <code>runId</code>.</td></tr>
+</tbody></table></div>
+<p>Other keys MUST be absolute <code>https</code> URLs.</p>
+</section>
+
+<section id="lineage">
+<h3>Lineage</h3>
+<p><code>learnedFrom</code> closes the loop. It names what the subject had learned from, which lets a reader see whether a signal later helped, credit its author, and exclude it when testing for improvement. An agent that acts on particular signals SHOULD give their references to its recorder.</p>
+</section>
+</section>

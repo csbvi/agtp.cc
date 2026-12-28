@@ -1,0 +1,22 @@
+{
+  "type": "AGTPScore",
+  "space": "did:web:space.example",
+  "rules": "sha256:3283e06522a2f40b9fb7442515a66211eddec9e3fa9470445ff9ea0100efead5",
+  "rule": "https://agtp.cc/v3/terms#party-median-1",
+  "subject": "urn:air:solver.example:sql:agent",
+  "release": {
+    "version": "4.2.0",
+    "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+  },
+  "criterion": "https://space.example/criteria/accuracy",
+  "value": 0.9,
+  "low": 0.7,
+  "high": 1,
+  "parties": 3,
+  "minParties": 3,
+  "experiences": 2,
+  "missing": 0,
+  "window": "P90D",
+  "asOf": "2026-12-28T00:00:00Z",
+  "seq": 104
+}

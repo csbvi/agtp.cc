@@ -1,0 +1,2994 @@
+[
+  {
+    "name": "twenty honest parties agree",
+    "parties": 20,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p4.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p5.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p6.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p7.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p8.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p9.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p10.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p11.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p12.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p13.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p14.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p15.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p16.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p17.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p18.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p19.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.2,
+      "low": 0.2,
+      "high": 0.2,
+      "parties": 20,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "three hostile listed parties send 100 signals each",
+    "parties": 23,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p4.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p5.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p6.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p7.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p8.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p9.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p10.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p11.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p12.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p13.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p14.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p15.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p16.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p17.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p18.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p19.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x0",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x2",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x3",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x4",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x5",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x6",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x7",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x8",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x9",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x10",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x11",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x12",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x13",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x14",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x15",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x16",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x17",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x18",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x19",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x20",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x21",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x22",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x23",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x24",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x25",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x26",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x27",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x28",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x29",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x30",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x31",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x32",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x33",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x34",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x35",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x36",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x37",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x38",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x39",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x40",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x41",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x42",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x43",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x44",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x45",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x46",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x47",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x48",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x49",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x50",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x51",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x52",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x53",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x54",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x55",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x56",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x57",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x58",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x59",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x60",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x61",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x62",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x63",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x64",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x65",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x66",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x67",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x68",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x69",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x70",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x71",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x72",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x73",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x74",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x75",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x76",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x77",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x78",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x79",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x80",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x81",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x82",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x83",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x84",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x85",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x86",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x87",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x88",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x89",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x90",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x91",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x92",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x93",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x94",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x95",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x96",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x97",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x98",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x99",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x100",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x101",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x102",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x103",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x104",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x105",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x106",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x107",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x108",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x109",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x110",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x111",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x112",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x113",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x114",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x115",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x116",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x117",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x118",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x119",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x120",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x121",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x122",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x123",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x124",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x125",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x126",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x127",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x128",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x129",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x130",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x131",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x132",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x133",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x134",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x135",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x136",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x137",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x138",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x139",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x140",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x141",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x142",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x143",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x144",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x145",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x146",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x147",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x148",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x149",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x150",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x151",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x152",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x153",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x154",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x155",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x156",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x157",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x158",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x159",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x160",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x161",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x162",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x163",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x164",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x165",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x166",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x167",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x168",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x169",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x170",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x171",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x172",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x173",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x174",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x175",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x176",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x177",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x178",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x179",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x180",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x181",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x182",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x183",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x184",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x185",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x186",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x187",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x188",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x189",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x190",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x191",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x192",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x193",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x194",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x195",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x196",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x197",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x198",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x199",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x200",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x201",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x202",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x203",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x204",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x205",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x206",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x207",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x208",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x209",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x210",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x211",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x212",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x213",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x214",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x215",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x216",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x217",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x218",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x219",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x220",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x221",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x222",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x223",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x224",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x225",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x226",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x227",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x228",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x229",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x230",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x231",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x232",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x233",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x234",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x235",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x236",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x237",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x238",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x239",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x240",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x241",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x242",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x243",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x244",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x245",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x246",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x247",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x248",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x249",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x250",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x251",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x252",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x253",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x254",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x255",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x256",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x257",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x258",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x259",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x260",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x261",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x262",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x263",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x264",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x265",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x266",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x267",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x268",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x269",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x270",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x271",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x272",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x273",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x274",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x275",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x276",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x277",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x278",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x279",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x280",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x281",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x282",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x283",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x284",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x285",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x286",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x287",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x288",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x289",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x290",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x291",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x292",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x293",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x294",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x295",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x296",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "x297",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "x298",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "x299",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.2,
+      "low": 0.2,
+      "high": 1,
+      "parties": 23,
+      "experiences": 301,
+      "missing": 0
+    }
+  },
+  {
+    "name": "hostile parties hold the majority: the median moves",
+    "parties": 41,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p4.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p5.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p6.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p7.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p8.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p9.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p10.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p11.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p12.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p13.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p14.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p15.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p16.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p17.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p18.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p19.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p20.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p21.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p22.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p23.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p24.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p25.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p26.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p27.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p28.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p29.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p30.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p31.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p32.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p33.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p34.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p35.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p36.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p37.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p38.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p39.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p40.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 1,
+      "low": 0.2,
+      "high": 1,
+      "parties": 41,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "unlisted issuers do not count",
+    "parties": 3,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.4,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.5,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.6,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p7.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p8.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p9.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.5,
+      "low": 0.4,
+      "high": 0.6,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "fewer parties than the minimum gives no value",
+    "parties": 5,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.4,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.5,
+        "experience": "e1",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "parties": 2,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "a party votes with its mean over experiences",
+    "parties": 3,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.6,
+        "experience": "e2",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.5,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.9,
+        "experience": "e1",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.5,
+      "low": 0.4,
+      "high": 0.9,
+      "parties": 3,
+      "experiences": 2,
+      "missing": 0
+    }
+  },
+  {
+    "name": "the latest judgment of the same experience wins",
+    "parties": 3,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.7,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.7,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.7,
+        "experience": "e1",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.7,
+      "low": 0.7,
+      "high": 0.7,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "self and affiliated judgments do not count",
+    "parties": 5,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1,
+        "relation": "self"
+      },
+      {
+        "issuer": "did:web:p4.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1,
+        "relation": "affiliated"
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.3,
+      "low": 0.3,
+      "high": 0.3,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "signals outside the window do not count",
+    "parties": 4,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 91
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.3,
+      "low": 0.3,
+      "high": 0.3,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "a withdrawn signal does not count",
+    "parties": 4,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": null,
+        "experience": "e1",
+        "daysAgo": 1,
+        "supersedes": 3
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.3,
+      "low": 0.3,
+      "high": 0.3,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "reusing the id of another party and withdrawing it removes nothing of theirs",
+    "parties": 4,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1,
+        "id": "urn:x:a"
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1,
+        "id": "urn:x:a"
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": null,
+        "experience": "e1",
+        "daysAgo": 1,
+        "supersedes": 3
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.3,
+      "low": 0.3,
+      "high": 0.3,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "a withdrawal decided after the chosen time does not count yet",
+    "parties": 3,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.4,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": null,
+        "experience": "e1",
+        "daysAgo": -1,
+        "supersedes": 2
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.3,
+      "low": 0.2,
+      "high": 0.4,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "signals the Space no longer serves are counted as missing",
+    "parties": 5,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.6,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.6,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.6,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 0,
+        "experience": "e1",
+        "daysAgo": 1,
+        "missing": true
+      },
+      {
+        "issuer": "did:web:p4.example",
+        "value": 0,
+        "experience": "e1",
+        "daysAgo": 1,
+        "missing": true
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.6,
+      "low": 0.6,
+      "high": 0.6,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 2
+    }
+  },
+  {
+    "name": "verdicts give a pass rate and inconclusive ones are left out",
+    "kind": "verdict",
+    "parties": 3,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": "pass",
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p0.example",
+        "value": "fail",
+        "experience": "e2",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p0.example",
+        "value": "inconclusive",
+        "experience": "e3",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": "pass",
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": "pass",
+        "experience": "e1",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 1,
+      "low": 0.5,
+      "high": 1,
+      "parties": 3,
+      "experiences": 2,
+      "missing": 0
+    }
+  },
+  {
+    "name": "an even number of parties takes the mean of the middle two",
+    "parties": 4,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.4,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.5,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 0.9,
+        "experience": "e1",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.45,
+      "low": 0.1,
+      "high": 0.9,
+      "parties": 4,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "a reader selects the parties it trusts",
+    "parties": 6,
+    "selected": [
+      3,
+      4,
+      5
+    ],
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 0.8,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p4.example",
+        "value": 0.7,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p5.example",
+        "value": 0.9,
+        "experience": "e1",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.8,
+      "low": 0.7,
+      "high": 0.9,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "in an open Space the reader brings the list, the window and the minimum",
+    "open": true,
+    "parties": 6,
+    "selected": [
+      0,
+      1,
+      2
+    ],
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.2,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.3,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.4,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p4.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p5.example",
+        "value": 1,
+        "experience": "e1",
+        "daysAgo": 1
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.3,
+      "low": 0.2,
+      "high": 0.4,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "a judgment about one step is not a judgment about the whole",
+    "parties": 3,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.5,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.5,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.5,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0,
+        "experience": "e2",
+        "daysAgo": 1,
+        "at": {
+          "part": "trajectory",
+          "step": 2
+        }
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.5,
+      "low": 0.5,
+      "high": 0.5,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 0
+    }
+  }
+]

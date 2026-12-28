@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agtp.cc/v3/common.schema.json",
+  "title": "AGTP 3.0 shared definitions",
+  "$defs": {
+    "did": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:.+"
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:.+"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "days": {
+      "type": "string",
+      "pattern": "^P[1-9][0-9]{0,4}D$"
+    },
+    "relation": {
+      "enum": [
+        "self",
+        "affiliated",
+        "counterparty",
+        "independent"
+      ]
+    },
+    "ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        },
+        "digest": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/digest"
+        },
+        "href": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        }
+      },
+      "required": [
+        "id",
+        "digest"
+      ],
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false
+    },
+    "release": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/digest"
+        }
+      },
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "training": {
+          "enum": [
+            "allowed",
+            "disallowed"
+          ]
+        },
+        "terms": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        }
+      },
+      "required": [
+        "training"
+      ],
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false
+    },
+    "run": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "trace": {
+          "type": "string",
+          "pattern": "^(?!0{32})[0-9a-f]{32}$"
+        },
+        "a2aTask": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aguiThread": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aguiRun": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false
+    },
+    "part": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,63}$"
+        },
+        "role": {
+          "enum": [
+            "input",
+            "output",
+            "trajectory",
+            "context",
+            "environment",
+            "other"
+          ]
+        },
+        "mediaType": {
+          "type": "string",
+          "pattern": "^[^/\\s]+/[^\\s]+$"
+        },
+        "format": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        },
+        "digest": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/digest"
+        },
+        "commitment": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/digest"
+        },
+        "href": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        },
+        "access": {
+          "enum": [
+            "public",
+            "request",
+            "none"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "mediaType",
+        "access"
+      ],
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "digest"
+          ]
+        },
+        {
+          "required": [
+            "commitment"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "access": {
+                "const": "public"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "digest",
+              "href"
+            ]
+          },
+          "else": {
+            "required": [
+              "commitment"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "access": {
+                "const": "request"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "href"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "access": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "href"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "context": {
+      "type": "array",
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": "https://www.w3.org/ns/credentials/v2"
+        },
+        {
+          "const": "https://agtp.cc/v3/context.jsonld"
+        }
+      ],
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "proofEntry": {
+      "type": "object",
+      "required": [
+        "type",
+        "cryptosuite"
+      ],
+      "properties": {
+        "type": {
+          "const": "DataIntegrityProof"
+        },
+        "cryptosuite": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "cryptosuite": {
+            "const": "eddsa-jcs-2022"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "@context",
+          "verificationMethod",
+          "proofPurpose",
+          "proofValue"
+        ],
+        "properties": {
+          "created": {
+            "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/time"
+          },
+          "verificationMethod": {
+            "type": "string",
+            "pattern": "^did:[^#]+#.+"
+          },
+          "proofPurpose": {
+            "const": "assertionMethod"
+          },
+          "proofValue": {
+            "type": "string",
+            "pattern": "^z[1-9A-HJ-NP-Za-km-z]+$"
+          }
+        }
+      }
+    },
+    "proof": {
+      "oneOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/proofEntry"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "cryptosuite": {
+                  "const": "eddsa-jcs-2022"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/proofEntry"
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "cryptosuite": {
+                "const": "eddsa-jcs-2022"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "party": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        },
+        "issuers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/did"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "issuers"
+      ],
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,125 @@
+<section id="adapters" class="appendix">
+<h2>Connecting to Other Standards</h2>
+<p>Each adapter below says only where the shared keys go. An adapter can change without a new version of AGTP. Two metadata keys are used wherever a protocol has room for them: <code>cc.agtp/experience</code> and <code>cc.agtp/signal</code>. Each holds a reference as defined in <a href="#digests">section 3.3</a>.</p>
+
+<section id="adapter-mcp">
+<h3>MCP</h3>
+<p>For the Model Context Protocol, version 2026-07-28 [<cite><a class="bibref" href="#bib-mcp">MCP</a></cite>]. The recorder copies the trace id from <code>traceparent</code> in <code>_meta</code> into <code>run.trace</code>. A server or client that has recorded an experience MAY return its reference in the result's <code>_meta</code> under <code>cc.agtp/experience</code>. A tool is named by the <code>urn:air</code> name of its server.</p>
+</section>
+
+<section id="adapter-a2a">
+<h3>A2A</h3>
+<p>For the Agent2Agent protocol, version 1.0 [<cite><a class="bibref" href="#bib-a2a">A2A</a></cite>]. The task id goes into <code>run.a2aTask</code>. The two metadata keys can appear in the <code>metadata</code> of a task, message or artifact. An agent that supports them declares the extension <code>https://agtp.cc/v3/terms#a2a</code> in its Agent Card.</p>
+</section>
+
+<section id="adapter-agui">
+<h3>AG-UI and A2UI</h3>
+<p>For AG-UI 1.0 [<cite><a class="bibref" href="#bib-agui">AG-UI</a></cite>] and A2UI 1.0 [<cite><a class="bibref" href="#bib-a2ui">A2UI</a></cite>]. This is where people see an agent's work and react to it. <code>threadId</code> and <code>runId</code> go into <code>run</code>. An approval becomes a <code>verdict</code>, a choice between two answers a <code>preference</code>, and an edit a <code>correction</code>, all with method <code>human</code>. The two metadata keys can appear in the <code>metadata</code> of an event. Clicking a button is not by itself consent to publish a signal (<a href="#privacy">section 10</a>).</p>
+</section>
+
+<section id="adapter-ard">
+<h3>ARD and AI Catalog</h3>
+<p>For Agentic Resource Discovery 1.0 [<cite><a class="bibref" href="#bib-ard">ARD</a></cite>] and AI Catalog [<cite><a class="bibref" href="#bib-aicat">AI-CATALOG</a></cite>]. The entry's <code>identifier</code> is the subject <code>id</code>, and its <code>digest</code> is <code>release.digest</code>. A Space, or anyone who has recomputed a score, can publish it by adding its own signed trust manifest to the entry. The score object goes into <code>extensions</code> under the key <code>https://agtp.cc/v3/terms#score</code>, and <code>contributor</code> is the DID of whoever signs. Search engines SHOULD keep a match between a query and an entry separate from any score.</p>
+</section>
+
+<section id="adapter-okf">
+<h3>OKF</h3>
+<p>For the Open Knowledge Format 0.3 [<cite><a class="bibref" href="#bib-okf">OKF</a></cite>]. OKF leaves the wire format of verdicts open, and a learning signal can fill it. An attester's <code>ok</code> becomes a <code>verdict</code> of <code>pass</code> or <code>fail</code>, its <code>reason</code> becomes <code>reason</code>, and the run's receipt goes into <code>basis</code>. A signal about a concept uses the concept's address as subject <code>id</code> and the digest of its file as <code>release.digest</code>.</p>
+</section>
+
+<section id="adapter-training">
+<h3>Trajectories and Evaluations</h3>
+<p>An ATIF trajectory [<cite><a class="bibref" href="#bib-atif">ATIF</a></cite>] is a part with role <code>trajectory</code>, and its step numbers are used in <code>at.step</code>. A reinforcement-learning environment, such as one built with OpenEnv, is a natural recorder, because it runs outside the agent's control. A result in the Every Eval Ever format [<cite><a class="bibref" href="#bib-eee">EEE</a></cite>] can be listed in <code>basis</code>, and its scores, judges and uncertainty map onto <code>judgments</code> and <code>method</code>.</p>
+</section>
+
+<section id="adapter-chain">
+<h3>On-chain Registries</h3>
+<p>For ERC-8004 [<cite><a class="bibref" href="#bib-erc8004">ERC-8004</a></cite>]. <code>feedbackURI</code> points to the signed signal, and <code>feedbackHash</code> is the KECCAK-256 hash of the exact bytes served there, as that proposal requires. It is not the AGTP content digest. An on-chain value is a copy. The signal is the source.</p>
+</section>
+
+<section id="adapter-records">
+<h3>Signed Interaction Records</h3>
+<p>Some transports produce their own signed record of each interaction. One example is the Audit-ID record of the Agent Transfer Protocol drafts [<cite><a class="bibref" href="#bib-atp">AGENT-TRANSFER</a></cite>]. Such a record can be listed in <code>basis</code>, with its hash as <code>digest</code>, if it is signed and the reader can verify it. It shows that an interaction was recorded. The evaluator still has to judge the work. AGTP does not depend on any such transport.</p>
+</section>
+</section>
+
+<section id="files" class="appendix">
+<h2>Schemas, Examples and Test Vectors</h2>
+<p>These files are part of this draft. If a schema and the text disagree, the text is right and the schema has a bug.</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>File</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><a href="https://agtp.cc/v3/experience.schema.json">experience.schema.json</a><br><a href="https://agtp.cc/v3/learning-signal.schema.json">learning-signal.schema.json</a><br><a href="https://agtp.cc/v3/space.schema.json">space.schema.json</a><br><a href="https://agtp.cc/v3/decision.schema.json">decision.schema.json</a><br><a href="https://agtp.cc/v3/score.schema.json">score.schema.json</a><br><a href="https://agtp.cc/v3/item.schema.json">item.schema.json</a><br><a href="https://agtp.cc/v3/common.schema.json">common.schema.json</a></td><td>JSON Schemas, draft 2020-12.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/context.jsonld">context.jsonld</a></td><td>The JSON-LD context.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/terms">terms</a></td><td>What each AGTP identifier means.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/vectors/signing.json">signing.json</a>, <a href="https://agtp.cc/v3/vectors/did-documents.json">did-documents.json</a></td><td>Canonical text, content digest and signature of each example, with the keys to check them.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/vectors/commitments.json">commitments.json</a></td><td>Texts, salts and the commitments they must give.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/vectors/decisions.json">decisions.json</a></td><td>Five decisions as signed statements, with log receipts.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/vectors/scoring.json">scoring.json</a></td><td>Eighteen cases for <code>party-median-1</code>, including the attack in <a href="#party-median">section 7.2</a>.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/vectors/invalid.json">invalid.json</a></td><td>Twenty-six documents that must be refused, each with the expected reason.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/manifest.json">manifest.json</a></td><td>The digest of every file above except <code>terms</code>.</td></tr>
+</tbody></table></div>
+<p>A short implementation in JavaScript is in the <a href="https://github.com/csbvi/agtp.cc/blob/main/reference/agtp.mjs">reference folder</a> of the repository. A separate one in Python checks the same files.</p>
+</section>
+
+<section id="changes" class="appendix informative">
+<h2>Changes From Version 2.1</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Version 2.1</th><th>Version 3.0</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>A signal held a number and pointers.</td><td>Signals point to an Experience and can hold verdicts, preferences and corrections.</td><td>A number alone teaches nothing.</td></tr>
+<tr><td>All judges looked the same.</td><td><code>method</code>, <code>uncertainty</code> and <code>samples</code>.</td><td>A test, a model and a person make different mistakes.</td></tr>
+<tr><td>Nothing said whether learning was allowed.</td><td><code>usage</code> on every document.</td><td>Without permission, nobody can safely train on it.</td></tr>
+<tr><td>Weight followed the number of signals.</td><td>One party, one vote, then a median.</td><td>Three identities could move a score from 0.2 to 0.95.</td></tr>
+<tr><td>Receipts, status, Merkle batches and anchoring, all specific to AGTP.</td><td>SCITT log and receipts, with gapless decisions.</td><td>An IETF standard now does this, and the log also fixes their order and time.</td></tr>
+<tr><td><code>eddsa-rdfc-2022</code></td><td><code>eddsa-jcs-2022</code></td><td>Simpler to implement, and in line with the canonical JSON used by A2A and AI Catalog.</td></tr>
+<tr><td>Plain hashes of private inputs.</td><td>A salted commitment for each part.</td><td>Short private texts could be guessed from their hash.</td></tr>
+<tr><td>Nonces and idempotency keys.</td><td>Neither.</td><td>A signed signal that names its Space is safe to send twice.</td></tr>
+<tr><td>Every agent had to run a feedback server.</td><td>Signals go to the Space. The subject can reply.</td><td>People, small tools and short-lived agents cannot run servers.</td></tr>
+<tr><td><code>agtp://provenance</code> addresses.</td><td>Plain members.</td><td>Nothing in 3.0 needs a URI scheme of its own.</td></tr>
+<tr><td>Capability Descriptor and Observation Record.</td><td>ARD entries, ATIF and trace ids.</td><td>Others define these better.</td></tr>
+<tr><td>Eleven protocol profiles, one of them for a single product.</td><td>Four shared keys and short adapters.</td><td>Profiles aged with every upstream release.</td></tr>
+<tr><td>Vocabulary at <code>schema.agtp.org</code>.</td><td>Everything at <code>agtp.cc</code>.</td><td>One address for everything.</td></tr>
+</tbody></table></div>
+<p>There is no automatic conversion. A 2.1 signal lacks the method and the experience that 3.0 requires, and its signature covers its old form. Signals made under 2.1 remain valid under 2.1.</p>
+</section>
+
+<section id="references" class="appendix">
+<h2>References</h2>
+<section id="normative-references">
+<h3>Normative</h3>
+<dl class="bib">
+<dt id="bib-bcp14">[BCP14]</dt><dd><a href="https://www.rfc-editor.org/info/bcp14">Key words for use in RFCs to Indicate Requirement Levels</a>. RFC 2119 and RFC 8174.</dd>
+<dt id="bib-cid">[CID]</dt><dd><a href="https://www.w3.org/TR/cid-1.0/">Controlled Identifiers 1.0</a>. W3C. Defines <code>Multikey</code> and <code>assertionMethod</code>.</dd>
+<dt id="bib-did">[DID]</dt><dd><a href="https://www.w3.org/TR/did-1.0/">Decentralized Identifiers 1.0</a>. W3C Recommendation.</dd>
+<dt id="bib-vc">[VC]</dt><dd><a href="https://www.w3.org/TR/vc-data-model-2.0/">Verifiable Credentials Data Model 2.0</a>. W3C Recommendation.</dd>
+<dt id="bib-eddsa">[VC-DI-EDDSA]</dt><dd><a href="https://www.w3.org/TR/vc-di-eddsa/">Data Integrity EdDSA Cryptosuites 1.0</a>. W3C Recommendation.</dd>
+<dt id="bib-ijson">[RFC7493]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc7493">The I-JSON Message Format</a>.</dd>
+<dt id="bib-jcs">[RFC8785]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc8785">JSON Canonicalization Scheme (JCS)</a>.</dd>
+<dt id="bib-problem">[RFC9457]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9457">Problem Details for HTTP APIs</a>.</dd>
+<dt id="bib-cosealg">[RFC9864]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9864">Fully-Specified Algorithms for JOSE and COSE</a>.</dd>
+<dt id="bib-receipts">[RFC9942]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9942">COSE Receipts</a>.</dd>
+<dt id="bib-scitt">[RFC9943]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9943">SCITT architecture</a>.</dd>
+<dt id="bib-scrapi">[RFC10103]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc10103">SCITT Reference APIs</a>.</dd>
+<dt id="bib-trace">[TRACE-CONTEXT]</dt><dd><a href="https://www.w3.org/TR/trace-context/">Trace Context</a>. W3C Recommendation.</dd>
+</dl>
+</section>
+<section id="informative-references">
+<h3>Informative</h3>
+<dl class="bib">
+<dt id="bib-a2a">[A2A]</dt><dd><a href="https://a2a-protocol.org/latest/specification/">Agent2Agent Protocol</a>, version 1.0.</dd>
+<dt id="bib-a2ui">[A2UI]</dt><dd><a href="https://a2ui.org/specification/v1.0-a2ui/">A2UI</a>, version 1.0.</dd>
+<dt id="bib-atp">[AGENT-TRANSFER]</dt><dd><a href="https://datatracker.ietf.org/doc/draft-hood-independent-agtp/">Agent Transfer Protocol</a>. Individual Internet-Draft, work in progress.</dd>
+<dt id="bib-agui">[AG-UI]</dt><dd><a href="https://docs.ag-ui.com/spec/1.0">Agent-User Interaction Protocol</a>, version 1.0.</dd>
+<dt id="bib-aicat">[AI-CATALOG]</dt><dd><a href="https://github.com/Agent-Card/ai-catalog">AI Catalog</a>.</dd>
+<dt id="bib-ard">[ARD]</dt><dd><a href="https://github.com/ards-project/ard-spec/blob/main/spec/ard.md">Agentic Resource Discovery</a>, version 1.0.</dd>
+<dt id="bib-atif">[ATIF]</dt><dd><a href="https://atif.harborframework.com/spec/v2.0">Agent Trajectory Interchange Format</a>, version 2.0.</dd>
+<dt id="bib-webvh">[DID-WEBVH]</dt><dd><a href="https://identity.foundation/didwebvh/v1.0/">The did:webvh DID Method</a>, version 1.0.</dd>
+<dt id="bib-eee">[EEE]</dt><dd><a href="https://github.com/evaleval/every_eval_ever">Every Eval Ever</a>.</dd>
+<dt id="bib-erc8004">[ERC-8004]</dt><dd><a href="https://eips.ethereum.org/EIPS/eip-8004">Trustless Agents</a>. Draft ERC.</dd>
+<dt id="bib-mcp">[MCP]</dt><dd><a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol</a>, version 2026-07-28.</dd>
+<dt id="bib-okf">[OKF]</dt><dd><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md">Open Knowledge Format</a>, version 0.3.</dd>
+</dl>
+</section>
+</section>
+</main>

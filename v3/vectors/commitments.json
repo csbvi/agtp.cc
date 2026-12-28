@@ -1,0 +1,26 @@
+[
+  {
+    "name": "input",
+    "utf8": "Which customers in region EU bought more than 100 units in Q3?",
+    "salt": "36a4dda37e0b1ebd1fcd5166972f40d66aedb69855d41de0c9fb8c32e7fb12b9",
+    "commitment": "sha256:8e745fbdee12b64be2072d48f9ab40315f949e6f8c4545758357e6e343107f77"
+  },
+  {
+    "name": "trajectory",
+    "utf8": "{\"schema_version\":\"example\",\"steps\":[{\"step_id\":1,\"source\":\"user\"},{\"step_id\":2,\"source\":\"agent\",\"tool\":\"sql\"},{\"step_id\":3,\"source\":\"agent\"}]}",
+    "salt": "c9f8254812d83e43e8a18fa19a5716bb3b7350f09f4fd4157d3e65c0a96a5b5b",
+    "commitment": "sha256:5bdeefff4c5ef8721f30641f2f09112f9f4ebffc2a0be2049cf788107a1ad509"
+  },
+  {
+    "name": "output",
+    "utf8": "SELECT customer FROM orders WHERE region = 'EU' AND quarter = 3 GROUP BY customer HAVING SUM(units) > 100;",
+    "salt": "6d3cb524a1d359af553a47380faad145107e5c6381ad893f1b1111ce11d7b15c",
+    "commitment": "sha256:24560b1be8c625d38e0a82d42e5c4434c8dd6499f1f70b6fcc8086804d2e732b"
+  },
+  {
+    "name": "corrected",
+    "utf8": "SELECT customer FROM orders WHERE region = 'EU' AND year = 2026 AND quarter = 3 GROUP BY customer HAVING SUM(units) > 100;",
+    "salt": "2fc2b9b96f28b8b8982f364e416deae7499de8ae272fcf91fb204fda3a1a301a",
+    "commitment": "sha256:85a7f75b3af52e00beebd782450a337a26f2fb971bd4bcdeaa1c9857a9acd2b6"
+  }
+]

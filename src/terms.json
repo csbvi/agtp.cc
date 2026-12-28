@@ -1,0 +1,200 @@
+[
+ {
+  "term": "Experience",
+  "kind": "Document type",
+  "text": "A signed record of one run of one subject.",
+  "section": "experience"
+ },
+ {
+  "term": "LearningSignal",
+  "kind": "Document type",
+  "text": "A signed judgment of an experience, or of one exact version of a subject.",
+  "section": "signal"
+ },
+ {
+  "term": "Space",
+  "kind": "Document type",
+  "text": "Signed rules for judging: criteria, admission, scoring and log.",
+  "section": "space"
+ },
+ {
+  "term": "relation",
+  "kind": "Member",
+  "text": "How the issuer is related to the subject: self, affiliated, counterparty or independent.",
+  "section": "relation"
+ },
+ {
+  "term": "release",
+  "kind": "Member",
+  "text": "The exact version of the subject.",
+  "section": "experience-members"
+ },
+ {
+  "term": "task",
+  "kind": "Member",
+  "text": "A URI that identifies the task.",
+  "section": "experience-members"
+ },
+ {
+  "term": "run",
+  "kind": "Member",
+  "text": "Keys that link to other systems’ records of the same run.",
+  "section": "run"
+ },
+ {
+  "term": "startedAt",
+  "kind": "Member",
+  "text": "When the run started, as the recorder saw it.",
+  "section": "experience-members"
+ },
+ {
+  "term": "endedAt",
+  "kind": "Member",
+  "text": "When the run ended, as the recorder saw it.",
+  "section": "experience-members"
+ },
+ {
+  "term": "parts",
+  "kind": "Member",
+  "text": "The inputs, steps, outputs and surroundings of a run.",
+  "section": "parts"
+ },
+ {
+  "term": "learnedFrom",
+  "kind": "Member",
+  "text": "The signals and experiences the subject had learned from before the run.",
+  "section": "lineage"
+ },
+ {
+  "term": "usage",
+  "kind": "Member",
+  "text": "Whether and how the document may be used for training.",
+  "section": "usage"
+ },
+ {
+  "term": "space",
+  "kind": "Member",
+  "text": "The Space whose criteria a signal uses.",
+  "section": "signal-members"
+ },
+ {
+  "term": "experience",
+  "kind": "Member",
+  "text": "The experience a signal judges.",
+  "section": "signal-members"
+ },
+ {
+  "term": "judgments",
+  "kind": "Member",
+  "text": "Scores, verdicts, preferences and corrections.",
+  "section": "judgments"
+ },
+ {
+  "term": "method",
+  "kind": "Member",
+  "text": "How a judgment was made, and by what kind of judge.",
+  "section": "method"
+ },
+ {
+  "term": "basis",
+  "kind": "Member",
+  "text": "Other records that support a judgment.",
+  "section": "basis"
+ },
+ {
+  "term": "supersedes",
+  "kind": "Member",
+  "text": "The earlier signal that a signal replaces or withdraws.",
+  "section": "supersede"
+ },
+ {
+  "term": "version",
+  "kind": "Member",
+  "text": "A label for a version of a Space’s rules.",
+  "section": "space-members"
+ },
+ {
+  "term": "previous",
+  "kind": "Member",
+  "text": "The content digest of the Space version that this one replaces.",
+  "section": "space-members"
+ },
+ {
+  "term": "criteria",
+  "kind": "Member",
+  "text": "What a Space judges.",
+  "section": "space-members"
+ },
+ {
+  "term": "admission",
+  "kind": "Member",
+  "text": "Which signals a Space counts.",
+  "section": "admission"
+ },
+ {
+  "term": "scoring",
+  "kind": "Member",
+  "text": "How a Space computes scores.",
+  "section": "space-members"
+ },
+ {
+  "term": "log",
+  "kind": "Member",
+  "text": "The transparency log that holds a Space’s decisions.",
+  "section": "log"
+ },
+ {
+  "term": "decideWithin",
+  "kind": "Member",
+  "text": "The longest time a Space takes to decide on a signal.",
+  "section": "decisions"
+ },
+ {
+  "term": "party-median-1",
+  "kind": "Scoring rule",
+  "text": "One vote per party, then the median.",
+  "section": "party-median"
+ },
+ {
+  "term": "fair-judgment",
+  "kind": "Criterion",
+  "text": "A verdict on whether a learning signal judged its subject fairly. Used in replies.",
+  "section": "replies"
+ },
+ {
+  "term": "malformed",
+  "kind": "Problem type",
+  "text": "The document is not a valid AGTP document.",
+  "section": "http"
+ },
+ {
+  "term": "bad-proof",
+  "kind": "Problem type",
+  "text": "The proof is missing, wrong, or made with a key that may not sign for the issuer.",
+  "section": "http"
+ },
+ {
+  "term": "wrong-space",
+  "kind": "Problem type",
+  "text": "The signal names another Space.",
+  "section": "http"
+ },
+ {
+  "term": "incomplete",
+  "kind": "Problem type",
+  "text": "An experience the signal refers to was not submitted with it, or does not match the reference.",
+  "section": "http"
+ },
+ {
+  "term": "a2a",
+  "kind": "A2A extension",
+  "text": "The agent understands the metadata keys cc.agtp/experience and cc.agtp/signal.",
+  "section": "adapter-a2a"
+ },
+ {
+  "term": "score",
+  "kind": "AI Catalog extension",
+  "text": "A score object inside a trust manifest.",
+  "section": "adapter-ard"
+ }
+]

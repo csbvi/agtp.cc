@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agtp.cc/v3/item.schema.json",
+  "title": "AGTP 3.0 submission or list item",
+  "type": "object",
+  "properties": {
+    "statement": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "signal": {
+      "$ref": "https://agtp.cc/v3/learning-signal.schema.json"
+    },
+    "experiences": {
+      "type": "array",
+      "items": {
+        "$ref": "https://agtp.cc/v3/experience.schema.json"
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "signal"
+      ]
+    },
+    {
+      "required": [
+        "statement"
+      ]
+    }
+  ],
+  "additionalProperties": false
+}

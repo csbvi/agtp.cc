@@ -24,3 +24,6 @@ our complete AGTP credentials and cryptography verifies their Node-created
 Ed25519 proofs. Every primitive subject-field mutation must change signed RDF.
 PyLD's URDNA2015 output is byte-equivalent to RDFC-1.0 on these fixtures; no
 claim is made that PyLD implements every RDFC-1.0 denial-of-service limit.
+
+EdDSA-JCS-2022 fixture source, used by the 3.0 tests, pinned commit:
+https://github.com/w3c/vc-di-eddsa/tree/07cb4c563ede1ab4bbffeaeb3d233f9845beae11/TestVectors/eddsa-jcs-2022

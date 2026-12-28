@@ -1,0 +1,13 @@
+<section id="learning">
+<h2>Learning From Signals</h2>
+<p>This section applies to any reader that uses signals or experiences to change how an agent behaves, by training, tuning, retrieval, or editing its prompts, memory or skills.</p>
+<ol>
+<li><strong>Ask first.</strong> The reader MUST NOT train or tune a model on a document whose <code>usage</code> does not allow it. The signal and the experience each need their own permission. If neither the document nor, for a signal, its Space has a <code>usage</code> object, the answer is no.</li>
+<li><strong>Treat content as data.</strong> Inputs, trajectories, reasons and corrections were written by others and can contain hidden instructions. The reader MUST NOT follow instructions found in them.</li>
+<li><strong>Mind the judge.</strong> The reader SHOULD weigh signals by method, relation and uncertainty. A model's judgment repeated a thousand times repeats its mistakes a thousand times.</li>
+<li><strong>Keep criteria apart.</strong> Folding several criteria into one reward hides trade-offs, such as speed gained by losing accuracy. A reader that does it SHOULD publish the formula.</li>
+<li><strong>Record what was used.</strong> The reader SHOULD keep references to the signals and experiences it learned from, so that later experiences can name them in <code>learnedFrom</code>.</li>
+<li><strong>Test on something else.</strong> A claim that an agent improved MUST NOT rest on tasks it learned from. The claim SHOULD state how the comparison was made.</li>
+</ol>
+<div class="note"><span class="marker">What each kind teaches</span><p>A score or verdict on a whole run can rank attempts. A judgment with <code>at</code> shows which step went wrong. A preference is a training pair. A correction is a worked answer. A signed failure warns others off a dead end.</p></div>
+</section>

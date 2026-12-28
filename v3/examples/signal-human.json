@@ -1,0 +1,72 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://agtp.cc/v3/context.jsonld"
+  ],
+  "id": "urn:uuid:21beba04-02b9-8aab-ab70-0c3784656be9",
+  "type": [
+    "VerifiableCredential",
+    "LearningSignal"
+  ],
+  "issuer": "did:web:reviewer.example",
+  "validFrom": "2026-12-20T11:30:00Z",
+  "credentialSubject": {
+    "id": "urn:air:solver.example:sql:agent",
+    "space": "did:web:space.example",
+    "relation": "independent",
+    "experience": {
+      "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+      "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+    },
+    "release": {
+      "version": "4.2.0",
+      "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+    },
+    "judgments": [
+      {
+        "criterion": "https://space.example/criteria/clearer",
+        "kind": "preference",
+        "value": "better",
+        "against": {
+          "id": "urn:uuid:d2788d71-05ee-8207-ac06-79b67ac5367f",
+          "digest": "sha256:dacb7907f70d5586833ec0e2834197ee517043a041cd44fa71fe8e153fb8c184"
+        }
+      },
+      {
+        "criterion": "https://space.example/criteria/corrected-query",
+        "kind": "correction",
+        "at": {
+          "part": "query"
+        },
+        "reason": "Filter on the year as well as the quarter.",
+        "replacement": {
+          "name": "query",
+          "role": "output",
+          "mediaType": "application/sql",
+          "access": "public",
+          "digest": "sha256:5864af88c2ab2e9b8279f05c206efaa9c79e5ce3b20ccd473aa0a0ae153c6d70",
+          "href": "https://reviewer.example/fixes/1.sql"
+        }
+      }
+    ],
+    "method": {
+      "kind": "human"
+    },
+    "usage": {
+      "license": "CC-BY-4.0",
+      "training": "allowed"
+    }
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "created": "2026-12-20T11:30:00Z",
+    "verificationMethod": "did:web:reviewer.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://agtp.cc/v3/context.jsonld"
+    ],
+    "proofValue": "z2rsycM96yAzgLjccEo7bDGfZGJqSjTcb5KKYoPxceJYLztHZXv4zAq78ZMLa5tvHn3fLaJ3CcPiUymvNYBXVt7Ct"
+  }
+}

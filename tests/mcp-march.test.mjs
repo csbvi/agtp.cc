@@ -9,7 +9,7 @@ test('official March revision schema/prose/license are content-pinned and new re
  const provenance=JSON.parse(fs.readFileSync(directory+'provenance.json'));
  assert.equal(provenance.source_commit,'9236eb1cbfa02c17ab45c83a7bdbe55c450070be');
  for(const [path,pin]of Object.entries(provenance.files)){const raw=fs.readFileSync(directory+path);assert.equal(raw.length,pin.bytes);assert.equal(createHash('sha256').update(raw).digest('hex'),pin.sha256);}
- const source=fs.readFileSync('src/part11-profiles.html','utf8'),registry=fs.readFileSync('src/part14-appendices.html','utf8');
+ const source=fs.readFileSync('2026/ED-agtp-2.1-20261118-binding2/index.html','utf8').replace(/<em class="rfc2119">(.*?)<\/em>/g,'$1'),registry=source;
  assert(source.includes('id="profile-mcp-march"'));assert(registry.includes('<code>mcp/2025-03-26</code>'));
  assert(source.includes('March does not define'));assert(source.includes('MUST NOT advertise these as March-standard'));assert(source.includes('A legacy <code>url</code> field does not replace the required <code>server</code>'));
 });

@@ -1,0 +1,28 @@
+{
+  "publication": "AGTP 3.0 Editor's Draft, 28 December 2026",
+  "files": {
+    "common.schema.json": "sha256:4b56711a260310121d20470700b58b88e0f962ae32783538dfbbad7384f1697f",
+    "context.jsonld": "sha256:93a4716f2b6458aac53ce3293896e5550e7d2bc61b12e90cd40beba9ccd98cf2",
+    "decision.schema.json": "sha256:1f8708c0f1544851945953aae9c8d6d0d9d80155d6b10487dadb30f79b4b3486",
+    "examples/decision.json": "sha256:095db52e0ffb7f0e9879386780a9ad07c84424371ae44df5d31cda75df91314b",
+    "examples/experience-other.json": "sha256:8a43d7c4a7a837108ea2cd6761f53c18f7973a242fad58c04da0f47c525381c3",
+    "examples/experience.json": "sha256:78466916eb739e1e0e5e5138e2943d025210d5425dd489eb56e11282e0f2af05",
+    "examples/reply.json": "sha256:e618b9b63636105a3bece10d54e851606303d61c5908bc61fbfff361570ac3f0",
+    "examples/score.json": "sha256:e947231d726cbad9ad02d5ddd8748ec1c9ce170699d08e080db8f8afc6b65c4b",
+    "examples/signal-human.json": "sha256:ff3e998f453ffd7a13311ca215dc8af1c4bbd6031473eac3ba7328f410fd3e06",
+    "examples/signal.json": "sha256:1bcd7c8ca5fc5a6687392c30e7ccc33f43a1ba0817ad99d1d5803416ddb207e4",
+    "examples/space.json": "sha256:ebc5ef3cbb602677694182d03f628727e1b4100d04713265f05af8dfce45081b",
+    "examples/withdrawal.json": "sha256:a084df633b2c2214b0710fe1c92adde032dbfb894143b789d920a75e0c4645cb",
+    "experience.schema.json": "sha256:a86d0e97e9ed5fa251210f6293e5d0572fb80bee16e5dccc0df4038b5014b733",
+    "item.schema.json": "sha256:449b72b7ad31abd84688107a477774f4a1c6084e960832ed7f1cbefd86a22d43",
+    "learning-signal.schema.json": "sha256:cf4f7a950e58e9bb240378fbc9b71cfa15b276b2da0852cd7ea8651d8373795f",
+    "score.schema.json": "sha256:1bca5b122c79081f941c22b389842e34424855fbf961c9d34b5d0b463ecf4923",
+    "space.schema.json": "sha256:ff833af7f089e03c4416dc2e29436fdadc528376058d186225f04663030334ad",
+    "vectors/commitments.json": "sha256:801bc3e1f1fad7217ad2debd8db4e7e847879e4713939f7773ac47f14372ba13",
+    "vectors/decisions.json": "sha256:c427376b6c170cc98d0f8d4bff7fda653b5f534ed87c76a761e7082889b20071",
+    "vectors/did-documents.json": "sha256:fa8c8ced38780961fc93c4dcd49578732fe4d8f7d2e25bf62aee5d1f7f9df45a",
+    "vectors/invalid.json": "sha256:4e97f00fc2b6e2d94120f5ec587875289c428255a88b6b448b78dc79e79315cd",
+    "vectors/scoring.json": "sha256:768474e605d09d85db0a25f32c6fdd5de38cab99a897294d70e88124ad59d797",
+    "vectors/signing.json": "sha256:409aee94619bedd0fd5b586d70d32ac390e1c2008726f2dabb2023f070f07d75"
+  }
+}

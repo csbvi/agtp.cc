@@ -1,0 +1,19 @@
+<svg viewBox="0 0 858 384" role="img" aria-label="Four groups of standards feed AGTP through shared keys: knowledge formats by digest, discovery by urn:air name, protocols by trace, task or run id, and recording formats by digest. DIDs, Verifiable Credentials and SCITT sit underneath and provide identity, signatures and receipts." font-size="14">
+<defs><marker id="fig-graph-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#000"></path></marker></defs>
+<rect x="0" y="0" width="204" height="96" fill="#f5f5f3"></rect><text x="14" y="26" fill="#000" font-weight="500">What is known</text><text x="14" y="54" fill="#000">OKF</text><text x="14" y="76" fill="#000">Agent Skills</text>
+<path d="M102 99 L102 165" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-graph-tip)"></path>
+<text x="112" y="136" fill="#000" font-size="12.5">SHA-256 digest</text>
+<rect x="218" y="0" width="204" height="96" fill="#f5f5f3"></rect><text x="232" y="26" fill="#000" font-weight="500">How it is found</text><text x="232" y="54" fill="#000">ARD</text><text x="232" y="76" fill="#000">AI Catalog</text>
+<path d="M320 99 L320 165" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-graph-tip)"></path>
+<text x="330" y="136" fill="#000" font-size="12.5">urn:air name</text>
+<rect x="436" y="0" width="204" height="96" fill="#f5f5f3"></rect><text x="450" y="26" fill="#000" font-weight="500">What happens</text><text x="450" y="54" fill="#000">MCP, A2A</text><text x="450" y="76" fill="#000">AG-UI, A2UI</text>
+<path d="M538 99 L538 165" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-graph-tip)"></path>
+<text x="548" y="136" fill="#000" font-size="12.5">trace, task, run id</text>
+<rect x="654" y="0" width="204" height="96" fill="#f5f5f3"></rect><text x="668" y="26" fill="#000" font-weight="500">What is recorded</text><text x="668" y="54" fill="#000">ATIF, OpenEnv</text><text x="668" y="76" fill="#000">Every Eval Ever</text>
+<path d="M756 99 L756 165" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-graph-tip)"></path>
+<text x="766" y="136" fill="#000" font-size="12.5">SHA-256 digest</text>
+<rect x="0" y="168" width="858" height="76" fill="#000"></rect><text x="14" y="198" fill="#fff" font-weight="500">What it was worth: AGTP</text><text x="14" y="224" fill="#fff">Experience, Learning Signal, Space</text>
+<path d="M102 315 L102 247" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-graph-tip)"></path>
+<text x="112" y="286" fill="#000" font-size="12.5">DIDs, signatures and log receipts</text>
+<rect x="0" y="318" width="858" height="66" fill="#f5f5f3"></rect><text x="14" y="345" fill="#000" font-weight="500">Who said it, and when</text><text x="14" y="369" fill="#000">DID, Verifiable Credentials, SCITT</text>
+</svg>

@@ -1,0 +1,84 @@
+{
+  "@context": {
+    "@protected": true,
+    "Experience": "https://agtp.cc/v3/terms#Experience",
+    "LearningSignal": "https://agtp.cc/v3/terms#LearningSignal",
+    "Space": "https://agtp.cc/v3/terms#Space",
+    "relation": "https://agtp.cc/v3/terms#relation",
+    "version": "https://agtp.cc/v3/terms#version",
+    "decideWithin": "https://agtp.cc/v3/terms#decideWithin",
+    "previous": "https://agtp.cc/v3/terms#previous",
+    "space": {
+      "@id": "https://agtp.cc/v3/terms#space",
+      "@type": "@id"
+    },
+    "task": {
+      "@id": "https://agtp.cc/v3/terms#task",
+      "@type": "@id"
+    },
+    "supersedes": {
+      "@id": "https://agtp.cc/v3/terms#supersedes",
+      "@type": "@json"
+    },
+    "startedAt": {
+      "@id": "https://agtp.cc/v3/terms#startedAt",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "endedAt": {
+      "@id": "https://agtp.cc/v3/terms#endedAt",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "release": {
+      "@id": "https://agtp.cc/v3/terms#release",
+      "@type": "@json"
+    },
+    "run": {
+      "@id": "https://agtp.cc/v3/terms#run",
+      "@type": "@json"
+    },
+    "parts": {
+      "@id": "https://agtp.cc/v3/terms#parts",
+      "@type": "@json"
+    },
+    "learnedFrom": {
+      "@id": "https://agtp.cc/v3/terms#learnedFrom",
+      "@type": "@json"
+    },
+    "usage": {
+      "@id": "https://agtp.cc/v3/terms#usage",
+      "@type": "@json"
+    },
+    "experience": {
+      "@id": "https://agtp.cc/v3/terms#experience",
+      "@type": "@json"
+    },
+    "judgments": {
+      "@id": "https://agtp.cc/v3/terms#judgments",
+      "@type": "@json"
+    },
+    "method": {
+      "@id": "https://agtp.cc/v3/terms#method",
+      "@type": "@json"
+    },
+    "basis": {
+      "@id": "https://agtp.cc/v3/terms#basis",
+      "@type": "@json"
+    },
+    "criteria": {
+      "@id": "https://agtp.cc/v3/terms#criteria",
+      "@type": "@json"
+    },
+    "admission": {
+      "@id": "https://agtp.cc/v3/terms#admission",
+      "@type": "@json"
+    },
+    "scoring": {
+      "@id": "https://agtp.cc/v3/terms#scoring",
+      "@type": "@json"
+    },
+    "log": {
+      "@id": "https://agtp.cc/v3/terms#log",
+      "@type": "@json"
+    }
+  }
+}

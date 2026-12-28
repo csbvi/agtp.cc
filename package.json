@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "build": "python3 src/build.py"
+    "build": "node reference/make-vectors.mjs && python3 src/build.py --snapshot 2026/ED-agtp-3.0-20261228"
   },
   "devDependencies": {
     "canonicalize": "2.1.0",

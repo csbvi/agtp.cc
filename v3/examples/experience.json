@@ -1,0 +1,70 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://agtp.cc/v3/context.jsonld"
+  ],
+  "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+  "type": [
+    "VerifiableCredential",
+    "Experience"
+  ],
+  "issuer": "did:web:harness.example",
+  "validFrom": "2026-12-20T09:00:05Z",
+  "credentialSubject": {
+    "id": "urn:air:solver.example:sql:agent",
+    "relation": "independent",
+    "release": {
+      "version": "4.2.0",
+      "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+    },
+    "task": "https://space.example/tasks/eu-q3",
+    "run": {
+      "trace": "4bf92f3577b34da6a3ce929d0e0e4736"
+    },
+    "startedAt": "2026-12-20T09:00:00Z",
+    "endedAt": "2026-12-20T09:00:04Z",
+    "parts": [
+      {
+        "name": "question",
+        "role": "input",
+        "mediaType": "text/plain",
+        "access": "request",
+        "commitment": "sha256:8e745fbdee12b64be2072d48f9ab40315f949e6f8c4545758357e6e343107f77",
+        "href": "https://harness.example/access"
+      },
+      {
+        "name": "trajectory",
+        "role": "trajectory",
+        "mediaType": "application/x-ndjson",
+        "format": "https://atif.harborframework.com/spec/v2.0",
+        "access": "request",
+        "commitment": "sha256:5bdeefff4c5ef8721f30641f2f09112f9f4ebffc2a0be2049cf788107a1ad509",
+        "href": "https://harness.example/access"
+      },
+      {
+        "name": "query",
+        "role": "output",
+        "mediaType": "application/sql",
+        "access": "public",
+        "digest": "sha256:b56696b58079b6ed0478ed9daed9030c3e171c4a5526574b57d8d1baeb08b5e2",
+        "href": "https://harness.example/runs/1/query.sql"
+      }
+    ],
+    "usage": {
+      "license": "CC-BY-4.0",
+      "training": "allowed"
+    }
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "created": "2026-12-20T09:00:05Z",
+    "verificationMethod": "did:web:harness.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://agtp.cc/v3/context.jsonld"
+    ],
+    "proofValue": "z3ayXhT6QJmrxA1DfxqkvFQWF2Ma7KB5qhhRyAPCoVddX7MMscMWiBFxw44Pv3VUavtvr5LA3vbCCWmXWoYsP1TXu"
+  }
+}

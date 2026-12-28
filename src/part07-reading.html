@@ -1,0 +1,51 @@
+<section id="reading">
+<h2>Reading Signals</h2>
+
+<section id="verifying">
+<h3>Checking a Signal</h3>
+<p>Before relying on a signal, a reader MUST complete these steps and stop at the first that fails:</p>
+<ol>
+<li>Check the document against the <a href="https://agtp.cc/v3/learning-signal.schema.json">schema</a> and the rules in <a href="#signing">section 3.2</a>.</li>
+<li>Check the statement's signature against the Space's keys, and its CWT claims against the decision. Check that <code>space</code> is the Space the signal names, that <code>signal</code>, <code>digest</code>, <code>proofDigest</code>, <code>subject</code> and <code>supersedes</code> match the signal, and that the decision is <code>admitted</code>.</li>
+<li>Check the receipt against the keys of the log that the Space names. Check that <code>decidedAt</code> is not later than the receipt's <code>iat</code>.</li>
+<li>Resolve the issuer's DID and check the signal's proof with the keys given by <a href="#time">section 3.4</a>.</li>
+<li>Check that <code>validUntil</code> has not passed and that no admitted signal supersedes this one.</li>
+<li>Check that the criterion, kind and scale match the Space rules named by the decision.</li>
+</ol>
+<p>A reader that also uses the experience MUST check its digest, its proof, its subject and its <code>release</code>. A reader that needs to know that nothing is missing SHOULD fetch every decision, check that <code>seq</code> has no gaps, and compare the last one with the log's latest. A reader MAY rely on a signal that was never logged, but then knows neither its true date nor what else the evaluator said.</p>
+</section>
+
+<section id="party-median">
+<h3>The Default Scoring Rule</h3>
+<p>The rule <code id="party-median-1">https://agtp.cc/v3/terms#party-median-1</code> gives each party one vote and takes the middle one. A Space MAY publish its own rule under another URI. That rule MUST be public and exact enough for anyone to recompute.</p>
+<p>The input is a subject, a criterion of kind <code>score</code> or <code>verdict</code>, a chosen time, one version of the Space, and every decision whose <code>decidedAt</code> is not later than the chosen time. The version is the one named by the last of those decisions, unless the reader picks another. A reader can also limit the score to one <code>release</code>, compared by <code>digest</code>, or use its own list of parties, window and <code>minParties</code>.</p>
+<ol>
+<li>Take the admitted signals about the subject whose <code>decidedAt</code> is within the window that ends at the chosen time. The start of the window is excluded and its end is included.</li>
+<li>Leave out signals that are superseded by another signal admitted no later than the chosen time, signals whose <code>validUntil</code> is not after the chosen time, and signals whose relation is <code>self</code> or <code>affiliated</code>.</li>
+<li>From each, take the first judgment on the criterion that has no <code>at</code>. A <code>pass</code> counts as 1 and a <code>fail</code> as 0. Leave out <code>inconclusive</code>.</li>
+<li>Group the values by party. Leave out issuers that belong to no party on the list.</li>
+<li>If a party judged the same experience more than once, keep only the value with the highest <code>seq</code>. For signals without an experience, use the release digest instead.</li>
+<li>Each party's vote is the mean of its remaining values.</li>
+<li>If there are fewer votes than <code>minParties</code>, there is no score.</li>
+<li>The score is the median of the votes. With an even number, it is the mean of the middle two.</li>
+</ol>
+<p>Values are IEEE 754 doubles, added in ascending order. Two results agree if they differ by no more than 10<sup>−9</sup> times the width of the scale.</p>
+<div class="note"><span class="marker">What this rule can and cannot stop</span><p>In the test vectors, 20 honest parties vote 0.2 and three hostile ones send 100 signals of 1.0 each. The score stays at 0.2. The default rule in version 2.1 would have given 0.95. If hostile parties are the majority, the median moves to their value. No arithmetic can prevent that. Only careful admission can.</p></div>
+<p>There is no default score for preferences or corrections. They are more useful as lessons than as numbers.</p>
+</section>
+
+<section id="scores">
+<h3>Scores</h3>
+<p>A score is a JSON object that says how it was computed, so that anyone can repeat it.</p>
+<div class="example" data-title="A score from three parties and two experiences"><!--JSON:v3/examples/score.json--></div>
+<p><code>low</code> and <code>high</code> are the lowest and highest party votes. When there are too few parties, <code>value</code>, <code>low</code> and <code>high</code> are absent. <code>rules</code> is the version of the Space that was used, and <code>evaluators</code> is the reader's own list, if it used one. <code>missing</code> counts admitted signals about the subject, inside the window and not superseded, that the Space no longer serves. They could have changed the result.</p>
+<p>Anyone who shows a score to people or passes it to an agent MUST also give the Space, the criterion and the number of parties, and MUST say so if any signals are missing. Scores from different Spaces or criteria MUST NOT be merged into one number and presented as an AGTP score.</p>
+<p>A score object is not signed. Its authority comes from being repeatable. To publish it under a name, put it inside a signed container, such as the ARD trust manifest in <a href="#adapter-ard">Appendix A.4</a>.</p>
+</section>
+
+<section id="choosing">
+<h3>Choosing Whom to Trust</h3>
+<p>A Space's list of parties is a recommendation. A reader SHOULD start from the parties it has reason to trust and compute the score from those. In an open Space this is the only way to get a score, and the reader supplies the list, the window and <code>minParties</code>. The score object records all three, so that others can repeat it.</p>
+<p>A signal can itself be judged, because its <code>id</code> is a valid subject. A Space can therefore judge evaluators, for example by repeating a sample of their work. This gives readers evidence about the judges as well.</p>
+</section>
+</section>

@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://agtp.cc/v3/context.jsonld"
+  ],
+  "id": "urn:uuid:35ef37ce-af67-8385-aaab-d0da80f887f7",
+  "type": [
+    "VerifiableCredential",
+    "LearningSignal"
+  ],
+  "issuer": "did:web:solver.example",
+  "validFrom": "2026-12-21T08:00:00Z",
+  "credentialSubject": {
+    "id": "urn:uuid:26e5e30f-ee37-8ea7-ae8d-975ca1586d98",
+    "space": "did:web:space.example",
+    "relation": "self",
+    "release": {
+      "digest": "sha256:36c90922a03feb0c84e3362fb5180a98894cb3d07ad7f39b539dad291d4fbc2d"
+    },
+    "judgments": [
+      {
+        "criterion": "https://agtp.cc/v3/terms#fair-judgment",
+        "kind": "verdict",
+        "value": "fail",
+        "reason": "The timeouts came from the test host, not from the query."
+      }
+    ],
+    "method": {
+      "kind": "human"
+    }
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "created": "2026-12-21T08:00:00Z",
+    "verificationMethod": "did:web:solver.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://agtp.cc/v3/context.jsonld"
+    ],
+    "proofValue": "z3pbiMjA1RQSmYnetPq8EZ6KxMU1RsshVbUYtBENTmvVpZABq6WaBu2nLvnDaR9styJB3iFKZQ4ymf6hfgUZ8E2UK"
+  }
+}

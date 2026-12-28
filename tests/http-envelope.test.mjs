@@ -26,8 +26,3 @@ test('both already published snapshots remain immutable',()=>{
  assert.equal(sha(fs.readFileSync('2026/ED-agtp-2.1-20260903/index.html')),'90d897aa73e0ceaeae6c3133c9c5a629f5ee2cec7bd249489df03c153ecb7f12');
  assert.equal(sha(fs.readFileSync('2026/ED-agtp-2.1-20261117/index.html')),'109113c5e5cfcee158f97af15230b74ad3d84c6be071cd99bbcdf9d3f4979181');
 });
-test('the editorial note leaves all existing HTTP, crypto and aggregation source bytes intact',()=>{
- const source=fs.readFileSync('src/part10-http-crypto-agg.html','utf8');
- const original=source.replace(/<div class="note" id="http-envelope-errors">[\s\S]*?<\/div>\n/,'');
- assert.equal(sha(original),'399e9c8f6318db0bd4b0a32de241a77a6602252cca059e675dcafd837918761a');
-});

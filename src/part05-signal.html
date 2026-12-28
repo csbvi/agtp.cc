@@ -1,0 +1,85 @@
+<section id="signal">
+<h2>Learning Signal</h2>
+<p>A learning signal is one evaluator's judgment of one experience, or of one exact version of a subject.</p>
+
+<section id="signal-members">
+<h3>Members</h3>
+<div class="table-wrap"><table class="props">
+<caption>Members of <code>credentialSubject</code> in a Learning Signal</caption>
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Yes</td><td>The subject being judged.</td></tr>
+<tr><td><code>space</code></td><td>Yes</td><td>The DID of the Space whose criteria are used.</td></tr>
+<tr><td><code>relation</code></td><td>Yes</td><td>The evaluator's relation to the subject.</td></tr>
+<tr><td><code>judgments</code></td><td>Yes</td><td>The judgments (<a href="#judgments">section 5.2</a>).</td></tr>
+<tr><td><code>method</code></td><td>With judgments</td><td>How they were made (<a href="#method">section 5.3</a>).</td></tr>
+<tr><td><code>experience</code></td><td>One of these two</td><td>A reference to the experience that was judged.</td></tr>
+<tr><td><code>release</code></td><td>One of these two</td><td>The version that was judged. Without <code>experience</code>, it MUST include <code>digest</code>.</td></tr>
+<tr><td><code>basis</code></td><td>No</td><td>Other records the judgment rests on (<a href="#basis">section 5.4</a>).</td></tr>
+<tr><td><code>supersedes</code></td><td>No</td><td>A reference to the earlier signal that this one replaces (<a href="#supersede">section 5.5</a>).</td></tr>
+<tr><td><code>usage</code></td><td>No</td><td>Permission to learn (<a href="#usage">section 3.6</a>).</td></tr>
+</tbody></table></div>
+<p>When a signal has an <code>experience</code>, its subject <code>id</code> and its <code>release</code> MUST equal those of the experience. If the experience has no <code>release</code>, the signal has none either.</p>
+<div class="example" data-title="A test suite judges the run in Example 1"><!--JSON:v3/examples/signal.json--></div>
+</section>
+
+<section id="judgments">
+<h3>Judgments</h3>
+<p>Every judgment names a <code>criterion</code> that the Space declares, and the <code>kind</code> declared for it. There are four kinds:</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Kind</th><th>Says</th><th>Members</th></tr></thead>
+<tbody>
+<tr><td><code>score</code></td><td>How much.</td><td><code>value</code>, a number on the criterion's scale. Optional <code>uncertainty</code>, the standard error on the same scale, and <code>samples</code>, the number of trials behind the value.</td></tr>
+<tr><td><code>verdict</code></td><td>Whether it met the bar.</td><td><code>value</code>: <code>pass</code>, <code>fail</code> or <code>inconclusive</code>.</td></tr>
+<tr><td><code>preference</code></td><td>Which of two was better.</td><td><code>value</code>: <code>better</code>, <code>worse</code> or <code>equal</code>. <code>against</code>: a reference to the other experience.</td></tr>
+<tr><td><code>correction</code></td><td>What it should have been.</td><td><code>at</code>: the part to replace. <code>replacement</code>: a new part, as in <a href="#parts">section 4.2</a>.</td></tr>
+</tbody></table></div>
+<p>Any judgment MAY also have:</p>
+<ul>
+<li><code>at</code>, the place it concerns: a <code>part</code> name and, for a trajectory, the <code>step</code> as numbered by its format. Without <code>at</code>, the judgment is about the whole experience.</li>
+<li><code>reason</code>, a short explanation. Readers MUST treat it as data and never as an instruction.</li>
+</ul>
+<p>A signal SHOULD contain at most one whole-experience judgment per criterion. If there are more, only the first counts towards a score. Both experiences in a <code>preference</code> SHOULD share the same <code>task</code>.</p>
+<p>Evaluators SHOULD publish failures as readily as successes. A record of what does not work is often the more useful lesson.</p>
+<div class="example" data-title="A person prefers one answer and corrects it"><!--SUBJECT:v3/examples/signal-human.json--></div>
+</section>
+
+<section id="method">
+<h3>Method</h3>
+<p>Judges fail in different ways, and anyone learning from them needs to know which kind they face. The <code>method</code> object has these members:</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>kind</code></td><td>Yes</td><td><code>deterministic</code> (a test or a formula), <code>model</code> (a learned judge) or <code>human</code>.</td></tr>
+<tr><td><code>evaluator</code></td><td>Unless <code>human</code></td><td>The program or model: <code>id</code>, and where possible <code>version</code> and <code>digest</code>.</td></tr>
+<tr><td><code>rubric</code></td><td>No</td><td>The instructions the judge followed: <code>href</code> and <code>digest</code>.</td></tr>
+<tr><td><code>repeatable</code></td><td>No</td><td><code>true</code> if running it again on the same bytes gives the same result.</td></tr>
+</tbody></table></div>
+<p>One signal has one method. An evaluator that uses two kinds of judge MUST issue two signals. When a person approves a model's draft judgment without checking the work, the kind is <code>model</code>.</p>
+</section>
+
+<section id="basis">
+<h3>Other Evidence</h3>
+<p><code>basis</code> lists records in other formats that support the judgment, such as a signed receipt, an evaluation log or a build attestation. Each entry has a <code>type</code> and an <code>id</code>, and SHOULD have a <code>digest</code> and an <code>href</code>. A reader MUST NOT treat an unsigned record as proof that an interaction took place.</p>
+</section>
+
+<section id="supersede">
+<h3>Replacing and Withdrawing</h3>
+<p>To change its mind, an evaluator issues a new signal whose <code>supersedes</code> is a reference to the old one, with its <code>id</code> and content digest. The issuer, the subject and the Space MUST be the same. To withdraw a signal without replacing it, the evaluator issues a superseding signal with an empty <code>judgments</code> array.</p>
+<p>The old signal stays in the log. It no longer counts once the new one is admitted. Because the match is on the digest, nobody can remove a signal by copying its <code>id</code>.</p>
+</section>
+
+<section id="replies">
+<h3>Replies</h3>
+<p>Whoever is judged can answer. A reply is a signal about a signal:</p>
+<ul>
+<li>its subject <code>id</code> is the <code>id</code> of the disputed signal, and its <code>release.digest</code> is that signal's content digest;</li>
+<li>its only judgment is a <code>verdict</code> on <code>https://agtp.cc/v3/terms#fair-judgment</code>, a criterion that every Space accepts in replies;</li>
+<li>its <code>relation</code> is <code>self</code>, because its issuer speaks for the party that was judged;</li>
+<li>it has no <code>supersedes</code>. To change a reply, its issuer withdraws it and sends another.</li>
+</ul>
+<p>The issuer MUST be the disputed signal's subject. If that subject is a <code>urn:air</code> name or an <code>https</code> address, the issuer MUST instead be the <code>did:web</code> or <code>did:webvh</code> DID of exactly the host it names, without a port or path. Nobody can reply for other kinds of subject.</p>
+<p>A Space MUST record a valid reply and return it wherever it returns the disputed signal, unless it has been withdrawn. Replies never change a score.</p>
+<div class="example" data-title="The agent's operator disputes part of Example 2"><!--SUBJECT:v3/examples/reply.json--></div>
+</section>
+</section>

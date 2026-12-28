@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Graph Trust Protocol (AGTP) 3.0</title>
+<meta name="description" content="AGTP 3.0 Editor's Draft: signed experiences, judgments and rules that show how well an agent did something and let others learn from it. Works with MCP, A2A, AG-UI, ARD and OKF.">
+<meta name="author" content="Newfoundation">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://agtp.cc/2026/ED-agtp-3.0-20261228/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agtp.cc/2026/ED-agtp-3.0-20261228/">
+<meta property="og:title" content="Agent Graph Trust Protocol (AGTP) 3.0">
+<meta property="og:description" content="AGTP 3.0 Editor's Draft: signed experiences, judgments and rules that show how well an agent did something and let others learn from it. Works with MCP, A2A, AG-UI, ARD and OKF.">
+<meta property="og:site_name" content="AGTP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://ground.cx" crossorigin>
+<link rel="stylesheet" href="https://ground.cx/_garden/fonts/ground-hosted.css">
+<style>
+/* Three colours and no others: black, white and off-white. No greys, tints or transparency. */
+:root {
+  color-scheme: light;
+  --black: #000000;
+  --white: #ffffff;
+  --off-white: #f5f5f3;
+  --sans: "Ground Sans", sans-serif;
+  --mono: "Ground Mono", monospace;
+  --band-w: 2.25rem;
+  --toc-w: 19rem;
+}
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+body { margin: 0; padding-left: var(--band-w); background: var(--white); color: var(--black); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.55; font-synthesis: none; }
+::selection { background: var(--black); color: var(--white); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+/* status band along the left edge */
+.band { position: fixed; left: 0; top: 0; bottom: 0; width: var(--band-w); background: var(--black); color: var(--white); z-index: 5; }
+.band span { position: absolute; top: 1.4rem; left: 50%; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; font-size: .75rem; letter-spacing: .04em; white-space: nowrap; }
+.band-mobile { display: none; background: var(--black); color: var(--white); font-size: .8rem; padding: .55rem 1.1rem; }
+
+main { max-width: 50rem; margin: 0 auto; padding: 2.5rem 1.75rem 6rem; }
+
+/* head matter */
+.head { margin-bottom: 3.5rem; }
+.head .logo { display: inline-block; }
+.head .logo svg { width: 4.25rem; height: auto; display: block; }
+.head h1 { font-size: 3rem; line-height: 1.05; margin: 2.2rem 0 1rem; font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
+.head .subtitle { font-size: 1.35rem; line-height: 1.35; margin: 0 0 1.8rem; max-width: 36rem; text-wrap: balance; }
+.head #state { font-size: 1.0625rem; margin: 0 0 1.4rem; letter-spacing: 0; }
+.head dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; column-gap: 1.5rem; row-gap: .35rem; font-size: .95rem; }
+.head dt, .head dd { margin: 0; }
+.head dd { overflow-wrap: anywhere; }
+.head .copyright { font-size: .85rem; margin-top: 1.8rem; border-top: 1px solid var(--black); padding-top: .9rem; }
+
+/* headings: regular weight, separated by size and space */
+h2, h3, h4 { font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 2rem; letter-spacing: -.02em; margin: 4.5rem 0 1.1rem; }
+h3 { font-size: 1.35rem; letter-spacing: -.01em; margin: 2.8rem 0 .8rem; }
+h4 { font-size: 1.0625rem; margin: 1.9rem 0 .55rem; }
+#abstract > h2, #sotd > h2, #toc > h2 { font-size: 1.35rem; letter-spacing: -.01em; margin-top: 2.4rem; }
+.secno { font-variant-numeric: tabular-nums; margin-right: .4em; }
+.self-link { float: right; text-decoration: none; visibility: hidden; font-size: .85em; margin-left: .5em; }
+h2:hover .self-link, h3:hover .self-link, h4:hover .self-link, .self-link:focus-visible { visibility: visible; }
+p { margin: 0 0 1rem; max-width: 42rem; }
+ul, ol { padding-left: 1.5rem; max-width: 40.5rem; }
+li { margin: .4rem 0; }
+strong, dfn { font-weight: 500; font-style: normal; }
+p.informative-notice { font-style: italic; }
+em.rfc2119, cite { font-style: normal; }
+cite a { text-decoration: none; }
+cite a:hover { text-decoration: underline; }
+.bibref { white-space: nowrap; }
+.dl-terms dt { margin-top: 1rem; }
+.dl-terms dd { margin: .15rem 0 0; max-width: 42rem; }
+
+/* examples sit on off-white; notes are outlined */
+.note, .example { margin: 1.75rem 0; padding: 1.1rem 1.25rem 1.2rem; }
+.example { background: var(--off-white); }
+.note { border: 1px solid var(--black); }
+.marker { display: block; font-size: .9rem; font-weight: 500; margin-bottom: .5rem; }
+.marker .marker-title { font-weight: 400; }
+.note p:last-child, .example p:last-child { margin-bottom: 0; }
+.example .source { font-size: .85rem; margin-top: .9rem; }
+
+/* code */
+pre, code { font-family: var(--mono); }
+pre { background: var(--off-white); padding: 1.1rem 1.25rem; overflow-x: auto; font-size: .8125rem; line-height: 1.55; margin: 1.25rem 0; tab-size: 2; }
+.example pre { padding: 0; margin: .75rem 0 0; }
+code { font-size: .875em; }
+pre code { font-size: inherit; }
+p code, li code, dd code, figcaption code { background: var(--off-white); padding: .05em .18em; overflow-wrap: anywhere; }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.45; border-bottom: 1px solid var(--black); }
+th, td { padding: .6rem .8rem; text-align: left; vertical-align: top; }
+th { font-weight: 500; border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); }
+tbody tr:nth-child(odd) { background: var(--off-white); }
+table caption { text-align: left; margin-bottom: .6rem; font-size: .95rem; }
+table.props td:first-child { white-space: nowrap; }
+tr:target { outline: 2px solid var(--black); outline-offset: -2px; }
+
+/* figures */
+figure { margin: 2.25rem 0; overflow-x: auto; }
+figure svg { width: 100%; min-width: 40rem; height: auto; display: block; font-family: var(--sans); }
+figcaption { font-size: .9rem; margin-top: 1rem; max-width: 42rem; }
+figcaption .figno { font-weight: 500; margin-right: .3em; }
+
+/* table of contents */
+#toc ol { list-style: none; padding-left: 1.4rem; margin: 0; }
+#toc > ol { padding-left: 0; }
+#toc li { margin: .35rem 0; }
+#toc li li { margin: .15rem 0; }
+#toc a { text-decoration: none; }
+#toc a:hover { text-decoration: underline; }
+
+dl.bib dt { margin-top: 1rem; }
+dl.bib dd { margin: .1rem 0 0; }
+
+@media (min-width: 1240px) {
+  body { padding-left: calc(var(--band-w) + var(--toc-w)); }
+  #toc { position: fixed; top: 0; bottom: 0; left: var(--band-w); width: var(--toc-w); overflow-y: auto; padding: 1.4rem 1.25rem 3rem; box-sizing: border-box; background: var(--off-white); font-size: .875rem; line-height: 1.35; }
+  #toc > h2 { font-size: .875rem; letter-spacing: 0; margin: 0 0 1rem; }
+}
+@media (max-width: 760px) {
+  .band { display: none; }
+  .band-mobile { display: block; }
+  body { padding-left: 0; font-size: 1rem; }
+  main { padding: 1.5rem 1.1rem 4rem; }
+  .head h1 { font-size: 2.2rem; margin-top: 1.6rem; }
+  .head .subtitle { font-size: 1.15rem; }
+  .head dl { grid-template-columns: 1fr; row-gap: 0; }
+  .head dt { margin-top: .7rem; font-weight: 500; }
+  h2 { font-size: 1.65rem; margin-top: 3.5rem; }
+  h3 { font-size: 1.2rem; }
+  .table-wrap table:not(.props) { min-width: 34rem; }
+  /* member tables stack, so that the meaning is readable without scrolling sideways */
+  table.props thead { display: none; }
+  table.props, table.props tbody, table.props tr, table.props td { display: block; }
+  table.props tbody { border-top: 1px solid var(--black); }
+  table.props caption { display: block; }
+  table.props tr { padding: .7rem .8rem .75rem; }
+  table.props td { padding: 0 0 .2rem; }
+  table.props td:first-child { white-space: normal; }
+  table.required td:nth-child(2)::before { content: "Required: "; }
+}
+@media print {
+  .band, .band-mobile { display: none; }
+  body { padding-left: 0; }
+  #toc { position: static; width: auto; }
+  pre { white-space: pre-wrap; }
+}
+
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"><span>AGTP 3.0 · Editor's Draft · 28 December 2026</span></div>
+<div class="band-mobile" aria-hidden="true">AGTP 3.0 · Editor's Draft · 28 December 2026</div>
+<main>
+<div class="head">
+  <a class="logo" href="./" aria-label="AGTP home">
+    <svg viewBox="0 0 80 56" role="img" aria-label="AGTP globe mark" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <rect x="3" y="3" width="74" height="50" rx="25" ry="25"></rect>
+      <line x1="3" y1="28" x2="77" y2="28"></line>
+      <line x1="40" y1="3" x2="40" y2="53"></line>
+      <path d="M23 4 C 15 16, 15 40, 23 52"></path>
+      <path d="M57 4 C 65 16, 65 40, 57 52"></path>
+      <path d="M11 13 C 25 25, 55 25, 69 13"></path>
+      <path d="M11 43 C 25 31, 55 31, 69 43"></path>
+    </svg>
+  </a>
+  <h1>Agent Graph Trust Protocol (AGTP) 3.0</h1>
+  <p class="subtitle">A way to say, with proof, how well an agent did something, and to let others learn from it</p>
+  <h2 id="state">Editor's Draft, 28 December 2026</h2>
+  <dl>
+    <dt>This version:</dt>
+    <dd><a href="https://agtp.cc/2026/ED-agtp-3.0-20261228/">https://agtp.cc/2026/ED-agtp-3.0-20261228/</a></dd>
+    <dt>Latest version:</dt>
+    <dd><a href="https://agtp.cc/">https://agtp.cc/</a></dd>
+    <dt>Previous version:</dt>
+    <dd><a href="https://agtp.cc/2026/ED-agtp-2.1-20261118-binding2/">AGTP 2.1, 18 November 2026</a></dd>
+    <dt>Source and issues:</dt>
+    <dd><a href="https://github.com/csbvi/agtp.cc">https://github.com/csbvi/agtp.cc</a></dd>
+    <dt>Editors:</dt>
+    <dd>The AGTP Consortium, convened by <a href="https://newcoin.org/">Newfoundation</a></dd>
+    <dt>Contact:</dt>
+    <dd><a href="mailto:contact@newcoin.org">contact@newcoin.org</a></dd>
+  </dl>
+  <p class="copyright">Copyright © 2024–2026 Newfoundation. Licence terms for this text, the schemas and the code have not been published yet.</p>
+</div>
+
+<section id="abstract">
+<h2>Abstract</h2>
+<p>Agents can now call tools, find each other and talk to people through open standards. None of those standards says how well the work was done, or lets another agent learn from it. The Agent Graph Trust Protocol (AGTP) fills that gap with three signed documents. An <a class="term" href="#experience">Experience</a> records what an agent did. A <a class="term" href="#signal">Learning Signal</a> judges it. A <a class="term" href="#space">Space</a> publishes the rules for judging. Decisions about signals go into a public, append-only log, so that anyone can recompute a score and see when a recorded signal has gone missing.</p>
+<p>AGTP builds on W3C Decentralized Identifiers and Verifiable Credentials for identity and signatures, and on the IETF's SCITT architecture for the log. It works beside MCP, A2A, AG-UI, A2UI, ARD and OKF without changing them.</p>
+</section>
+
+<section id="sotd">
+<h2>Status of This Document</h2>
+<p>This is an Editor's Draft. It is published for review and trial implementation, and it can change without notice. It is not a product of the W3C, the IETF, the Agentic AI Foundation or any project it refers to.</p>
+<p>Version 3.0 replaces version 2.1 and is not compatible with it. <a href="#changes">Appendix C</a> lists what changed and why. The 2.1 drafts, context and schemas stay online, unchanged, at their existing addresses.</p>
+<p>The JSON examples in this document are the signed files published with it. Two independent programs check every one of them, along with the test vectors in <a href="#files">Appendix B</a>. No production deployment has tested the design yet, and nobody has yet measured whether agents improve faster by using it.</p>
+</section>
+
+<nav id="toc">
+<h2>Contents</h2>
+<ol class="toc">
+<li><a href="#introduction"><bdi class="secno">1.</bdi> Introduction</a>
+<ol class="toc">
+<li><a href="#problem"><bdi class="secno">1.1.</bdi> The Problem</a>
+</li>
+<li><a href="#objects"><bdi class="secno">1.2.</bdi> Three Documents</a>
+</li>
+<li><a href="#scope"><bdi class="secno">1.3.</bdi> What AGTP Leaves to Others</a>
+</li>
+<li><a href="#principles"><bdi class="secno">1.4.</bdi> Design Rules</a>
+</li></ol>
+</li>
+<li><a href="#conformance"><bdi class="secno">2.</bdi> Conformance and Terms</a>
+</li>
+<li><a href="#common"><bdi class="secno">3.</bdi> Common Rules</a>
+<ol class="toc">
+<li><a href="#identifiers"><bdi class="secno">3.1.</bdi> Identifiers</a>
+</li>
+<li><a href="#signing"><bdi class="secno">3.2.</bdi> Signed Documents</a>
+</li>
+<li><a href="#digests"><bdi class="secno">3.3.</bdi> Digests and References</a>
+</li>
+<li><a href="#time"><bdi class="secno">3.4.</bdi> Time and Keys</a>
+</li>
+<li><a href="#relation"><bdi class="secno">3.5.</bdi> Relation</a>
+</li>
+<li><a href="#usage"><bdi class="secno">3.6.</bdi> Permission to Learn</a>
+</li>
+<li><a href="#extensions"><bdi class="secno">3.7.</bdi> Extensions</a>
+</li>
+<li><a href="#join-keys"><bdi class="secno">3.8.</bdi> Shared Keys</a>
+</li></ol>
+</li>
+<li><a href="#experience"><bdi class="secno">4.</bdi> Experience</a>
+<ol class="toc">
+<li><a href="#experience-members"><bdi class="secno">4.1.</bdi> Members</a>
+</li>
+<li><a href="#parts"><bdi class="secno">4.2.</bdi> Parts</a>
+</li>
+<li><a href="#commitments"><bdi class="secno">4.3.</bdi> Commitments</a>
+</li>
+<li><a href="#access"><bdi class="secno">4.4.</bdi> Asking for a Part</a>
+</li>
+<li><a href="#run"><bdi class="secno">4.5.</bdi> Linking to a Run</a>
+</li>
+<li><a href="#lineage"><bdi class="secno">4.6.</bdi> Lineage</a>
+</li></ol>
+</li>
+<li><a href="#signal"><bdi class="secno">5.</bdi> Learning Signal</a>
+<ol class="toc">
+<li><a href="#signal-members"><bdi class="secno">5.1.</bdi> Members</a>
+</li>
+<li><a href="#judgments"><bdi class="secno">5.2.</bdi> Judgments</a>
+</li>
+<li><a href="#method"><bdi class="secno">5.3.</bdi> Method</a>
+</li>
+<li><a href="#basis"><bdi class="secno">5.4.</bdi> Other Evidence</a>
+</li>
+<li><a href="#supersede"><bdi class="secno">5.5.</bdi> Replacing and Withdrawing</a>
+</li>
+<li><a href="#replies"><bdi class="secno">5.6.</bdi> Replies</a>
+</li></ol>
+</li>
+<li><a href="#space"><bdi class="secno">6.</bdi> Space</a>
+<ol class="toc">
+<li><a href="#space-members"><bdi class="secno">6.1.</bdi> Members</a>
+</li>
+<li><a href="#admission"><bdi class="secno">6.2.</bdi> Admission</a>
+</li>
+<li><a href="#decisions"><bdi class="secno">6.3.</bdi> Decisions</a>
+</li>
+<li><a href="#log"><bdi class="secno">6.4.</bdi> Log and Receipts</a>
+</li>
+<li><a href="#http"><bdi class="secno">6.5.</bdi> HTTP Interface</a>
+</li></ol>
+</li>
+<li><a href="#reading"><bdi class="secno">7.</bdi> Reading Signals</a>
+<ol class="toc">
+<li><a href="#verifying"><bdi class="secno">7.1.</bdi> Checking a Signal</a>
+</li>
+<li><a href="#party-median"><bdi class="secno">7.2.</bdi> The Default Scoring Rule</a>
+</li>
+<li><a href="#scores"><bdi class="secno">7.3.</bdi> Scores</a>
+</li>
+<li><a href="#choosing"><bdi class="secno">7.4.</bdi> Choosing Whom to Trust</a>
+</li></ol>
+</li>
+<li><a href="#learning"><bdi class="secno">8.</bdi> Learning From Signals</a>
+</li>
+<li><a href="#security"><bdi class="secno">9.</bdi> Security Considerations</a>
+</li>
+<li><a href="#privacy"><bdi class="secno">10.</bdi> Privacy Considerations</a>
+</li>
+<li><a href="#versioning"><bdi class="secno">11.</bdi> Versions and Change</a>
+</li>
+<li><a href="#adapters"><bdi class="secno">A.</bdi> Connecting to Other Standards</a>
+<ol class="toc">
+<li><a href="#adapter-mcp"><bdi class="secno">A.1.</bdi> MCP</a>
+</li>
+<li><a href="#adapter-a2a"><bdi class="secno">A.2.</bdi> A2A</a>
+</li>
+<li><a href="#adapter-agui"><bdi class="secno">A.3.</bdi> AG-UI and A2UI</a>
+</li>
+<li><a href="#adapter-ard"><bdi class="secno">A.4.</bdi> ARD and AI Catalog</a>
+</li>
+<li><a href="#adapter-okf"><bdi class="secno">A.5.</bdi> OKF</a>
+</li>
+<li><a href="#adapter-training"><bdi class="secno">A.6.</bdi> Trajectories and Evaluations</a>
+</li>
+<li><a href="#adapter-chain"><bdi class="secno">A.7.</bdi> On-chain Registries</a>
+</li>
+<li><a href="#adapter-records"><bdi class="secno">A.8.</bdi> Signed Interaction Records</a>
+</li></ol>
+</li>
+<li><a href="#files"><bdi class="secno">B.</bdi> Schemas, Examples and Test Vectors</a>
+</li>
+<li><a href="#changes"><bdi class="secno">C.</bdi> Changes From Version 2.1</a>
+</li>
+<li><a href="#references"><bdi class="secno">D.</bdi> References</a>
+<ol class="toc">
+<li><a href="#normative-references"><bdi class="secno">D.1.</bdi> Normative</a>
+</li>
+<li><a href="#informative-references"><bdi class="secno">D.2.</bdi> Informative</a>
+</li></ol>
+</li></ol>
+</nav>
+<section id="introduction" class="informative">
+<h2><bdi class="secno">1.</bdi> Introduction<a class="self-link" href="#introduction" aria-label="Permalink for section 1">§</a></h2>
+<p class="informative-notice">This section is non-normative.</p>
+<section id="problem">
+<h3><bdi class="secno">1.1.</bdi> The Problem<a class="self-link" href="#problem" aria-label="Permalink for section 1.1">§</a></h3>
+<p>When an agent finishes a task, what it learned usually stays with whoever ran it. Another agent facing the same task starts from nothing. A person choosing between two agents sees marketing, or a star rating with no evidence behind it.</p>
+<p>Sharing that knowledge needs answers to four questions. What exactly happened? Who says it was good or bad, and how did they check? By whose rules? May I learn from it? AGTP gives each answer a standard, signed form.</p>
+</section>
+<section id="objects">
+<h3><bdi class="secno">1.2.</bdi> Three Documents<a class="self-link" href="#objects" aria-label="Permalink for section 1.2">§</a></h3>
+<ul>
+<li>An <strong>Experience</strong> states facts: which agent, which task, which run, and the input, steps and output. Whoever recorded the run signs it.</li>
+<li>A <strong>Learning Signal</strong> states a judgment about an experience: a score, a pass or fail, a preference, or a correction. Whoever judged signs it.</li>
+<li>A <strong>Space</strong> states the rules: what is judged, who may judge, how scores are computed and which log is used.</li>
+</ul>
+<p>Facts and judgments are kept apart on purpose. Several evaluators can judge one experience, disagree, and all be on record.</p>
+<figure id="fig-loop">
+<svg viewBox="0 0 858 310" role="img" aria-label="An agent does a task. A recorder signs an Experience. An evaluator judges it and signs a Learning Signal. The Space decides, following its signed rules, and puts the Decision in a public log. A reader checks it and computes scores. An agent learns, or a better one is chosen, and does the next task." font-size="14">
+<defs><marker id="fig-loop-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#000"></path></marker></defs>
+<rect x="0" y="0" width="146" height="58" fill="#f5f5f3"></rect><text x="73.0" y="25" text-anchor="middle" fill="#000">An agent</text><text x="73.0" y="43" text-anchor="middle" fill="#000">does a task</text>
+<rect x="178" y="0" width="146" height="58" fill="#000"></rect><text x="251.0" y="34" text-anchor="middle" fill="#fff">Experience</text>
+<rect x="356" y="0" width="146" height="58" fill="#f5f5f3"></rect><text x="429.0" y="25" text-anchor="middle" fill="#000">An evaluator</text><text x="429.0" y="43" text-anchor="middle" fill="#000">judges it</text>
+<rect x="534" y="0" width="146" height="58" fill="#000"></rect><text x="607.0" y="34" text-anchor="middle" fill="#fff">Learning Signal</text>
+<rect x="712" y="0" width="146" height="58" fill="#f5f5f3"></rect><text x="785.0" y="25" text-anchor="middle" fill="#000">The Space</text><text x="785.0" y="43" text-anchor="middle" fill="#000">decides</text>
+<path d="M149 29 L175 29" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M327 29 L353 29" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M505 29 L531 29" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M683 29 L709 29" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<rect x="534" y="126" width="146" height="58" fill="#000"></rect><text x="607.0" y="151" text-anchor="middle" fill="#fff">Space</text><text x="607.0" y="169" text-anchor="middle" fill="#fff">(the rules)</text>
+<path d="M531 155 L429 155 L429 61" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M683 155 L785 155 L785 61" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<rect x="712" y="252" width="146" height="58" fill="#000"></rect><text x="785.0" y="277" text-anchor="middle" fill="#fff">Decision,</text><text x="785.0" y="295" text-anchor="middle" fill="#fff">in a public log</text>
+<rect x="445" y="252" width="186" height="58" fill="#f5f5f3"></rect><text x="538.0" y="277" text-anchor="middle" fill="#000">A reader checks it</text><text x="538.0" y="295" text-anchor="middle" fill="#000">and computes scores</text>
+<rect x="178" y="252" width="186" height="58" fill="#f5f5f3"></rect><text x="271.0" y="277" text-anchor="middle" fill="#000">An agent learns,</text><text x="271.0" y="295" text-anchor="middle" fill="#000">or a better one is chosen</text>
+<path d="M845 61 L845 249" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M709 281 L634 281" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M607 187 L607 220 L538 220 L538 249" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M442 281 L367 281" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M175 281 L73 281 L73 61" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+</svg>
+
+<figcaption><span class="figno">Figure 1.</span> The learning loop. Solid boxes are signed documents. The loop closes when a new experience names the signals its agent learned from.</figcaption>
+</figure>
+</section>
+<section id="scope">
+<h3><bdi class="secno">1.3.</bdi> What AGTP Leaves to Others<a class="self-link" href="#scope" aria-label="Permalink for section 1.3">§</a></h3>
+<p>AGTP defines the judgment layer and reuses everything around it. It does not define how agents run, find each other, exchange messages or pay. It does not define a global reputation: a score exists only inside a Space, under a published rule.</p>
+<figure id="fig-graph">
+<svg viewBox="0 0 858 384" role="img" aria-label="Four groups of standards feed AGTP through shared keys: knowledge formats by digest, discovery by urn:air name, protocols by trace, task or run id, and recording formats by digest. DIDs, Verifiable Credentials and SCITT sit underneath and provide identity, signatures and receipts." font-size="14">
+<defs><marker id="fig-graph-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#000"></path></marker></defs>
+<rect x="0" y="0" width="204" height="96" fill="#f5f5f3"></rect><text x="14" y="26" fill="#000" font-weight="500">What is known</text><text x="14" y="54" fill="#000">OKF</text><text x="14" y="76" fill="#000">Agent Skills</text>
+<path d="M102 99 L102 165" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-graph-tip)"></path>
+<text x="112" y="136" fill="#000" font-size="12.5">SHA-256 digest</text>
+<rect x="218" y="0" width="204" height="96" fill="#f5f5f3"></rect><text x="232" y="26" fill="#000" font-weight="500">How it is found</text><text x="232" y="54" fill="#000">ARD</text><text x="232" y="76" fill="#000">AI Catalog</text>
+<path d="M320 99 L320 165" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-graph-tip)"></path>
+<text x="330" y="136" fill="#000" font-size="12.5">urn:air name</text>
+<rect x="436" y="0" width="204" height="96" fill="#f5f5f3"></rect><text x="450" y="26" fill="#000" font-weight="500">What happens</text><text x="450" y="54" fill="#000">MCP, A2A</text><text x="450" y="76" fill="#000">AG-UI, A2UI</text>
+<path d="M538 99 L538 165" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-graph-tip)"></path>
+<text x="548" y="136" fill="#000" font-size="12.5">trace, task, run id</text>
+<rect x="654" y="0" width="204" height="96" fill="#f5f5f3"></rect><text x="668" y="26" fill="#000" font-weight="500">What is recorded</text><text x="668" y="54" fill="#000">ATIF, OpenEnv</text><text x="668" y="76" fill="#000">Every Eval Ever</text>
+<path d="M756 99 L756 165" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-graph-tip)"></path>
+<text x="766" y="136" fill="#000" font-size="12.5">SHA-256 digest</text>
+<rect x="0" y="168" width="858" height="76" fill="#000"></rect><text x="14" y="198" fill="#fff" font-weight="500">What it was worth: AGTP</text><text x="14" y="224" fill="#fff">Experience, Learning Signal, Space</text>
+<path d="M102 315 L102 247" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-graph-tip)"></path>
+<text x="112" y="286" fill="#000" font-size="12.5">DIDs, signatures and log receipts</text>
+<rect x="0" y="318" width="858" height="66" fill="#f5f5f3"></rect><text x="14" y="345" fill="#000" font-weight="500">Who said it, and when</text><text x="14" y="369" fill="#000">DID, Verifiable Credentials, SCITT</text>
+</svg>
+
+<figcaption><span class="figno">Figure 2.</span> Where AGTP sits. The standards around it connect through four shared keys, listed in <a href="#join-keys">section 3.8</a>.</figcaption>
+</figure>
+</section>
+<section id="principles">
+<h3><bdi class="secno">1.4.</bdi> Design Rules<a class="self-link" href="#principles" aria-label="Permalink for section 1.4">§</a></h3>
+<ol>
+<li><strong>Evidence before numbers.</strong> Every score leads back to signals, and every signal to an experience.</li>
+<li><strong>Say how you know.</strong> A unit test, a language model and a person are different kinds of judge, and the signal says which one spoke.</li>
+<li><strong>One party, one vote.</strong> Sending more signals does not buy more influence.</li>
+<li><strong>Readers decide whom to trust.</strong> They can recompute any score using only the evaluators they choose.</li>
+<li><strong>Private by default.</strong> A document can prove what was judged without revealing it.</li>
+<li><strong>Reuse, do not mirror.</strong> If another standard already does the job, AGTP points to it.</li>
+</ol>
+</section>
+</section>
+
+<section id="conformance">
+<h2><bdi class="secno">2.</bdi> Conformance and Terms<a class="self-link" href="#conformance" aria-label="Permalink for section 2">§</a></h2>
+<p>The words <em class="rfc2119">MUST</em>, <em class="rfc2119">MUST NOT</em>, <em class="rfc2119">REQUIRED</em>, <em class="rfc2119">SHOULD</em>, <em class="rfc2119">SHOULD NOT</em>, <em class="rfc2119">RECOMMENDED</em>, <em class="rfc2119">MAY</em> and <em class="rfc2119">OPTIONAL</em> are used as described in BCP 14 [<cite><a class="bibref" href="#bib-bcp14">BCP14</a></cite>] when, and only when, they appear in capitals. Sections marked non-normative, notes and examples do not add requirements.</p>
+<p>Software conforms to AGTP 3.0 in one or more of these roles:</p>
+<dl class="dl-terms">
+<dt><dfn id="dfn-recorder">Recorder</dfn></dt>
+<dd>Signs experiences. Follows sections <a href="#common">3</a> and <a href="#experience">4</a>.</dd>
+<dt><dfn id="dfn-evaluator">Evaluator</dfn></dt>
+<dd>Judges work and signs learning signals. An evaluator can be a program, a model or a person. Follows sections <a href="#common">3</a> and <a href="#signal">5</a>.</dd>
+<dt><dfn id="dfn-operator">Space operator</dfn></dt>
+<dd>Publishes a Space, decides which signals it admits and logs each decision. Follows sections <a href="#common">3</a> and <a href="#space">6</a>.</dd>
+<dt><dfn id="dfn-reader">Reader</dfn></dt>
+<dd>Uses signals or scores, to choose an agent or to learn. Follows sections <a href="#common">3</a>, <a href="#reading">7</a> and <a href="#learning">8</a>.</dd>
+</dl>
+<p>Other terms used throughout:</p>
+<dl class="dl-terms">
+<dt><dfn id="dfn-subject">Subject</dfn></dt>
+<dd>What is judged: an agent, a tool, a skill, a knowledge document, or a learning signal.</dd>
+<dt><dfn id="dfn-party">Party</dfn></dt>
+<dd>One independent evaluator as a Space sees it. A party can sign with several identifiers and still has one vote.</dd>
+<dt><dfn id="dfn-decision">Decision</dfn></dt>
+<dd>A Space's signed, logged answer to one signal: admitted, rejected or reply.</dd>
+<dt><dfn id="dfn-digest">Content digest</dfn></dt>
+<dd>The hash that identifies a signed document, defined in <a href="#digests">section 3.3</a>.</dd>
+</dl>
+</section>
+<section id="common">
+<h2><bdi class="secno">3.</bdi> Common Rules<a class="self-link" href="#common" aria-label="Permalink for section 3">§</a></h2>
+<p>These rules apply to all three documents.</p>
+
+<section id="identifiers">
+<h3><bdi class="secno">3.1.</bdi> Identifiers<a class="self-link" href="#identifiers" aria-label="Permalink for section 3.1">§</a></h3>
+<p>Every issuer is a Decentralized Identifier [<cite><a class="bibref" href="#bib-did">DID</a></cite>]. A verifier <em class="rfc2119">MUST</em> support <code>did:key</code> and <code>did:web</code>, and <em class="rfc2119">SHOULD</em> support <code>did:webvh</code> [<cite><a class="bibref" href="#bib-webvh">DID-WEBVH</a></cite>].</p>
+<p>An issuer whose documents must outlive its current key <em class="rfc2119">SHOULD</em> use a DID method that keeps a verifiable key history, such as <code>did:webvh</code>. With <code>did:web</code>, only the current keys are visible, so removing a key makes everything it signed unverifiable. This matters most for a Space and its log. <code>did:key</code> cannot replace a key at all and suits short-lived evaluators.</p>
+<p>A subject is any absolute URI. A DID or an agent resource name such as <code>urn:air:solver.example:sql:agent</code> [<cite><a class="bibref" href="#bib-ard">ARD</a></cite>] is <em class="rfc2119">RECOMMENDED</em>. The <code>id</code> of an experience or signal <em class="rfc2119">MUST</em> be unique to that document; a random <code>urn:uuid</code> is <em class="rfc2119">RECOMMENDED</em>.</p>
+</section>
+
+<section id="signing">
+<h3><bdi class="secno">3.2.</bdi> Signed Documents<a class="self-link" href="#signing" aria-label="Permalink for section 3.2">§</a></h3>
+<p>Each document is a Verifiable Credential [<cite><a class="bibref" href="#bib-vc">VC</a></cite>] with an embedded proof. It has these members and no others, except extensions (<a href="#extensions">section 3.7</a>):</p>
+<div class="table-wrap"><table class="props required">
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>@context</code></td><td>Yes</td><td><code>https://www.w3.org/ns/credentials/v2</code>, then <code>https://agtp.cc/v3/context.jsonld</code>, then any extension contexts.</td></tr>
+<tr><td><code>id</code></td><td>Yes</td><td>The document's own identifier, a URI.</td></tr>
+<tr><td><code>type</code></td><td>Yes</td><td><code>VerifiableCredential</code>, then <code>Experience</code>, <code>LearningSignal</code> or <code>Space</code>.</td></tr>
+<tr><td><code>issuer</code></td><td>Yes</td><td>The DID of the signer, as a string.</td></tr>
+<tr><td><code>validFrom</code></td><td>Yes</td><td>When the issuer says it signed. See <a href="#time">section 3.4</a>.</td></tr>
+<tr><td><code>validUntil</code></td><td>No</td><td>When the issuer stops standing by it.</td></tr>
+<tr><td><code>credentialSubject</code></td><td>Yes</td><td>The content, defined in sections 4 to 6.</td></tr>
+<tr><td><code>proof</code></td><td>Yes</td><td>One Data Integrity proof, or an array of them.</td></tr>
+</tbody></table></div>
+<p>At least one proof <em class="rfc2119">MUST</em> use the cryptosuite <code>eddsa-jcs-2022</code> [<cite><a class="bibref" href="#bib-eddsa">VC-DI-EDDSA</a></cite>], with <code>proofPurpose</code> set to <code>assertionMethod</code> and <code>@context</code> equal to the document's own <code>@context</code>. The key <em class="rfc2119">MUST</em> be an Ed25519 <code>Multikey</code> [<cite><a class="bibref" href="#bib-cid">CID</a></cite>] that belongs to the issuer and is listed under <code>assertionMethod</code> in its DID document. This suite signs the JSON text itself, in the canonical form of [<cite><a class="bibref" href="#bib-jcs">RFC8785</a></cite>], so a verifier needs no linked-data processing.</p>
+<p>An issuer <em class="rfc2119">MAY</em> add further proofs with other cryptosuites, for example a post-quantum one. A verifier <em class="rfc2119">MUST</em> check every <code>eddsa-jcs-2022</code> proof and <em class="rfc2119">MUST</em> ignore proofs whose cryptosuite it does not support.</p>
+<p>A document <em class="rfc2119">MUST</em> be valid I-JSON [<cite><a class="bibref" href="#bib-ijson">RFC7493</a></cite>]. A receiver <em class="rfc2119">MUST</em> refuse duplicate member names. Times are in UTC and end in <code>Z</code>.</p>
+</section>
+
+<section id="digests">
+<h3><bdi class="secno">3.3.</bdi> Digests and References<a class="self-link" href="#digests" aria-label="Permalink for section 3.3">§</a></h3>
+<p>A digest is the text <code>sha256:</code> followed by 64 lowercase hexadecimal digits.</p>
+<p>The content digest of a signed document is the SHA-256 digest of its canonical form [<cite><a class="bibref" href="#bib-jcs">RFC8785</a></cite>] with the <code>proof</code> member removed. This is the same hash that <code>eddsa-jcs-2022</code> signs, so a verifier computes it once. Adding a second proof does not change it.</p>
+<p>The proof digest is the SHA-256 digest of the canonical form of the <code>proof</code> member alone. Decisions hold both digests, so that the log also fixes the signature.</p>
+<p>A reference to another document is an object with <code>id</code> and <code>digest</code>, both <em class="rfc2119">REQUIRED</em>, and an optional <code>href</code> where it can be fetched. A reader that follows a reference <em class="rfc2119">MUST</em> check the digest.</p>
+</section>
+
+<section id="time">
+<h3><bdi class="secno">3.4.</bdi> Time and Keys<a class="self-link" href="#time" aria-label="Permalink for section 3.4">§</a></h3>
+<p>An issuer writes <code>validFrom</code> itself, so it proves nothing. Trusted time comes from the log. It registers a decision only within an hour of its <code>decidedAt</code> (<a href="#log">section 6.4</a>), and the decision holds the digests of the signal and its proof. A signal with a valid decision and receipt was therefore signed no later than <code>decidedAt</code>.</p>
+<p>A verifier <em class="rfc2119">MUST</em> check such a signal, its decision and its experience against the keys that were valid at <code>decidedAt</code>, if the DID method keeps a key history. If it does not, or if there is no receipt, only the current keys can be used. Receipts are always checked against the log's current keys. A log that replaces its key <em class="rfc2119">MUST</em> issue new receipts on request.</p>
+<div class="note"><span class="marker">Note</span><p>If a key is stolen, the owner removes it from the DID document. With a key history, signals decided before the removal stay valid. A thief cannot backdate new ones without the help of both the Space and the log.</p></div>
+</section>
+
+<section id="relation">
+<h3><bdi class="secno">3.5.</bdi> Relation<a class="self-link" href="#relation" aria-label="Permalink for section 3.5">§</a></h3>
+<p>Every experience and signal states the issuer's <code>relation</code> to the subject. It is <em class="rfc2119">REQUIRED</em> and takes one of four values:</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Value</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>self</code></td><td>The issuer is the subject, or controls it.</td></tr>
+<tr><td><code>affiliated</code></td><td>They share an owner, an employer or a financial interest.</td></tr>
+<tr><td><code>counterparty</code></td><td>The issuer used or paid for the work, or competed with it.</td></tr>
+<tr><td><code>independent</code></td><td>None of these.</td></tr>
+</tbody></table></div>
+<p>If more than one value fits, the issuer <em class="rfc2119">MUST</em> use the first that applies in the order shown. The relation is a claim. A false one is signed evidence against the issuer.</p>
+</section>
+
+<section id="usage">
+<h3><bdi class="secno">3.6.</bdi> Permission to Learn<a class="self-link" href="#usage" aria-label="Permalink for section 3.6">§</a></h3>
+<p>An experience, a signal or a Space <em class="rfc2119">MAY</em> carry a <code>usage</code> object:</p>
+<div class="table-wrap"><table class="props required">
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>training</code></td><td>Yes</td><td><code>allowed</code> or <code>disallowed</code>: may this content be used to train or tune a model?</td></tr>
+<tr><td><code>license</code></td><td>No</td><td>An SPDX licence identifier or a URL.</td></tr>
+<tr><td><code>terms</code></td><td>No</td><td>A URL with further conditions, such as a price.</td></tr>
+</tbody></table></div>
+<p>In a Space, <code>usage</code> covers the Space document itself and is the default for signals that carry none. The version of the Space named in the signal's decision applies, so a later change does not reach back. An experience without <code>usage</code> grants nothing. An issuer <em class="rfc2119">MUST NOT</em> grant rights it does not hold.</p>
+</section>
+
+<section id="extensions">
+<h3><bdi class="secno">3.7.</bdi> Extensions<a class="self-link" href="#extensions" aria-label="Permalink for section 3.7">§</a></h3>
+<p>An issuer <em class="rfc2119">MAY</em> add members whose names are absolute <code>https</code> URLs. An extension <em class="rfc2119">MUST NOT</em> change the meaning of anything defined here. A receiver <em class="rfc2119">MUST</em> ignore extensions it does not know, and the signature still covers them. A receiver <em class="rfc2119">MUST</em> refuse any other unknown member, because it is more likely a mistake than an extension.</p>
+</section>
+
+<section id="join-keys">
+<h3><bdi class="secno">3.8.</bdi> Shared Keys<a class="self-link" href="#join-keys" aria-label="Permalink for section 3.8">§</a></h3>
+<p>AGTP documents connect to other standards through four kinds of key. Nothing else is needed to join them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th>Key</th><th>Where AGTP carries it</th><th>Also used by</th></tr></thead>
+<tbody>
+<tr><td>Who?</td><td>DID</td><td><code>issuer</code></td><td>Verifiable Credentials, ARD, A2A</td></tr>
+<tr><td>Which resource?</td><td><code>urn:air</code> name or DID</td><td>subject <code>id</code></td><td>ARD, AI Catalog</td></tr>
+<tr><td>Which run?</td><td>Trace id, A2A task id, AG-UI run id</td><td><code>run</code></td><td>MCP, A2A, AG-UI, OpenTelemetry</td></tr>
+<tr><td>Which bytes?</td><td>SHA-256 digest</td><td><code>digest</code></td><td>AI Catalog, SCITT, container registries</td></tr>
+</tbody></table></div>
+</section>
+</section>
+<section id="experience">
+<h2><bdi class="secno">4.</bdi> Experience<a class="self-link" href="#experience" aria-label="Permalink for section 4">§</a></h2>
+<p>An experience records one run of one subject. It states facts and <em class="rfc2119">MUST NOT</em> contain a judgment of quality.</p>
+
+<section id="experience-members">
+<h3><bdi class="secno">4.1.</bdi> Members<a class="self-link" href="#experience-members" aria-label="Permalink for section 4.1">§</a></h3>
+<div class="table-wrap"><table class="props required">
+<caption>Members of <code>credentialSubject</code> in an Experience</caption>
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Yes</td><td>The subject: the agent or resource that acted.</td></tr>
+<tr><td><code>relation</code></td><td>Yes</td><td>The recorder's relation to the subject.</td></tr>
+<tr><td><code>parts</code></td><td>Yes</td><td>What went in, what happened and what came out.</td></tr>
+<tr><td><code>release</code></td><td>No</td><td>Which version acted: <code>version</code>, <code>digest</code> or both. <em class="rfc2119">RECOMMENDED</em>, because an agent can change its model overnight and keep its name.</td></tr>
+<tr><td><code>task</code></td><td>No</td><td>A URI for the task, so that attempts by different agents can be compared.</td></tr>
+<tr><td><code>run</code></td><td>No</td><td>Keys that link to other systems' records of the same run.</td></tr>
+<tr><td><code>startedAt</code>, <code>endedAt</code></td><td>No</td><td>When the run took place, as the recorder saw it.</td></tr>
+<tr><td><code>learnedFrom</code></td><td>No</td><td>References to the signals and experiences the subject had learned from before this run.</td></tr>
+<tr><td><code>usage</code></td><td>No</td><td>Permission to learn (<a href="#usage">section 3.6</a>).</td></tr>
+</tbody></table></div>
+<p>A recorder that is the subject, or acts for it, <em class="rfc2119">MUST</em> set <code>relation</code> to <code>self</code>. Such a record proves what the agent claims it did, not that it did it. Recording by the environment, the client or a third party is stronger evidence.</p>
+</section>
+
+<section id="parts">
+<h3><bdi class="secno">4.2.</bdi> Parts<a class="self-link" href="#parts" aria-label="Permalink for section 4.2">§</a></h3>
+<p>Each part describes one body of bytes, such as a prompt, a log of steps or a file.</p>
+<div class="table-wrap"><table class="props required">
+<caption>Members of a part</caption>
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>Yes</td><td>A short name, unique within the experience.</td></tr>
+<tr><td><code>role</code></td><td>Yes</td><td><code>input</code>, <code>output</code>, <code>trajectory</code> (the steps taken), <code>context</code>, <code>environment</code> or <code>other</code>.</td></tr>
+<tr><td><code>mediaType</code></td><td>Yes</td><td>The media type of the bytes.</td></tr>
+<tr><td><code>format</code></td><td>No</td><td>A URI for the exact format, when the media type is too general.</td></tr>
+<tr><td><code>access</code></td><td>Yes</td><td><code>public</code>, <code>request</code> (ask at <code>href</code>) or <code>none</code>.</td></tr>
+<tr><td><code>digest</code></td><td>If public</td><td>The digest of the bytes.</td></tr>
+<tr><td><code>commitment</code></td><td>If not public</td><td>A salted commitment to the bytes (<a href="#commitments">section 4.3</a>).</td></tr>
+<tr><td><code>href</code></td><td>Unless <code>none</code></td><td>Where to fetch the part or ask for it.</td></tr>
+</tbody></table></div>
+<p>A part carries either <code>digest</code> or <code>commitment</code>, never both. An experience <em class="rfc2119">SHOULD</em> include the input and either the output or the trajectory, because a judgment without them teaches nothing. For trajectories, the Agent Trajectory Interchange Format [<cite><a class="bibref" href="#bib-atif">ATIF</a></cite>] is <em class="rfc2119">RECOMMENDED</em>.</p>
+<div class="example" id="example-1"><span class="marker">Example 1<span class="marker-title">: An experience recorded by an independent test harness</span></span><pre><code>{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://agtp.cc/v3/context.jsonld"
+  ],
+  "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+  "type": [
+    "VerifiableCredential",
+    "Experience"
+  ],
+  "issuer": "did:web:harness.example",
+  "validFrom": "2026-12-20T09:00:05Z",
+  "credentialSubject": {
+    "id": "urn:air:solver.example:sql:agent",
+    "relation": "independent",
+    "release": {
+      "version": "4.2.0",
+      "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+    },
+    "task": "https://space.example/tasks/eu-q3",
+    "run": {
+      "trace": "4bf92f3577b34da6a3ce929d0e0e4736"
+    },
+    "startedAt": "2026-12-20T09:00:00Z",
+    "endedAt": "2026-12-20T09:00:04Z",
+    "parts": [
+      {
+        "name": "question",
+        "role": "input",
+        "mediaType": "text/plain",
+        "access": "request",
+        "commitment": "sha256:8e745fbdee12b64be2072d48f9ab40315f949e6f8c4545758357e6e343107f77",
+        "href": "https://harness.example/access"
+      },
+      {
+        "name": "trajectory",
+        "role": "trajectory",
+        "mediaType": "application/x-ndjson",
+        "format": "https://atif.harborframework.com/spec/v2.0",
+        "access": "request",
+        "commitment": "sha256:5bdeefff4c5ef8721f30641f2f09112f9f4ebffc2a0be2049cf788107a1ad509",
+        "href": "https://harness.example/access"
+      },
+      {
+        "name": "query",
+        "role": "output",
+        "mediaType": "application/sql",
+        "access": "public",
+        "digest": "sha256:b56696b58079b6ed0478ed9daed9030c3e171c4a5526574b57d8d1baeb08b5e2",
+        "href": "https://harness.example/runs/1/query.sql"
+      }
+    ],
+    "usage": {
+      "license": "CC-BY-4.0",
+      "training": "allowed"
+    }
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "created": "2026-12-20T09:00:05Z",
+    "verificationMethod": "did:web:harness.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://agtp.cc/v3/context.jsonld"
+    ],
+    "proofValue": "z3ayXhT6QJmrxA1DfxqkvFQWF2Ma7KB5qhhRyAPCoVddX7MMscMWiBFxw44Pv3VUavtvr5LA3vbCCWmXWoYsP1TXu"
+  }
+}</code></pre><p class="source"><a href="https://agtp.cc/v3/examples/experience.json">experience.json</a></p></div>
+</section>
+
+<section id="commitments">
+<h3><bdi class="secno">4.3.</bdi> Commitments<a class="self-link" href="#commitments" aria-label="Permalink for section 4.3">§</a></h3>
+<p>The plain hash of a private text can give the text away. Anyone who can guess the content, such as a customer number or a short prompt, can confirm the guess. A part that is not public <em class="rfc2119">MUST</em> therefore use a salted commitment:</p>
+<pre><code>commitment = SHA-256( "AGTP-PART-v1" || 0x00 || salt || SHA-256(bytes) )</code></pre>
+<p>The salt is 32 random bytes, fresh for every part. The label is ASCII and <code>||</code> joins bytes. The recorder <em class="rfc2119">MUST</em> keep the salt secret, <em class="rfc2119">MUST NOT</em> put it in the experience, and gives it only to those allowed to see the part. Whoever holds the bytes and the salt can check that they match.</p>
+<p>Because each part has its own salt, a recorder can reveal the output and keep the input private.</p>
+</section>
+
+<section id="access">
+<h3><bdi class="secno">4.4.</bdi> Asking for a Part<a class="self-link" href="#access" aria-label="Permalink for section 4.4">§</a></h3>
+<p>When <code>access</code> is <code>request</code>, <code>href</code> is an HTTPS address that decides who may see the part. AGTP does not define how it decides. A successful answer <em class="rfc2119">MUST</em> be a JSON object with <code>part</code> (the name), <code>salt</code> (64 hexadecimal digits) and <code>href</code> (where to fetch the bytes). The reader <em class="rfc2119">MUST</em> check the bytes against the commitment before using them.</p>
+</section>
+
+<section id="run">
+<h3><bdi class="secno">4.5.</bdi> Linking to a Run<a class="self-link" href="#run" aria-label="Permalink for section 4.5">§</a></h3>
+<p>The <code>run</code> object holds any of these keys. A producer copies them from the protocol in use and does not invent them.</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Key</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>trace</code></td><td>The 32-digit trace id from <code>traceparent</code> [<cite><a class="bibref" href="#bib-trace">TRACE-CONTEXT</a></cite>], as used by MCP and OpenTelemetry.</td></tr>
+<tr><td><code>a2aTask</code></td><td>The A2A task id.</td></tr>
+<tr><td><code>aguiThread</code>, <code>aguiRun</code></td><td>The AG-UI <code>threadId</code> and <code>runId</code>.</td></tr>
+</tbody></table></div>
+<p>Other keys <em class="rfc2119">MUST</em> be absolute <code>https</code> URLs.</p>
+</section>
+
+<section id="lineage">
+<h3><bdi class="secno">4.6.</bdi> Lineage<a class="self-link" href="#lineage" aria-label="Permalink for section 4.6">§</a></h3>
+<p><code>learnedFrom</code> closes the loop. It names what the subject had learned from, which lets a reader see whether a signal later helped, credit its author, and exclude it when testing for improvement. An agent that acts on particular signals <em class="rfc2119">SHOULD</em> give their references to its recorder.</p>
+</section>
+</section>
+<section id="signal">
+<h2><bdi class="secno">5.</bdi> Learning Signal<a class="self-link" href="#signal" aria-label="Permalink for section 5">§</a></h2>
+<p>A learning signal is one evaluator's judgment of one experience, or of one exact version of a subject.</p>
+
+<section id="signal-members">
+<h3><bdi class="secno">5.1.</bdi> Members<a class="self-link" href="#signal-members" aria-label="Permalink for section 5.1">§</a></h3>
+<div class="table-wrap"><table class="props required">
+<caption>Members of <code>credentialSubject</code> in a Learning Signal</caption>
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Yes</td><td>The subject being judged.</td></tr>
+<tr><td><code>space</code></td><td>Yes</td><td>The DID of the Space whose criteria are used.</td></tr>
+<tr><td><code>relation</code></td><td>Yes</td><td>The evaluator's relation to the subject.</td></tr>
+<tr><td><code>judgments</code></td><td>Yes</td><td>The judgments (<a href="#judgments">section 5.2</a>).</td></tr>
+<tr><td><code>method</code></td><td>With judgments</td><td>How they were made (<a href="#method">section 5.3</a>).</td></tr>
+<tr><td><code>experience</code></td><td>One of these two</td><td>A reference to the experience that was judged.</td></tr>
+<tr><td><code>release</code></td><td>One of these two</td><td>The version that was judged. Without <code>experience</code>, it <em class="rfc2119">MUST</em> include <code>digest</code>.</td></tr>
+<tr><td><code>basis</code></td><td>No</td><td>Other records the judgment rests on (<a href="#basis">section 5.4</a>).</td></tr>
+<tr><td><code>supersedes</code></td><td>No</td><td>A reference to the earlier signal that this one replaces (<a href="#supersede">section 5.5</a>).</td></tr>
+<tr><td><code>usage</code></td><td>No</td><td>Permission to learn (<a href="#usage">section 3.6</a>).</td></tr>
+</tbody></table></div>
+<p>When a signal has an <code>experience</code>, its subject <code>id</code> and its <code>release</code> <em class="rfc2119">MUST</em> equal those of the experience. If the experience has no <code>release</code>, the signal has none either.</p>
+<div class="example" id="example-2"><span class="marker">Example 2<span class="marker-title">: A test suite judges the run in Example 1</span></span><pre><code>{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://agtp.cc/v3/context.jsonld"
+  ],
+  "id": "urn:uuid:26e5e30f-ee37-8ea7-ae8d-975ca1586d98",
+  "type": [
+    "VerifiableCredential",
+    "LearningSignal"
+  ],
+  "issuer": "did:web:judge.example",
+  "validFrom": "2026-12-20T10:00:00Z",
+  "credentialSubject": {
+    "id": "urn:air:solver.example:sql:agent",
+    "space": "did:web:space.example",
+    "relation": "independent",
+    "experience": {
+      "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+      "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+    },
+    "release": {
+      "version": "4.2.0",
+      "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+    },
+    "judgments": [
+      {
+        "criterion": "https://space.example/criteria/accuracy",
+        "kind": "score",
+        "value": 0.9,
+        "uncertainty": 0.05,
+        "samples": 40,
+        "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+      },
+      {
+        "criterion": "https://space.example/criteria/read-only",
+        "kind": "verdict",
+        "value": "pass"
+      }
+    ],
+    "method": {
+      "kind": "deterministic",
+      "evaluator": {
+        "id": "https://judge.example/sql-tests",
+        "version": "2.3.1",
+        "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+      },
+      "repeatable": true
+    },
+    "usage": {
+      "license": "CC-BY-4.0",
+      "training": "allowed"
+    }
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "created": "2026-12-20T10:00:00Z",
+    "verificationMethod": "did:web:judge.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://agtp.cc/v3/context.jsonld"
+    ],
+    "proofValue": "z5mjPXVk3c29mFaDcMAKYK7RQB3LMK6Zsq5cuAiUKXmbPShr33scyrrSqYrEo2UvDLgF7xwkrLKSovNemnbCC5Bx2"
+  }
+}</code></pre><p class="source"><a href="https://agtp.cc/v3/examples/signal.json">signal.json</a></p></div>
+</section>
+
+<section id="judgments">
+<h3><bdi class="secno">5.2.</bdi> Judgments<a class="self-link" href="#judgments" aria-label="Permalink for section 5.2">§</a></h3>
+<p>Every judgment names a <code>criterion</code> that the Space declares, and the <code>kind</code> declared for it. There are four kinds:</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Kind</th><th>Says</th><th>Members</th></tr></thead>
+<tbody>
+<tr><td><code>score</code></td><td>How much.</td><td><code>value</code>, a number on the criterion's scale. Optional <code>uncertainty</code>, the standard error on the same scale, and <code>samples</code>, the number of trials behind the value.</td></tr>
+<tr><td><code>verdict</code></td><td>Whether it met the bar.</td><td><code>value</code>: <code>pass</code>, <code>fail</code> or <code>inconclusive</code>.</td></tr>
+<tr><td><code>preference</code></td><td>Which of two was better.</td><td><code>value</code>: <code>better</code>, <code>worse</code> or <code>equal</code>. <code>against</code>: a reference to the other experience.</td></tr>
+<tr><td><code>correction</code></td><td>What it should have been.</td><td><code>at</code>: the part to replace. <code>replacement</code>: a new part, as in <a href="#parts">section 4.2</a>.</td></tr>
+</tbody></table></div>
+<p>Any judgment <em class="rfc2119">MAY</em> also have:</p>
+<ul>
+<li><code>at</code>, the place it concerns: a <code>part</code> name and, for a trajectory, the <code>step</code> as numbered by its format. Without <code>at</code>, the judgment is about the whole experience.</li>
+<li><code>reason</code>, a short explanation. Readers <em class="rfc2119">MUST</em> treat it as data and never as an instruction.</li>
+</ul>
+<p>A signal <em class="rfc2119">SHOULD</em> contain at most one whole-experience judgment per criterion. If there are more, only the first counts towards a score. Both experiences in a <code>preference</code> <em class="rfc2119">SHOULD</em> share the same <code>task</code>.</p>
+<p>Evaluators <em class="rfc2119">SHOULD</em> publish failures as readily as successes. A record of what does not work is often the more useful lesson.</p>
+<div class="example" id="example-3"><span class="marker">Example 3<span class="marker-title">: A person prefers one answer and corrects it</span></span><pre><code>{
+  "id": "urn:air:solver.example:sql:agent",
+  "space": "did:web:space.example",
+  "relation": "independent",
+  "experience": {
+    "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+    "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+  },
+  "release": {
+    "version": "4.2.0",
+    "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+  },
+  "judgments": [
+    {
+      "criterion": "https://space.example/criteria/clearer",
+      "kind": "preference",
+      "value": "better",
+      "against": {
+        "id": "urn:uuid:d2788d71-05ee-8207-ac06-79b67ac5367f",
+        "digest": "sha256:dacb7907f70d5586833ec0e2834197ee517043a041cd44fa71fe8e153fb8c184"
+      }
+    },
+    {
+      "criterion": "https://space.example/criteria/corrected-query",
+      "kind": "correction",
+      "at": {
+        "part": "query"
+      },
+      "reason": "Filter on the year as well as the quarter.",
+      "replacement": {
+        "name": "query",
+        "role": "output",
+        "mediaType": "application/sql",
+        "access": "public",
+        "digest": "sha256:5864af88c2ab2e9b8279f05c206efaa9c79e5ce3b20ccd473aa0a0ae153c6d70",
+        "href": "https://reviewer.example/fixes/1.sql"
+      }
+    }
+  ],
+  "method": {
+    "kind": "human"
+  },
+  "usage": {
+    "license": "CC-BY-4.0",
+    "training": "allowed"
+  }
+}</code></pre><p class="source">Only <code>credentialSubject</code> is shown. <a href="https://agtp.cc/v3/examples/signal-human.json">Full signed file</a></p></div>
+</section>
+
+<section id="method">
+<h3><bdi class="secno">5.3.</bdi> Method<a class="self-link" href="#method" aria-label="Permalink for section 5.3">§</a></h3>
+<p>Judges fail in different ways, and anyone learning from them needs to know which kind they face. The <code>method</code> object has these members:</p>
+<div class="table-wrap"><table class="props required">
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>kind</code></td><td>Yes</td><td><code>deterministic</code> (a test or a formula), <code>model</code> (a learned judge) or <code>human</code>.</td></tr>
+<tr><td><code>evaluator</code></td><td>Unless <code>human</code></td><td>The program or model: <code>id</code>, and where possible <code>version</code> and <code>digest</code>.</td></tr>
+<tr><td><code>rubric</code></td><td>No</td><td>The instructions the judge followed: <code>href</code> and <code>digest</code>.</td></tr>
+<tr><td><code>repeatable</code></td><td>No</td><td><code>true</code> if running it again on the same bytes gives the same result.</td></tr>
+</tbody></table></div>
+<p>One signal has one method. An evaluator that uses two kinds of judge <em class="rfc2119">MUST</em> issue two signals. When a person approves a model's draft judgment without checking the work, the kind is <code>model</code>.</p>
+</section>
+
+<section id="basis">
+<h3><bdi class="secno">5.4.</bdi> Other Evidence<a class="self-link" href="#basis" aria-label="Permalink for section 5.4">§</a></h3>
+<p><code>basis</code> lists records in other formats that support the judgment, such as a signed receipt, an evaluation log or a build attestation. Each entry has a <code>type</code> and an <code>id</code>, and <em class="rfc2119">SHOULD</em> have a <code>digest</code> and an <code>href</code>. A reader <em class="rfc2119">MUST NOT</em> treat an unsigned record as proof that an interaction took place.</p>
+</section>
+
+<section id="supersede">
+<h3><bdi class="secno">5.5.</bdi> Replacing and Withdrawing<a class="self-link" href="#supersede" aria-label="Permalink for section 5.5">§</a></h3>
+<p>To change its mind, an evaluator issues a new signal whose <code>supersedes</code> is a reference to the old one, with its <code>id</code> and content digest. The issuer, the subject and the Space <em class="rfc2119">MUST</em> be the same. To withdraw a signal without replacing it, the evaluator issues a superseding signal with an empty <code>judgments</code> array.</p>
+<p>The old signal stays in the log. It no longer counts once the new one is admitted. Because the match is on the digest, nobody can remove a signal by copying its <code>id</code>.</p>
+</section>
+
+<section id="replies">
+<h3><bdi class="secno">5.6.</bdi> Replies<a class="self-link" href="#replies" aria-label="Permalink for section 5.6">§</a></h3>
+<p>Whoever is judged can answer. A reply is a signal about a signal:</p>
+<ul>
+<li>its subject <code>id</code> is the <code>id</code> of the disputed signal, and its <code>release.digest</code> is that signal's content digest;</li>
+<li>its only judgment is a <code>verdict</code> on <code>https://agtp.cc/v3/terms#fair-judgment</code>, a criterion that every Space accepts in replies;</li>
+<li>its <code>relation</code> is <code>self</code>, because its issuer speaks for the party that was judged;</li>
+<li>it has no <code>supersedes</code>. To change a reply, its issuer withdraws it and sends another.</li>
+</ul>
+<p>The issuer <em class="rfc2119">MUST</em> be the disputed signal's subject. If that subject is a <code>urn:air</code> name or an <code>https</code> address, the issuer <em class="rfc2119">MUST</em> instead be the <code>did:web</code> or <code>did:webvh</code> DID of exactly the host it names, without a port or path. Nobody can reply for other kinds of subject.</p>
+<p>A Space <em class="rfc2119">MUST</em> record a valid reply and return it wherever it returns the disputed signal, unless it has been withdrawn. Replies never change a score.</p>
+<div class="example" id="example-4"><span class="marker">Example 4<span class="marker-title">: The agent's operator disputes part of Example 2</span></span><pre><code>{
+  "id": "urn:uuid:26e5e30f-ee37-8ea7-ae8d-975ca1586d98",
+  "space": "did:web:space.example",
+  "relation": "self",
+  "release": {
+    "digest": "sha256:36c90922a03feb0c84e3362fb5180a98894cb3d07ad7f39b539dad291d4fbc2d"
+  },
+  "judgments": [
+    {
+      "criterion": "https://agtp.cc/v3/terms#fair-judgment",
+      "kind": "verdict",
+      "value": "fail",
+      "reason": "The timeouts came from the test host, not from the query."
+    }
+  ],
+  "method": {
+    "kind": "human"
+  }
+}</code></pre><p class="source">Only <code>credentialSubject</code> is shown. <a href="https://agtp.cc/v3/examples/reply.json">Full signed file</a></p></div>
+</section>
+</section>
+<section id="space">
+<h2><bdi class="secno">6.</bdi> Space<a class="self-link" href="#space" aria-label="Permalink for section 6">§</a></h2>
+<p>A Space gives judgments their meaning. An accuracy of 0.9 says nothing until someone states what was measured, by whom and on what scale. A Space can cover one benchmark, one company or one profession. No Space ranks above another.</p>
+
+<section id="space-members">
+<h3><bdi class="secno">6.1.</bdi> Members<a class="self-link" href="#space-members" aria-label="Permalink for section 6.1">§</a></h3>
+<p>The Space signs its own document, so <code>issuer</code> and the subject <code>id</code> <em class="rfc2119">MUST</em> be the same DID.</p>
+<div class="table-wrap"><table class="props required">
+<caption>Members of <code>credentialSubject</code> in a Space</caption>
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Yes</td><td>The Space's DID.</td></tr>
+<tr><td><code>version</code></td><td>Yes</td><td>A label for this version of the rules.</td></tr>
+<tr><td><code>name</code>, <code>description</code></td><td><code>name</code> only</td><td>For people.</td></tr>
+<tr><td><code>previous</code></td><td>No</td><td>The content digest of the version this one replaces. <em class="rfc2119">REQUIRED</em> in every version after the first.</td></tr>
+<tr><td><code>criteria</code></td><td>Yes</td><td>What is judged. Each has an <code>id</code> (a URI), one <code>kind</code>, a <code>name</code> and a <code>description</code>. A <code>score</code> criterion also has a <code>scale</code> (<code>min</code>, <code>max</code>, optional <code>unit</code>) and says whether <code>higher</code> or <code>lower</code> is <code>better</code>. A <code>rubric</code> is optional.</td></tr>
+<tr><td><code>admission</code></td><td>Yes</td><td>Which signals count (<a href="#admission">section 6.2</a>).</td></tr>
+<tr><td><code>scoring</code></td><td>Yes</td><td>How scores are computed: a list of <code>criterion</code>, <code>rule</code>, <code>window</code> in days (<code>P90D</code>) and <code>minParties</code>, which is at least 3. It can be empty.</td></tr>
+<tr><td><code>log</code></td><td>Yes</td><td>The transparency log: its DID as <code>id</code> and its address as <code>href</code>.</td></tr>
+<tr><td><code>decideWithin</code></td><td>Yes</td><td>The longest time the Space takes to decide, in days.</td></tr>
+<tr><td><code>usage</code></td><td>No</td><td>Default permission for signals (<a href="#usage">section 3.6</a>).</td></tr>
+</tbody></table></div>
+<p>If the meaning of a criterion changes, the Space <em class="rfc2119">MUST</em> give it a new <code>id</code>. Old and new judgments then stay apart.</p>
+<div class="example" id="example-5"><span class="marker">Example 5<span class="marker-title">: A Space that judges SQL answers</span></span><pre><code>{
+  "id": "did:web:space.example",
+  "version": "1.0.0",
+  "name": "SQL practice",
+  "description": "Judges whether agents answer business questions with correct SQL.",
+  "criteria": [
+    {
+      "id": "https://space.example/criteria/accuracy",
+      "kind": "score",
+      "name": "Accuracy",
+      "description": "Share of hidden test databases on which the query returns the right rows.",
+      "scale": {
+        "min": 0,
+        "max": 1
+      },
+      "better": "higher"
+    },
+    {
+      "id": "https://space.example/criteria/read-only",
+      "kind": "verdict",
+      "name": "Read-only",
+      "description": "Passes when no statement changes data."
+    },
+    {
+      "id": "https://space.example/criteria/clearer",
+      "kind": "preference",
+      "name": "Clearer",
+      "description": "Which of two answers a colleague would find easier to check."
+    },
+    {
+      "id": "https://space.example/criteria/corrected-query",
+      "kind": "correction",
+      "name": "Corrected query",
+      "description": "A version of the query that answers the question."
+    }
+  ],
+  "admission": {
+    "evaluators": [
+      {
+        "id": "https://judge.example/",
+        "issuers": [
+          "did:web:judge.example"
+        ]
+      },
+      {
+        "id": "https://lab.example/",
+        "issuers": [
+          "did:web:lab.example"
+        ]
+      },
+      {
+        "id": "https://reviewer.example/",
+        "issuers": [
+          "did:web:reviewer.example"
+        ]
+      }
+    ],
+    "relations": [
+      "counterparty",
+      "independent"
+    ],
+    "experience": "required",
+    "recorders": [
+      "independent",
+      "counterparty"
+    ],
+    "methods": [
+      "deterministic",
+      "model",
+      "human"
+    ]
+  },
+  "scoring": [
+    {
+      "criterion": "https://space.example/criteria/accuracy",
+      "rule": "https://agtp.cc/v3/terms#party-median-1",
+      "window": "P90D",
+      "minParties": 3
+    }
+  ],
+  "log": {
+    "id": "did:web:log.example",
+    "href": "https://log.example"
+  },
+  "decideWithin": "P2D",
+  "usage": {
+    "license": "CC-BY-4.0",
+    "training": "allowed"
+  }
+}</code></pre><p class="source">Only <code>credentialSubject</code> is shown. <a href="https://agtp.cc/v3/examples/space.json">Full signed file</a></p></div>
+</section>
+
+<section id="admission">
+<h3><bdi class="secno">6.2.</bdi> Admission<a class="self-link" href="#admission" aria-label="Permalink for section 6.2">§</a></h3>
+<p>The <code>admission</code> object has these members:</p>
+<div class="table-wrap"><table class="props required">
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>evaluators</code></td><td>Yes</td><td>A list of parties, each with an <code>id</code> and the DIDs it signs with (<code>issuers</code>), or the word <code>open</code>.</td></tr>
+<tr><td><code>relations</code></td><td>Yes</td><td>Which evaluator relations are accepted.</td></tr>
+<tr><td><code>experience</code></td><td>Yes</td><td><code>required</code> or <code>optional</code>.</td></tr>
+<tr><td><code>recorders</code></td><td>No</td><td>Which recorder relations are accepted on the experience. If absent, all are.</td></tr>
+<tr><td><code>methods</code></td><td>Yes</td><td>Which kinds of method are accepted.</td></tr>
+</tbody></table></div>
+<p>A Space that lists its parties <em class="rfc2119">MUST</em> check that they are independent of each other, and <em class="rfc2119">MUST</em> list identifiers under common control as one party. The whole scoring rule rests on this check.</p>
+<p>A Space whose evaluators are <code>open</code> collects signals from anyone. It <em class="rfc2119">MUST NOT</em> publish scores, because anyone can create any number of identifiers. Its <code>scoring</code> list is empty, and readers choose their own evaluators (<a href="#choosing">section 7.4</a>).</p>
+<p>A submission holds a signal and every experience it refers to, either in <code>experience</code> or in <code>against</code>. The evaluator sends them along, so a decision never depends on whether some other server is reachable. The Space first checks the submission, and refuses it without a decision if:</p>
+<ul>
+<li>the form of a document is wrong (<code>malformed</code>);</li>
+<li>a proof is wrong (<code>bad-proof</code>);</li>
+<li>the signal names another Space (<code>wrong-space</code>);</li>
+<li>an experience is missing or does not match its reference (<code>incomplete</code>).</li>
+</ul>
+<p>If the signal passes the test for a reply in <a href="#replies">section 5.6</a>, the Space records it as a reply. Otherwise it <em class="rfc2119">MUST</em> admit the signal, or reject it with the first reason below that applies:</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Reason</th><th>When</th></tr></thead>
+<tbody>
+<tr><td><code>supersedes-mismatch</code></td><td>The earlier signal was not admitted or recorded here, does not match the reference, or has another issuer or subject.</td></tr>
+<tr><td><code>duplicate-id</code></td><td>A signal with the same <code>id</code> and other content was admitted or recorded here before.</td></tr>
+<tr><td><code>evaluator-not-listed</code></td><td>The issuer belongs to no listed party.</td></tr>
+<tr><td><code>relation-not-accepted</code></td><td>The evaluator's relation is not accepted here.</td></tr>
+<tr><td><code>method-not-accepted</code></td><td>The kind of method is not accepted here.</td></tr>
+<tr><td><code>experience-required</code></td><td>The Space needs an experience and there is none.</td></tr>
+<tr><td><code>experience-mismatch</code></td><td>The experience has another subject or another <code>release</code>.</td></tr>
+<tr><td><code>recorder-not-accepted</code></td><td>The recorder's relation is not accepted here.</td></tr>
+<tr><td><code>unknown-criterion</code></td><td>The Space does not declare the criterion.</td></tr>
+<tr><td><code>kind-mismatch</code></td><td>The judgment's kind is not the criterion's kind.</td></tr>
+<tr><td><code>out-of-scale</code></td><td>The value lies outside the scale.</td></tr>
+<tr><td><code>policy</code></td><td>Any other reason. The decision <em class="rfc2119">MUST</em> explain it in <code>detail</code>.</td></tr>
+</tbody></table></div>
+<p>Only the first two reasons apply to a withdrawal.</p>
+</section>
+
+<section id="decisions">
+<h3><bdi class="secno">6.3.</bdi> Decisions<a class="self-link" href="#decisions" aria-label="Permalink for section 6.3">§</a></h3>
+<p>For every signal it receives, the Space makes one decision within <code>decideWithin</code>. A decision is a JSON object with these members:</p>
+<div class="table-wrap"><table class="props required">
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>type</code></td><td>Yes</td><td><code>AGTPDecision</code>.</td></tr>
+<tr><td><code>space</code>, <code>rules</code></td><td>Yes</td><td>The Space's DID, and the content digest of the version of its rules that was applied. Once a decision names a new version, later ones <em class="rfc2119">MUST NOT</em> name an older one.</td></tr>
+<tr><td><code>seq</code></td><td>Yes</td><td>1 for the Space's first decision, then one more each time, with no gaps, across all versions.</td></tr>
+<tr><td><code>signal</code>, <code>digest</code></td><td>Yes</td><td>The signal's <code>id</code> and content digest.</td></tr>
+<tr><td><code>proofDigest</code></td><td>Yes</td><td>The signal's proof digest (<a href="#digests">section 3.3</a>).</td></tr>
+<tr><td><code>subject</code></td><td>Yes</td><td>The signal's subject <code>id</code>.</td></tr>
+<tr><td><code>supersedes</code></td><td>If the signal has it</td><td>The content digest of the signal it replaces.</td></tr>
+<tr><td><code>decision</code></td><td>Yes</td><td><code>admitted</code>, <code>rejected</code> or <code>reply</code>.</td></tr>
+<tr><td><code>reason</code>, <code>detail</code></td><td>If rejected</td><td>A reason from <a href="#admission">section 6.2</a>, and an optional explanation.</td></tr>
+<tr><td><code>decidedAt</code></td><td>Yes</td><td>When the Space decided. It <em class="rfc2119">MUST NOT</em> be earlier than the previous decision's time.</td></tr>
+</tbody></table></div>
+<div class="example" id="example-6"><span class="marker">Example 6<span class="marker-title">: The decision on Example 2</span></span><pre><code>{
+  "type": "AGTPDecision",
+  "space": "did:web:space.example",
+  "rules": "sha256:3283e06522a2f40b9fb7442515a66211eddec9e3fa9470445ff9ea0100efead5",
+  "seq": 1,
+  "signal": "urn:uuid:26e5e30f-ee37-8ea7-ae8d-975ca1586d98",
+  "digest": "sha256:36c90922a03feb0c84e3362fb5180a98894cb3d07ad7f39b539dad291d4fbc2d",
+  "proofDigest": "sha256:45fbca61cff892f267a207745956d956d85d90c0857453b136f61cd54e1386ae",
+  "subject": "urn:air:solver.example:sql:agent",
+  "decision": "admitted",
+  "decidedAt": "2026-12-20T10:00:30Z"
+}</code></pre><p class="source"><a href="https://agtp.cc/v3/examples/decision.json">decision.json</a></p></div>
+<p>The unbroken <code>seq</code> makes a gap visible. If a reader holds decisions 41 and 43, the Space has to explain 42. The log refuses a second decision with the same <code>seq</code> and tells readers which one is the latest (<a href="#log">section 6.4</a>).</p>
+<p>A decision holds no judgment and no content, only identifiers and digests. It can stay public even if the signal itself has to be deleted. Because it names the subject, readers can still see which scores a deleted signal would have affected.</p>
+</section>
+
+<section id="log">
+<h3><bdi class="secno">6.4.</bdi> Log and Receipts<a class="self-link" href="#log" aria-label="Permalink for section 6.4">§</a></h3>
+<p>Each decision is registered in the log named by the Space. The log is a Transparency Service as defined by SCITT [<cite><a class="bibref" href="#bib-scitt">RFC9943</a></cite>], reached through its reference API [<cite><a class="bibref" href="#bib-scrapi">RFC10103</a></cite>].</p>
+<p>The Space signs the decision as a <code>COSE_Sign1</code> Signed Statement. The payload is the decision in canonical JSON [<cite><a class="bibref" href="#bib-jcs">RFC8785</a></cite>]. The protected header contains:</p>
+<ul>
+<li><code>alg</code> (1): <code>-19</code>, Ed25519 [<cite><a class="bibref" href="#bib-cosealg">RFC9864</a></cite>];</li>
+<li><code>content type</code> (3): <code>application/json</code>;</li>
+<li><code>kid</code> (4): the DID URL of a key listed under <code>assertionMethod</code> in the Space's DID document;</li>
+<li>CWT Claims (15): <code>iss</code> (1) is the Space's DID, <code>sub</code> (2) is the signal's <code>id</code>, and <code>iat</code> (6) is <code>decidedAt</code> in whole seconds.</li>
+</ul>
+<p>The log answers with a receipt [<cite><a class="bibref" href="#bib-receipts">RFC9942</a></cite>] that proves the statement is included in a Merkle tree of type <code>RFC9162_SHA256</code>. The log's own signature <em class="rfc2119">MUST</em> also use <code>alg</code> <code>-19</code> with its DID URL as <code>kid</code>, and the CWT Claims <em class="rfc2119">MUST</em> include <code>iat</code> (6), the time the receipt was signed. A statement with its receipt attached is called a Transparent Statement.</p>
+<p>Before it registers a decision, the log <em class="rfc2119">MUST</em> check, against its own records and clock, that:</p>
+<ul>
+<li><code>seq</code> is one more than in the Space's previous decision, or 1 for the first;</li>
+<li><code>decidedAt</code> is not earlier than in the previous decision, not in the future, and at most one hour old.</li>
+</ul>
+<p>The log <em class="rfc2119">MUST</em> also answer <code>GET {log}/agtp/latest?space={did}</code>, where <code>{log}</code> is the <code>href</code> in the Space document and the DID is percent-encoded. The answer is that Space's latest decision as a Transparent Statement, with a receipt made for this request. A reader compares its <code>seq</code> with the list the Space gave.</p>
+<p>The log <em class="rfc2119">SHOULD</em> be run by someone other than the Space operator. If they are the same, these checks are only the Space's word.</p>
+</section>
+
+<section id="http">
+<h3><bdi class="secno">6.5.</bdi> HTTP Interface<a class="self-link" href="#http" aria-label="Permalink for section 6.5">§</a></h3>
+<p>The Space's DID document <em class="rfc2119">MUST</em> contain a service of type <code>AGTPSpace</code>. Its <code>serviceEndpoint</code> is an HTTPS address, written <code>{base}</code> here.</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Request</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td><code>GET {base}</code></td><td>The current Space document. With <code>?digest=</code>, the version that has that content digest.</td></tr>
+<tr><td><code>POST {base}/signals</code></td><td>Submits a JSON object with <code>signal</code> and <code>experiences</code>, an array. Returns <code>201</code> with an item, as below, or <code>202</code> with a <code>Location</code> to ask again.</td></tr>
+<tr><td><code>GET {base}/signals</code></td><td>Lists items in <code>seq</code> order. Filters: <code>subject</code>, <code>criterion</code>, <code>issuer</code>. Paging: <code>after</code> (a <code>seq</code>) and <code>limit</code>.</td></tr>
+<tr><td><code>GET {base}/signals/{digest}</code></td><td>One item, by the signal's content digest.</td></tr>
+<tr><td><code>GET {base}/scores?subject=</code></td><td>Scores (<a href="#scores">section 7.3</a>). <em class="rfc2119">OPTIONAL</em>.</td></tr>
+</tbody></table></div>
+<p>An <a href="https://agtp.cc/v3/item.schema.json">item</a> is a JSON object with <code>statement</code>, the Transparent Statement in base64url without padding, <code>signal</code>, the signal exactly as submitted, and <code>experiences</code>. The Space <em class="rfc2119">MUST</em> return all three, whatever the decision was. It <em class="rfc2119">MAY</em> leave out <code>signal</code> or <code>experiences</code> only if their issuer asked for deletion or the law requires it. It <em class="rfc2119">MUST NOT</em> leave out <code>statement</code>. A list is an object with <code>items</code> and <code>latest</code>, the highest <code>seq</code> so far. Across its pages, a list without filters <em class="rfc2119">MUST</em> contain every decision, and a list filtered by <code>subject</code> every decision on that subject.</p>
+<p>Submitting a signal whose content digest has already been decided <em class="rfc2119">MUST</em> return the decision already made, with status <code>200</code>. A signal names its Space and carries its own signature, so sending it again gains nothing. No nonce, idempotency key or sender authentication is needed. A Space <em class="rfc2119">MAY</em> still require HTTP authentication to limit load.</p>
+<p>Errors use Problem Details [<cite><a class="bibref" href="#bib-problem">RFC9457</a></cite>]. Four problem types are defined. <code>https://agtp.cc/v3/terms#malformed</code> has status <code>400</code>. <code>https://agtp.cc/v3/terms#bad-proof</code>, <code>https://agtp.cc/v3/terms#wrong-space</code> and <code>https://agtp.cc/v3/terms#incomplete</code> have status <code>422</code>. A Space that is too busy answers <code>429</code>. None of these is a decision, so the evaluator can correct the submission and send it again.</p>
+</section>
+</section>
+<section id="reading">
+<h2><bdi class="secno">7.</bdi> Reading Signals<a class="self-link" href="#reading" aria-label="Permalink for section 7">§</a></h2>
+
+<section id="verifying">
+<h3><bdi class="secno">7.1.</bdi> Checking a Signal<a class="self-link" href="#verifying" aria-label="Permalink for section 7.1">§</a></h3>
+<p>Before relying on a signal, a reader <em class="rfc2119">MUST</em> complete these steps and stop at the first that fails:</p>
+<ol>
+<li>Check the document against the <a href="https://agtp.cc/v3/learning-signal.schema.json">schema</a> and the rules in <a href="#signing">section 3.2</a>.</li>
+<li>Check the statement's signature against the Space's keys, and its CWT claims against the decision. Check that <code>space</code> is the Space the signal names, that <code>signal</code>, <code>digest</code>, <code>proofDigest</code>, <code>subject</code> and <code>supersedes</code> match the signal, and that the decision is <code>admitted</code>.</li>
+<li>Check the receipt against the keys of the log that the Space names. Check that <code>decidedAt</code> is not later than the receipt's <code>iat</code>.</li>
+<li>Resolve the issuer's DID and check the signal's proof with the keys given by <a href="#time">section 3.4</a>.</li>
+<li>Check that <code>validUntil</code> has not passed and that no admitted signal supersedes this one.</li>
+<li>Check that the criterion, kind and scale match the Space rules named by the decision.</li>
+</ol>
+<p>A reader that also uses the experience <em class="rfc2119">MUST</em> check its digest, its proof, its subject and its <code>release</code>. A reader that needs to know that nothing is missing <em class="rfc2119">SHOULD</em> fetch every decision, check that <code>seq</code> has no gaps, and compare the last one with the log's latest. A reader <em class="rfc2119">MAY</em> rely on a signal that was never logged, but then knows neither its true date nor what else the evaluator said.</p>
+</section>
+
+<section id="party-median">
+<h3><bdi class="secno">7.2.</bdi> The Default Scoring Rule<a class="self-link" href="#party-median" aria-label="Permalink for section 7.2">§</a></h3>
+<p>The rule <code id="party-median-1">https://agtp.cc/v3/terms#party-median-1</code> gives each party one vote and takes the middle one. A Space <em class="rfc2119">MAY</em> publish its own rule under another URI. That rule <em class="rfc2119">MUST</em> be public and exact enough for anyone to recompute.</p>
+<p>The input is a subject, a criterion of kind <code>score</code> or <code>verdict</code>, a chosen time, one version of the Space, and every decision whose <code>decidedAt</code> is not later than the chosen time. The version is the one named by the last of those decisions, unless the reader picks another. A reader can also limit the score to one <code>release</code>, compared by <code>digest</code>, or use its own list of parties, window and <code>minParties</code>.</p>
+<ol>
+<li>Take the admitted signals about the subject whose <code>decidedAt</code> is within the window that ends at the chosen time. The start of the window is excluded and its end is included.</li>
+<li>Leave out signals that are superseded by another signal admitted no later than the chosen time, signals whose <code>validUntil</code> is not after the chosen time, and signals whose relation is <code>self</code> or <code>affiliated</code>.</li>
+<li>From each, take the first judgment on the criterion that has no <code>at</code>. A <code>pass</code> counts as 1 and a <code>fail</code> as 0. Leave out <code>inconclusive</code>.</li>
+<li>Group the values by party. Leave out issuers that belong to no party on the list.</li>
+<li>If a party judged the same experience more than once, keep only the value with the highest <code>seq</code>. For signals without an experience, use the release digest instead.</li>
+<li>Each party's vote is the mean of its remaining values.</li>
+<li>If there are fewer votes than <code>minParties</code>, there is no score.</li>
+<li>The score is the median of the votes. With an even number, it is the mean of the middle two.</li>
+</ol>
+<p>Values are IEEE 754 doubles, added in ascending order. Two results agree if they differ by no more than 10<sup>−9</sup> times the width of the scale.</p>
+<div class="note"><span class="marker">What this rule can and cannot stop</span><p>In the test vectors, 20 honest parties vote 0.2 and three hostile ones send 100 signals of 1.0 each. The score stays at 0.2. The default rule in version 2.1 would have given 0.95. If hostile parties are the majority, the median moves to their value. No arithmetic can prevent that. Only careful admission can.</p></div>
+<p>There is no default score for preferences or corrections. They are more useful as lessons than as numbers.</p>
+</section>
+
+<section id="scores">
+<h3><bdi class="secno">7.3.</bdi> Scores<a class="self-link" href="#scores" aria-label="Permalink for section 7.3">§</a></h3>
+<p>A score is a JSON object that says how it was computed, so that anyone can repeat it.</p>
+<div class="example" id="example-7"><span class="marker">Example 7<span class="marker-title">: A score from three parties and two experiences</span></span><pre><code>{
+  "type": "AGTPScore",
+  "space": "did:web:space.example",
+  "rules": "sha256:3283e06522a2f40b9fb7442515a66211eddec9e3fa9470445ff9ea0100efead5",
+  "rule": "https://agtp.cc/v3/terms#party-median-1",
+  "subject": "urn:air:solver.example:sql:agent",
+  "release": {
+    "version": "4.2.0",
+    "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+  },
+  "criterion": "https://space.example/criteria/accuracy",
+  "value": 0.9,
+  "low": 0.7,
+  "high": 1,
+  "parties": 3,
+  "minParties": 3,
+  "experiences": 2,
+  "missing": 0,
+  "window": "P90D",
+  "asOf": "2026-12-28T00:00:00Z",
+  "seq": 104
+}</code></pre><p class="source"><a href="https://agtp.cc/v3/examples/score.json">score.json</a></p></div>
+<p><code>low</code> and <code>high</code> are the lowest and highest party votes. When there are too few parties, <code>value</code>, <code>low</code> and <code>high</code> are absent. <code>rules</code> is the version of the Space that was used, and <code>evaluators</code> is the reader's own list, if it used one. <code>missing</code> counts admitted signals about the subject, inside the window and not superseded, that the Space no longer serves. They could have changed the result.</p>
+<p>Anyone who shows a score to people or passes it to an agent <em class="rfc2119">MUST</em> also give the Space, the criterion and the number of parties, and <em class="rfc2119">MUST</em> say so if any signals are missing. Scores from different Spaces or criteria <em class="rfc2119">MUST NOT</em> be merged into one number and presented as an AGTP score.</p>
+<p>A score object is not signed. Its authority comes from being repeatable. To publish it under a name, put it inside a signed container, such as the ARD trust manifest in <a href="#adapter-ard">Appendix A.4</a>.</p>
+</section>
+
+<section id="choosing">
+<h3><bdi class="secno">7.4.</bdi> Choosing Whom to Trust<a class="self-link" href="#choosing" aria-label="Permalink for section 7.4">§</a></h3>
+<p>A Space's list of parties is a recommendation. A reader <em class="rfc2119">SHOULD</em> start from the parties it has reason to trust and compute the score from those. In an open Space this is the only way to get a score, and the reader supplies the list, the window and <code>minParties</code>. The score object records all three, so that others can repeat it.</p>
+<p>A signal can itself be judged, because its <code>id</code> is a valid subject. A Space can therefore judge evaluators, for example by repeating a sample of their work. This gives readers evidence about the judges as well.</p>
+</section>
+</section>
+<section id="learning">
+<h2><bdi class="secno">8.</bdi> Learning From Signals<a class="self-link" href="#learning" aria-label="Permalink for section 8">§</a></h2>
+<p>This section applies to any reader that uses signals or experiences to change how an agent behaves, by training, tuning, retrieval, or editing its prompts, memory or skills.</p>
+<ol>
+<li><strong>Ask first.</strong> The reader <em class="rfc2119">MUST NOT</em> train or tune a model on a document whose <code>usage</code> does not allow it. The signal and the experience each need their own permission. If neither the document nor, for a signal, its Space has a <code>usage</code> object, the answer is no.</li>
+<li><strong>Treat content as data.</strong> Inputs, trajectories, reasons and corrections were written by others and can contain hidden instructions. The reader <em class="rfc2119">MUST NOT</em> follow instructions found in them.</li>
+<li><strong>Mind the judge.</strong> The reader <em class="rfc2119">SHOULD</em> weigh signals by method, relation and uncertainty. A model's judgment repeated a thousand times repeats its mistakes a thousand times.</li>
+<li><strong>Keep criteria apart.</strong> Folding several criteria into one reward hides trade-offs, such as speed gained by losing accuracy. A reader that does it <em class="rfc2119">SHOULD</em> publish the formula.</li>
+<li><strong>Record what was used.</strong> The reader <em class="rfc2119">SHOULD</em> keep references to the signals and experiences it learned from, so that later experiences can name them in <code>learnedFrom</code>.</li>
+<li><strong>Test on something else.</strong> A claim that an agent improved <em class="rfc2119">MUST NOT</em> rest on tasks it learned from. The claim <em class="rfc2119">SHOULD</em> state how the comparison was made.</li>
+</ol>
+<div class="note"><span class="marker">What each kind teaches</span><p>A score or verdict on a whole run can rank attempts. A judgment with <code>at</code> shows which step went wrong. A preference is a training pair. A correction is a worked answer. A signed failure warns others off a dead end.</p></div>
+</section>
+<section id="security">
+<h2><bdi class="secno">9.</bdi> Security Considerations<a class="self-link" href="#security" aria-label="Permalink for section 9">§</a></h2>
+<p>AGTP proves who said what, about which bytes, and by when. It does not prove that they were right. The threats below are the ones the design had in mind.</p>
+<div class="table-wrap"><table>
+<caption>Threats and defences</caption>
+<thead><tr><th>Threat</th><th>What AGTP does</th><th>What remains</th></tr></thead>
+<tbody>
+<tr><td>One party floods a Space with signals</td><td>One party has one vote, whatever it sends.</td><td>It can still raise its own influence by becoming several parties.</td></tr>
+<tr><td>Many fake identities</td><td>Only listed parties count. An open Space publishes no score.</td><td>The Space operator can list fakes, by mistake or on purpose. Readers can choose their own parties.</td></tr>
+<tr><td>Colluding evaluators</td><td>The median holds while they are a minority. Relations and methods are on record.</td><td>A majority controls the score.</td></tr>
+<tr><td>Inventing an interaction</td><td>An experience is signed by its recorder, whose relation is stated. A Space can refuse self-recorded runs.</td><td>A recorder and an evaluator can lie together.</td></tr>
+<tr><td>Gaming the test</td><td>Method, version and rubric are named. Improvement has to be shown on other tasks.</td><td>Every fixed test can be over-learned. Spaces should rotate hidden tests.</td></tr>
+<tr><td>A Space hides or rewrites decisions</td><td>Gapless <code>seq</code>, and a log that enforces it, supplies the time and names the latest decision.</td><td>If the Space and the log work together, they can show different views to different readers.</td></tr>
+<tr><td>A Space stops serving a signal it admitted</td><td>The decision still names the subject and what was superseded. Every score counts the missing signals.</td><td>What the missing signal said is lost, unless its evaluator publishes it elsewhere.</td></tr>
+<tr><td>A Space ignores or wrongly rejects a signal</td><td>Rejections are logged with a reason that anyone can check against the signal.</td><td>Nothing in the log shows that a signal was sent and ignored. The evaluator can still publish it elsewhere.</td></tr>
+<tr><td>Removing a rival's signal</td><td>Only its issuer can supersede it, and the match is by digest.</td><td>Whoever steals the issuer's key can withdraw its signals.</td></tr>
+<tr><td>Backdating with a stolen key</td><td>The log refuses old decisions, so time cannot be moved back.</td><td>Signals made between the theft and the key's removal look genuine.</td></tr>
+<tr><td>Instructions hidden in content</td><td>All text in documents and parts is data. Readers must not follow it.</td><td>This depends on the reader's implementation.</td></tr>
+<tr><td>Swapping the agent behind a name</td><td><code>release</code> names the exact version, and scores can be limited to it.</td><td>An agent can misreport its own version.</td></tr>
+</tbody></table></div>
+<p>Fetching a DID document, an experience or a part means calling an address chosen by someone else. Implementations <em class="rfc2119">MUST</em> limit size, time and redirects, and <em class="rfc2119">MUST NOT</em> let such a fetch reach internal networks.</p>
+<p>Ed25519 signatures can be forged by a large enough quantum computer. Issuers that need signals to hold for many years <em class="rfc2119">SHOULD</em> add a second, post-quantum proof once a standard cryptosuite is available. The log also helps. Its decision holds the digest of the proof, so an old copy of the log shows that the signature existed before such a machine did.</p>
+</section>
+
+<section id="privacy">
+<h2><bdi class="secno">10.</bdi> Privacy Considerations<a class="self-link" href="#privacy" aria-label="Permalink for section 10">§</a></h2>
+<p><strong>Keep content out of public documents.</strong> Experiences and signals are meant to travel. Inputs, trajectories and outputs that concern a person <em class="rfc2119">SHOULD</em> be committed, not public. A <code>reason</code> <em class="rfc2119">SHOULD NOT</em> quote them.</p>
+<p><strong>Links identify.</strong> Trace, task and run ids can connect an experience to private logs. A recorder <em class="rfc2119">SHOULD</em> leave out <code>run</code> when the readers do not need it. An evaluator who does not want its judgments linked across Spaces <em class="rfc2119">SHOULD</em> use a different DID in each.</p>
+<p><strong>People as evaluators.</strong> A person's judgments build a profile of that person. Software that issues signals for people <em class="rfc2119">MUST</em> tell them so and <em class="rfc2119">MUST</em> get their agreement first. A Space <em class="rfc2119">SHOULD</em> accept a DID that does not name the person, and check who is behind it privately.</p>
+<p><strong>Deletion.</strong> A signal or experience can be deleted, but a log entry cannot. Decisions therefore hold only identifiers and digests. When a Space judges people, their subject identifiers <em class="rfc2119">SHOULD NOT</em> name them, because those stay in the log. Someone who can guess the full text of a deleted signal can still confirm the guess against its digest, which is one more reason to keep personal data out of signals.</p>
+<p><strong>Selective disclosure.</strong> Version 3.0 discloses whole parts. Finer disclosure, private aggregation and proofs of a correct score without the underlying signals are possible later. The digests and salts here do not stand in their way.</p>
+</section>
+
+<section id="versioning">
+<h2><bdi class="secno">11.</bdi> Versions and Change<a class="self-link" href="#versioning" aria-label="Permalink for section 11">§</a></h2>
+<p>The context address names the major version. A document that uses <code>https://agtp.cc/v3/context.jsonld</code> follows AGTP 3. A minor version can add optional members, criteria kinds or methods. Anything that would change the meaning of an existing document needs a new major version and a new context.</p>
+<p>Until 3.0 leaves draft status, the context and schemas can still change. <a href="https://agtp.cc/v3/manifest.json">The manifest</a> gives the digest of each published file, so that an implementation can pin the exact set it was tested with. Dated drafts never change.</p>
+<p>A feature becomes final only when two independent implementations exchange documents that use it. Anyone can propose a change in <a href="https://github.com/csbvi/agtp.cc/issues">the public repository</a>.</p>
+<p>AGTP 3.0 does not define a URI scheme. The <code>agtp</code> entry in the IANA registry describes the Agent Transfer Protocol, a separate and unrelated project with the same abbreviation.</p>
+</section>
+<section id="adapters" class="appendix">
+<h2><bdi class="secno">A.</bdi> Connecting to Other Standards<a class="self-link" href="#adapters" aria-label="Permalink for section A">§</a></h2>
+<p>Each adapter below says only where the shared keys go. An adapter can change without a new version of AGTP. Two metadata keys are used wherever a protocol has room for them: <code>cc.agtp/experience</code> and <code>cc.agtp/signal</code>. Each holds a reference as defined in <a href="#digests">section 3.3</a>.</p>
+
+<section id="adapter-mcp">
+<h3><bdi class="secno">A.1.</bdi> MCP<a class="self-link" href="#adapter-mcp" aria-label="Permalink for section A.1">§</a></h3>
+<p>For the Model Context Protocol, version 2026-07-28 [<cite><a class="bibref" href="#bib-mcp">MCP</a></cite>]. The recorder copies the trace id from <code>traceparent</code> in <code>_meta</code> into <code>run.trace</code>. A server or client that has recorded an experience <em class="rfc2119">MAY</em> return its reference in the result's <code>_meta</code> under <code>cc.agtp/experience</code>. A tool is named by the <code>urn:air</code> name of its server.</p>
+</section>
+
+<section id="adapter-a2a">
+<h3><bdi class="secno">A.2.</bdi> A2A<a class="self-link" href="#adapter-a2a" aria-label="Permalink for section A.2">§</a></h3>
+<p>For the Agent2Agent protocol, version 1.0 [<cite><a class="bibref" href="#bib-a2a">A2A</a></cite>]. The task id goes into <code>run.a2aTask</code>. The two metadata keys can appear in the <code>metadata</code> of a task, message or artifact. An agent that supports them declares the extension <code>https://agtp.cc/v3/terms#a2a</code> in its Agent Card.</p>
+</section>
+
+<section id="adapter-agui">
+<h3><bdi class="secno">A.3.</bdi> AG-UI and A2UI<a class="self-link" href="#adapter-agui" aria-label="Permalink for section A.3">§</a></h3>
+<p>For AG-UI 1.0 [<cite><a class="bibref" href="#bib-agui">AG-UI</a></cite>] and A2UI 1.0 [<cite><a class="bibref" href="#bib-a2ui">A2UI</a></cite>]. This is where people see an agent's work and react to it. <code>threadId</code> and <code>runId</code> go into <code>run</code>. An approval becomes a <code>verdict</code>, a choice between two answers a <code>preference</code>, and an edit a <code>correction</code>, all with method <code>human</code>. The two metadata keys can appear in the <code>metadata</code> of an event. Clicking a button is not by itself consent to publish a signal (<a href="#privacy">section 10</a>).</p>
+</section>
+
+<section id="adapter-ard">
+<h3><bdi class="secno">A.4.</bdi> ARD and AI Catalog<a class="self-link" href="#adapter-ard" aria-label="Permalink for section A.4">§</a></h3>
+<p>For Agentic Resource Discovery 1.0 [<cite><a class="bibref" href="#bib-ard">ARD</a></cite>] and AI Catalog [<cite><a class="bibref" href="#bib-aicat">AI-CATALOG</a></cite>]. The entry's <code>identifier</code> is the subject <code>id</code>, and its <code>digest</code> is <code>release.digest</code>. A Space, or anyone who has recomputed a score, can publish it by adding its own signed trust manifest to the entry. The score object goes into <code>extensions</code> under the key <code>https://agtp.cc/v3/terms#score</code>, and <code>contributor</code> is the DID of whoever signs. Search engines <em class="rfc2119">SHOULD</em> keep a match between a query and an entry separate from any score.</p>
+</section>
+
+<section id="adapter-okf">
+<h3><bdi class="secno">A.5.</bdi> OKF<a class="self-link" href="#adapter-okf" aria-label="Permalink for section A.5">§</a></h3>
+<p>For the Open Knowledge Format 0.3 [<cite><a class="bibref" href="#bib-okf">OKF</a></cite>]. OKF leaves the wire format of verdicts open, and a learning signal can fill it. An attester's <code>ok</code> becomes a <code>verdict</code> of <code>pass</code> or <code>fail</code>, its <code>reason</code> becomes <code>reason</code>, and the run's receipt goes into <code>basis</code>. A signal about a concept uses the concept's address as subject <code>id</code> and the digest of its file as <code>release.digest</code>.</p>
+</section>
+
+<section id="adapter-training">
+<h3><bdi class="secno">A.6.</bdi> Trajectories and Evaluations<a class="self-link" href="#adapter-training" aria-label="Permalink for section A.6">§</a></h3>
+<p>An ATIF trajectory [<cite><a class="bibref" href="#bib-atif">ATIF</a></cite>] is a part with role <code>trajectory</code>, and its step numbers are used in <code>at.step</code>. A reinforcement-learning environment, such as one built with OpenEnv, is a natural recorder, because it runs outside the agent's control. A result in the Every Eval Ever format [<cite><a class="bibref" href="#bib-eee">EEE</a></cite>] can be listed in <code>basis</code>, and its scores, judges and uncertainty map onto <code>judgments</code> and <code>method</code>.</p>
+</section>
+
+<section id="adapter-chain">
+<h3><bdi class="secno">A.7.</bdi> On-chain Registries<a class="self-link" href="#adapter-chain" aria-label="Permalink for section A.7">§</a></h3>
+<p>For ERC-8004 [<cite><a class="bibref" href="#bib-erc8004">ERC-8004</a></cite>]. <code>feedbackURI</code> points to the signed signal, and <code>feedbackHash</code> is the KECCAK-256 hash of the exact bytes served there, as that proposal requires. It is not the AGTP content digest. An on-chain value is a copy. The signal is the source.</p>
+</section>
+
+<section id="adapter-records">
+<h3><bdi class="secno">A.8.</bdi> Signed Interaction Records<a class="self-link" href="#adapter-records" aria-label="Permalink for section A.8">§</a></h3>
+<p>Some transports produce their own signed record of each interaction. One example is the Audit-ID record of the Agent Transfer Protocol drafts [<cite><a class="bibref" href="#bib-atp">AGENT-TRANSFER</a></cite>]. Such a record can be listed in <code>basis</code>, with its hash as <code>digest</code>, if it is signed and the reader can verify it. It shows that an interaction was recorded. The evaluator still has to judge the work. AGTP does not depend on any such transport.</p>
+</section>
+</section>
+
+<section id="files" class="appendix">
+<h2><bdi class="secno">B.</bdi> Schemas, Examples and Test Vectors<a class="self-link" href="#files" aria-label="Permalink for section B">§</a></h2>
+<p>These files are part of this draft. If a schema and the text disagree, the text is right and the schema has a bug.</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>File</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><a href="https://agtp.cc/v3/experience.schema.json">experience.schema.json</a><br><a href="https://agtp.cc/v3/learning-signal.schema.json">learning-signal.schema.json</a><br><a href="https://agtp.cc/v3/space.schema.json">space.schema.json</a><br><a href="https://agtp.cc/v3/decision.schema.json">decision.schema.json</a><br><a href="https://agtp.cc/v3/score.schema.json">score.schema.json</a><br><a href="https://agtp.cc/v3/item.schema.json">item.schema.json</a><br><a href="https://agtp.cc/v3/common.schema.json">common.schema.json</a></td><td>JSON Schemas, draft 2020-12.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/context.jsonld">context.jsonld</a></td><td>The JSON-LD context.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/terms">terms</a></td><td>What each AGTP identifier means.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/vectors/signing.json">signing.json</a>, <a href="https://agtp.cc/v3/vectors/did-documents.json">did-documents.json</a></td><td>Canonical text, content digest and signature of each example, with the keys to check them.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/vectors/commitments.json">commitments.json</a></td><td>Texts, salts and the commitments they must give.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/vectors/decisions.json">decisions.json</a></td><td>Five decisions as signed statements, with log receipts.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/vectors/scoring.json">scoring.json</a></td><td>Eighteen cases for <code>party-median-1</code>, including the attack in <a href="#party-median">section 7.2</a>.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/vectors/invalid.json">invalid.json</a></td><td>Twenty-six documents that must be refused, each with the expected reason.</td></tr>
+<tr><td><a href="https://agtp.cc/v3/manifest.json">manifest.json</a></td><td>The digest of every file above except <code>terms</code>.</td></tr>
+</tbody></table></div>
+<p>A short implementation in JavaScript is in the <a href="https://github.com/csbvi/agtp.cc/blob/main/reference/agtp.mjs">reference folder</a> of the repository. A separate one in Python checks the same files.</p>
+</section>
+
+<section id="changes" class="appendix informative">
+<h2><bdi class="secno">C.</bdi> Changes From Version 2.1<a class="self-link" href="#changes" aria-label="Permalink for section C">§</a></h2>
+<p class="informative-notice">This section is non-normative.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Version 2.1</th><th>Version 3.0</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>A signal held a number and pointers.</td><td>Signals point to an Experience and can hold verdicts, preferences and corrections.</td><td>A number alone teaches nothing.</td></tr>
+<tr><td>All judges looked the same.</td><td><code>method</code>, <code>uncertainty</code> and <code>samples</code>.</td><td>A test, a model and a person make different mistakes.</td></tr>
+<tr><td>Nothing said whether learning was allowed.</td><td><code>usage</code> on every document.</td><td>Without permission, nobody can safely train on it.</td></tr>
+<tr><td>Weight followed the number of signals.</td><td>One party, one vote, then a median.</td><td>Three identities could move a score from 0.2 to 0.95.</td></tr>
+<tr><td>Receipts, status, Merkle batches and anchoring, all specific to AGTP.</td><td>SCITT log and receipts, with gapless decisions.</td><td>An IETF standard now does this, and the log also fixes their order and time.</td></tr>
+<tr><td><code>eddsa-rdfc-2022</code></td><td><code>eddsa-jcs-2022</code></td><td>Simpler to implement, and in line with the canonical JSON used by A2A and AI Catalog.</td></tr>
+<tr><td>Plain hashes of private inputs.</td><td>A salted commitment for each part.</td><td>Short private texts could be guessed from their hash.</td></tr>
+<tr><td>Nonces and idempotency keys.</td><td>Neither.</td><td>A signed signal that names its Space is safe to send twice.</td></tr>
+<tr><td>Every agent had to run a feedback server.</td><td>Signals go to the Space. The subject can reply.</td><td>People, small tools and short-lived agents cannot run servers.</td></tr>
+<tr><td><code>agtp://provenance</code> addresses.</td><td>Plain members.</td><td>Nothing in 3.0 needs a URI scheme of its own.</td></tr>
+<tr><td>Capability Descriptor and Observation Record.</td><td>ARD entries, ATIF and trace ids.</td><td>Others define these better.</td></tr>
+<tr><td>Eleven protocol profiles, one of them for a single product.</td><td>Four shared keys and short adapters.</td><td>Profiles aged with every upstream release.</td></tr>
+<tr><td>Vocabulary at <code>schema.agtp.org</code>.</td><td>Everything at <code>agtp.cc</code>.</td><td>One address for everything.</td></tr>
+</tbody></table></div>
+<p>There is no automatic conversion. A 2.1 signal lacks the method and the experience that 3.0 requires, and its signature covers its old form. Signals made under 2.1 remain valid under 2.1.</p>
+</section>
+
+<section id="references" class="appendix">
+<h2><bdi class="secno">D.</bdi> References<a class="self-link" href="#references" aria-label="Permalink for section D">§</a></h2>
+<section id="normative-references">
+<h3><bdi class="secno">D.1.</bdi> Normative<a class="self-link" href="#normative-references" aria-label="Permalink for section D.1">§</a></h3>
+<dl class="bib">
+<dt id="bib-bcp14">[BCP14]</dt><dd><a href="https://www.rfc-editor.org/info/bcp14">Key words for use in RFCs to Indicate Requirement Levels</a>. RFC 2119 and RFC 8174.</dd>
+<dt id="bib-cid">[CID]</dt><dd><a href="https://www.w3.org/TR/cid-1.0/">Controlled Identifiers 1.0</a>. W3C. Defines <code>Multikey</code> and <code>assertionMethod</code>.</dd>
+<dt id="bib-did">[DID]</dt><dd><a href="https://www.w3.org/TR/did-1.0/">Decentralized Identifiers 1.0</a>. W3C Recommendation.</dd>
+<dt id="bib-vc">[VC]</dt><dd><a href="https://www.w3.org/TR/vc-data-model-2.0/">Verifiable Credentials Data Model 2.0</a>. W3C Recommendation.</dd>
+<dt id="bib-eddsa">[VC-DI-EDDSA]</dt><dd><a href="https://www.w3.org/TR/vc-di-eddsa/">Data Integrity EdDSA Cryptosuites 1.0</a>. W3C Recommendation.</dd>
+<dt id="bib-ijson">[RFC7493]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc7493">The I-JSON Message Format</a>.</dd>
+<dt id="bib-jcs">[RFC8785]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc8785">JSON Canonicalization Scheme (JCS)</a>.</dd>
+<dt id="bib-problem">[RFC9457]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9457">Problem Details for HTTP APIs</a>.</dd>
+<dt id="bib-cosealg">[RFC9864]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9864">Fully-Specified Algorithms for JOSE and COSE</a>.</dd>
+<dt id="bib-receipts">[RFC9942]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9942">COSE Receipts</a>.</dd>
+<dt id="bib-scitt">[RFC9943]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9943">SCITT architecture</a>.</dd>
+<dt id="bib-scrapi">[RFC10103]</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc10103">SCITT Reference APIs</a>.</dd>
+<dt id="bib-trace">[TRACE-CONTEXT]</dt><dd><a href="https://www.w3.org/TR/trace-context/">Trace Context</a>. W3C Recommendation.</dd>
+</dl>
+</section>
+<section id="informative-references">
+<h3><bdi class="secno">D.2.</bdi> Informative<a class="self-link" href="#informative-references" aria-label="Permalink for section D.2">§</a></h3>
+<dl class="bib">
+<dt id="bib-a2a">[A2A]</dt><dd><a href="https://a2a-protocol.org/latest/specification/">Agent2Agent Protocol</a>, version 1.0.</dd>
+<dt id="bib-a2ui">[A2UI]</dt><dd><a href="https://a2ui.org/specification/v1.0-a2ui/">A2UI</a>, version 1.0.</dd>
+<dt id="bib-atp">[AGENT-TRANSFER]</dt><dd><a href="https://datatracker.ietf.org/doc/draft-hood-independent-agtp/">Agent Transfer Protocol</a>. Individual Internet-Draft, work in progress.</dd>
+<dt id="bib-agui">[AG-UI]</dt><dd><a href="https://docs.ag-ui.com/spec/1.0">Agent-User Interaction Protocol</a>, version 1.0.</dd>
+<dt id="bib-aicat">[AI-CATALOG]</dt><dd><a href="https://github.com/Agent-Card/ai-catalog">AI Catalog</a>.</dd>
+<dt id="bib-ard">[ARD]</dt><dd><a href="https://github.com/ards-project/ard-spec/blob/main/spec/ard.md">Agentic Resource Discovery</a>, version 1.0.</dd>
+<dt id="bib-atif">[ATIF]</dt><dd><a href="https://atif.harborframework.com/spec/v2.0">Agent Trajectory Interchange Format</a>, version 2.0.</dd>
+<dt id="bib-webvh">[DID-WEBVH]</dt><dd><a href="https://identity.foundation/didwebvh/v1.0/">The did:webvh DID Method</a>, version 1.0.</dd>
+<dt id="bib-eee">[EEE]</dt><dd><a href="https://github.com/evaleval/every_eval_ever">Every Eval Ever</a>.</dd>
+<dt id="bib-erc8004">[ERC-8004]</dt><dd><a href="https://eips.ethereum.org/EIPS/eip-8004">Trustless Agents</a>. Draft ERC.</dd>
+<dt id="bib-mcp">[MCP]</dt><dd><a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol</a>, version 2026-07-28.</dd>
+<dt id="bib-okf">[OKF]</dt><dd><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md">Open Knowledge Format</a>, version 0.3.</dd>
+</dl>
+</section>
+</section>
+</main>
+
+</body>
+</html>
