@@ -38,7 +38,7 @@ for(const item of definitions)test('complete '+item.name+' schema/proof fields r
  assert.notEqual(await canon(changed),canonical);assert.throws(()=>independent({...request,document:changed}));
 });
 test('new profiles are registered and explicitly separate source, observation, identity and feedback',()=>{
- const source=fs.readFileSync('src/part11-profiles.html','utf8'),registry=fs.readFileSync('src/part14-appendices.html','utf8');
+ const source=fs.readFileSync('2026/ED-agtp-2.1-20261118-binding2/index.html','utf8'),registry=source;
  for(const name of ['gos-atom/1','https-api/1'])assert(registry.includes('<code>'+name+'</code>'));
  for(const anchor of ['profile-gos-atom','profile-https-api','profile-gos-schema-payload'])assert(source.includes('id="'+anchor+'"'));
  assert(source.includes('This initial invocation profile is Registry-only'));

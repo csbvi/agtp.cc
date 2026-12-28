@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGTP 3 terms</title>
+<meta name="description" content="Index of the identifiers defined by AGTP 3.">
+<meta name="author" content="Newfoundation">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://agtp.cc/v3/terms">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agtp.cc/v3/terms">
+<meta property="og:title" content="AGTP 3 terms">
+<meta property="og:description" content="Index of the identifiers defined by AGTP 3.">
+<meta property="og:site_name" content="AGTP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://ground.cx" crossorigin>
+<link rel="stylesheet" href="https://ground.cx/_garden/fonts/ground-hosted.css">
+<style>
+/* Three colours and no others: black, white and off-white. No greys, tints or transparency. */
+:root {
+  color-scheme: light;
+  --black: #000000;
+  --white: #ffffff;
+  --off-white: #f5f5f3;
+  --sans: "Ground Sans", sans-serif;
+  --mono: "Ground Mono", monospace;
+  --band-w: 2.25rem;
+  --toc-w: 19rem;
+}
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+body { margin: 0; padding-left: var(--band-w); background: var(--white); color: var(--black); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.55; font-synthesis: none; }
+::selection { background: var(--black); color: var(--white); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+/* status band along the left edge */
+.band { position: fixed; left: 0; top: 0; bottom: 0; width: var(--band-w); background: var(--black); color: var(--white); z-index: 5; }
+.band span { position: absolute; top: 1.4rem; left: 50%; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; font-size: .75rem; letter-spacing: .04em; white-space: nowrap; }
+.band-mobile { display: none; background: var(--black); color: var(--white); font-size: .8rem; padding: .55rem 1.1rem; }
+
+main { max-width: 50rem; margin: 0 auto; padding: 2.5rem 1.75rem 6rem; }
+
+/* head matter */
+.head { margin-bottom: 3.5rem; }
+.head .logo { display: inline-block; }
+.head .logo svg { width: 4.25rem; height: auto; display: block; }
+.head h1 { font-size: 3rem; line-height: 1.05; margin: 2.2rem 0 1rem; font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
+.head .subtitle { font-size: 1.35rem; line-height: 1.35; margin: 0 0 1.8rem; max-width: 36rem; text-wrap: balance; }
+.head #state { font-size: 1.0625rem; margin: 0 0 1.4rem; letter-spacing: 0; }
+.head dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; column-gap: 1.5rem; row-gap: .35rem; font-size: .95rem; }
+.head dt, .head dd { margin: 0; }
+.head dd { overflow-wrap: anywhere; }
+.head .copyright { font-size: .85rem; margin-top: 1.8rem; border-top: 1px solid var(--black); padding-top: .9rem; }
+
+/* headings: regular weight, separated by size and space */
+h2, h3, h4 { font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 2rem; letter-spacing: -.02em; margin: 4.5rem 0 1.1rem; }
+h3 { font-size: 1.35rem; letter-spacing: -.01em; margin: 2.8rem 0 .8rem; }
+h4 { font-size: 1.0625rem; margin: 1.9rem 0 .55rem; }
+#abstract > h2, #sotd > h2, #toc > h2 { font-size: 1.35rem; letter-spacing: -.01em; margin-top: 2.4rem; }
+.secno { font-variant-numeric: tabular-nums; margin-right: .4em; }
+.self-link { float: right; text-decoration: none; visibility: hidden; font-size: .85em; margin-left: .5em; }
+h2:hover .self-link, h3:hover .self-link, h4:hover .self-link, .self-link:focus-visible { visibility: visible; }
+p { margin: 0 0 1rem; max-width: 42rem; }
+ul, ol { padding-left: 1.5rem; max-width: 40.5rem; }
+li { margin: .4rem 0; }
+strong, dfn { font-weight: 500; font-style: normal; }
+p.informative-notice { font-style: italic; }
+em.rfc2119, cite { font-style: normal; }
+cite a { text-decoration: none; }
+cite a:hover { text-decoration: underline; }
+.bibref { white-space: nowrap; }
+.dl-terms dt { margin-top: 1rem; }
+.dl-terms dd { margin: .15rem 0 0; max-width: 42rem; }
+
+/* examples sit on off-white; notes are outlined */
+.note, .example { margin: 1.75rem 0; padding: 1.1rem 1.25rem 1.2rem; }
+.example { background: var(--off-white); }
+.note { border: 1px solid var(--black); }
+.marker { display: block; font-size: .9rem; font-weight: 500; margin-bottom: .5rem; }
+.marker .marker-title { font-weight: 400; }
+.note p:last-child, .example p:last-child { margin-bottom: 0; }
+.example .source { font-size: .85rem; margin-top: .9rem; }
+
+/* code */
+pre, code { font-family: var(--mono); }
+pre { background: var(--off-white); padding: 1.1rem 1.25rem; overflow-x: auto; font-size: .8125rem; line-height: 1.55; margin: 1.25rem 0; tab-size: 2; }
+.example pre { padding: 0; margin: .75rem 0 0; }
+code { font-size: .875em; }
+pre code { font-size: inherit; }
+p code, li code, dd code, figcaption code { background: var(--off-white); padding: .05em .18em; overflow-wrap: anywhere; }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.45; border-bottom: 1px solid var(--black); }
+th, td { padding: .6rem .8rem; text-align: left; vertical-align: top; }
+th { font-weight: 500; border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); }
+tbody tr:nth-child(odd) { background: var(--off-white); }
+table caption { text-align: left; margin-bottom: .6rem; font-size: .95rem; }
+table.props td:first-child { white-space: nowrap; }
+tr:target { outline: 2px solid var(--black); outline-offset: -2px; }
+
+/* figures */
+figure { margin: 2.25rem 0; overflow-x: auto; }
+figure svg { width: 100%; min-width: 40rem; height: auto; display: block; font-family: var(--sans); }
+figcaption { font-size: .9rem; margin-top: 1rem; max-width: 42rem; }
+figcaption .figno { font-weight: 500; margin-right: .3em; }
+
+/* table of contents */
+#toc ol { list-style: none; padding-left: 1.4rem; margin: 0; }
+#toc > ol { padding-left: 0; }
+#toc li { margin: .35rem 0; }
+#toc li li { margin: .15rem 0; }
+#toc a { text-decoration: none; }
+#toc a:hover { text-decoration: underline; }
+
+dl.bib dt { margin-top: 1rem; }
+dl.bib dd { margin: .1rem 0 0; }
+
+@media (min-width: 1240px) {
+  body { padding-left: calc(var(--band-w) + var(--toc-w)); }
+  #toc { position: fixed; top: 0; bottom: 0; left: var(--band-w); width: var(--toc-w); overflow-y: auto; padding: 1.4rem 1.25rem 3rem; box-sizing: border-box; background: var(--off-white); font-size: .875rem; line-height: 1.35; }
+  #toc > h2 { font-size: .875rem; letter-spacing: 0; margin: 0 0 1rem; }
+}
+@media (max-width: 760px) {
+  .band { display: none; }
+  .band-mobile { display: block; }
+  body { padding-left: 0; font-size: 1rem; }
+  main { padding: 1.5rem 1.1rem 4rem; }
+  .head h1 { font-size: 2.2rem; margin-top: 1.6rem; }
+  .head .subtitle { font-size: 1.15rem; }
+  .head dl { grid-template-columns: 1fr; row-gap: 0; }
+  .head dt { margin-top: .7rem; font-weight: 500; }
+  h2 { font-size: 1.65rem; margin-top: 3.5rem; }
+  h3 { font-size: 1.2rem; }
+  .table-wrap table:not(.props) { min-width: 34rem; }
+  /* member tables stack, so that the meaning is readable without scrolling sideways */
+  table.props thead { display: none; }
+  table.props, table.props tbody, table.props tr, table.props td { display: block; }
+  table.props tbody { border-top: 1px solid var(--black); }
+  table.props caption { display: block; }
+  table.props tr { padding: .7rem .8rem .75rem; }
+  table.props td { padding: 0 0 .2rem; }
+  table.props td:first-child { white-space: normal; }
+  table.required td:nth-child(2)::before { content: "Required: "; }
+}
+@media print {
+  .band, .band-mobile { display: none; }
+  body { padding-left: 0; }
+  #toc { position: static; width: auto; }
+  pre { white-space: pre-wrap; }
+}
+
+</style>
+</head>
+<body>
+<main>
+<div class="head"><h1>AGTP 3 terms</h1>
+<p class="subtitle">Every identifier that starts with <code>https://agtp.cc/v3/terms#</code></p></div>
+<p>The meaning of each term is defined in <a href="https://agtp.cc/">the AGTP 3.0 specification</a>. This page is a short index.</p>
+<div class="table-wrap"><table class="props"><thead><tr><th>Term</th><th>Kind</th><th>Meaning</th><th>Section</th></tr></thead>
+<tbody>
+<tr id="Experience"><td><code>Experience</code></td><td>Document type</td><td>A signed record of one run of one subject.</td><td><a href="https://agtp.cc/#experience">4</a></td></tr>
+<tr id="LearningSignal"><td><code>LearningSignal</code></td><td>Document type</td><td>A signed judgment of an experience, or of one exact version of a subject.</td><td><a href="https://agtp.cc/#signal">5</a></td></tr>
+<tr id="Space"><td><code>Space</code></td><td>Document type</td><td>Signed rules for judging: criteria, admission, scoring and log.</td><td><a href="https://agtp.cc/#space">6</a></td></tr>
+<tr id="relation"><td><code>relation</code></td><td>Member</td><td>How the issuer is related to the subject: self, affiliated, counterparty or independent.</td><td><a href="https://agtp.cc/#relation">3.5</a></td></tr>
+<tr id="release"><td><code>release</code></td><td>Member</td><td>The exact version of the subject.</td><td><a href="https://agtp.cc/#experience-members">4.1</a></td></tr>
+<tr id="task"><td><code>task</code></td><td>Member</td><td>A URI that identifies the task.</td><td><a href="https://agtp.cc/#experience-members">4.1</a></td></tr>
+<tr id="run"><td><code>run</code></td><td>Member</td><td>Keys that link to other systems’ records of the same run.</td><td><a href="https://agtp.cc/#run">4.5</a></td></tr>
+<tr id="startedAt"><td><code>startedAt</code></td><td>Member</td><td>When the run started, as the recorder saw it.</td><td><a href="https://agtp.cc/#experience-members">4.1</a></td></tr>
+<tr id="endedAt"><td><code>endedAt</code></td><td>Member</td><td>When the run ended, as the recorder saw it.</td><td><a href="https://agtp.cc/#experience-members">4.1</a></td></tr>
+<tr id="parts"><td><code>parts</code></td><td>Member</td><td>The inputs, steps, outputs and surroundings of a run.</td><td><a href="https://agtp.cc/#parts">4.2</a></td></tr>
+<tr id="learnedFrom"><td><code>learnedFrom</code></td><td>Member</td><td>The signals and experiences the subject had learned from before the run.</td><td><a href="https://agtp.cc/#lineage">4.6</a></td></tr>
+<tr id="usage"><td><code>usage</code></td><td>Member</td><td>Whether and how the document may be used for training.</td><td><a href="https://agtp.cc/#usage">3.6</a></td></tr>
+<tr id="space"><td><code>space</code></td><td>Member</td><td>The Space whose criteria a signal uses.</td><td><a href="https://agtp.cc/#signal-members">5.1</a></td></tr>
+<tr id="experience"><td><code>experience</code></td><td>Member</td><td>The experience a signal judges.</td><td><a href="https://agtp.cc/#signal-members">5.1</a></td></tr>
+<tr id="judgments"><td><code>judgments</code></td><td>Member</td><td>Scores, verdicts, preferences and corrections.</td><td><a href="https://agtp.cc/#judgments">5.2</a></td></tr>
+<tr id="method"><td><code>method</code></td><td>Member</td><td>How a judgment was made, and by what kind of judge.</td><td><a href="https://agtp.cc/#method">5.3</a></td></tr>
+<tr id="basis"><td><code>basis</code></td><td>Member</td><td>Other records that support a judgment.</td><td><a href="https://agtp.cc/#basis">5.4</a></td></tr>
+<tr id="supersedes"><td><code>supersedes</code></td><td>Member</td><td>The earlier signal that a signal replaces or withdraws.</td><td><a href="https://agtp.cc/#supersede">5.5</a></td></tr>
+<tr id="version"><td><code>version</code></td><td>Member</td><td>A label for a version of a Space’s rules.</td><td><a href="https://agtp.cc/#space-members">6.1</a></td></tr>
+<tr id="previous"><td><code>previous</code></td><td>Member</td><td>The content digest of the Space version that this one replaces.</td><td><a href="https://agtp.cc/#space-members">6.1</a></td></tr>
+<tr id="criteria"><td><code>criteria</code></td><td>Member</td><td>What a Space judges.</td><td><a href="https://agtp.cc/#space-members">6.1</a></td></tr>
+<tr id="admission"><td><code>admission</code></td><td>Member</td><td>Which signals a Space counts.</td><td><a href="https://agtp.cc/#admission">6.2</a></td></tr>
+<tr id="scoring"><td><code>scoring</code></td><td>Member</td><td>How a Space computes scores.</td><td><a href="https://agtp.cc/#space-members">6.1</a></td></tr>
+<tr id="log"><td><code>log</code></td><td>Member</td><td>The transparency log that holds a Space’s decisions.</td><td><a href="https://agtp.cc/#log">6.4</a></td></tr>
+<tr id="decideWithin"><td><code>decideWithin</code></td><td>Member</td><td>The longest time a Space takes to decide on a signal.</td><td><a href="https://agtp.cc/#decisions">6.3</a></td></tr>
+<tr id="party-median-1"><td><code>party-median-1</code></td><td>Scoring rule</td><td>One vote per party, then the median.</td><td><a href="https://agtp.cc/#party-median">7.2</a></td></tr>
+<tr id="fair-judgment"><td><code>fair-judgment</code></td><td>Criterion</td><td>A verdict on whether a learning signal judged its subject fairly. Used in replies.</td><td><a href="https://agtp.cc/#replies">5.6</a></td></tr>
+<tr id="malformed"><td><code>malformed</code></td><td>Problem type</td><td>The document is not a valid AGTP document.</td><td><a href="https://agtp.cc/#http">6.5</a></td></tr>
+<tr id="bad-proof"><td><code>bad-proof</code></td><td>Problem type</td><td>The proof is missing, wrong, or made with a key that may not sign for the issuer.</td><td><a href="https://agtp.cc/#http">6.5</a></td></tr>
+<tr id="wrong-space"><td><code>wrong-space</code></td><td>Problem type</td><td>The signal names another Space.</td><td><a href="https://agtp.cc/#http">6.5</a></td></tr>
+<tr id="incomplete"><td><code>incomplete</code></td><td>Problem type</td><td>An experience the signal refers to was not submitted with it, or does not match the reference.</td><td><a href="https://agtp.cc/#http">6.5</a></td></tr>
+<tr id="a2a"><td><code>a2a</code></td><td>A2A extension</td><td>The agent understands the metadata keys cc.agtp/experience and cc.agtp/signal.</td><td><a href="https://agtp.cc/#adapter-a2a">A.2</a></td></tr>
+<tr id="score"><td><code>score</code></td><td>AI Catalog extension</td><td>A score object inside a trust manifest.</td><td><a href="https://agtp.cc/#adapter-ard">A.4</a></td></tr>
+</tbody></table></div>
+</main>
+</body>
+</html>

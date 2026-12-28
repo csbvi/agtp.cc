@@ -1,0 +1,127 @@
+<section id="space">
+<h2>Space</h2>
+<p>A Space gives judgments their meaning. An accuracy of 0.9 says nothing until someone states what was measured, by whom and on what scale. A Space can cover one benchmark, one company or one profession. No Space ranks above another.</p>
+
+<section id="space-members">
+<h3>Members</h3>
+<p>The Space signs its own document, so <code>issuer</code> and the subject <code>id</code> MUST be the same DID.</p>
+<div class="table-wrap"><table class="props">
+<caption>Members of <code>credentialSubject</code> in a Space</caption>
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Yes</td><td>The Space's DID.</td></tr>
+<tr><td><code>version</code></td><td>Yes</td><td>A label for this version of the rules.</td></tr>
+<tr><td><code>name</code>, <code>description</code></td><td><code>name</code> only</td><td>For people.</td></tr>
+<tr><td><code>previous</code></td><td>No</td><td>The content digest of the version this one replaces. REQUIRED in every version after the first.</td></tr>
+<tr><td><code>criteria</code></td><td>Yes</td><td>What is judged. Each has an <code>id</code> (a URI), one <code>kind</code>, a <code>name</code> and a <code>description</code>. A <code>score</code> criterion also has a <code>scale</code> (<code>min</code>, <code>max</code>, optional <code>unit</code>) and says whether <code>higher</code> or <code>lower</code> is <code>better</code>. A <code>rubric</code> is optional.</td></tr>
+<tr><td><code>admission</code></td><td>Yes</td><td>Which signals count (<a href="#admission">section 6.2</a>).</td></tr>
+<tr><td><code>scoring</code></td><td>Yes</td><td>How scores are computed: a list of <code>criterion</code>, <code>rule</code>, <code>window</code> in days (<code>P90D</code>) and <code>minParties</code>, which is at least 3. It can be empty.</td></tr>
+<tr><td><code>log</code></td><td>Yes</td><td>The transparency log: its DID as <code>id</code> and its address as <code>href</code>. The <code>id</code> MUST be the same in every version. To use another log, a Space starts again under a new DID.</td></tr>
+<tr><td><code>decideWithin</code></td><td>Yes</td><td>The longest time the Space takes to decide, in days.</td></tr>
+<tr><td><code>usage</code></td><td>No</td><td>Default permission for signals (<a href="#usage">section 3.6</a>).</td></tr>
+</tbody></table></div>
+<p>If the meaning of a criterion changes, the Space MUST give it a new <code>id</code>. Old and new judgments then stay apart.</p>
+<div class="example" data-title="A Space that judges SQL answers"><!--SUBJECT:v3/examples/space.json--></div>
+</section>
+
+<section id="admission">
+<h3>Admission</h3>
+<p>The <code>admission</code> object has these members:</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>evaluators</code></td><td>Yes</td><td>A list of parties, each with an <code>id</code> and the DIDs it signs with (<code>issuers</code>), or the word <code>open</code>.</td></tr>
+<tr><td><code>relations</code></td><td>Yes</td><td>Which evaluator relations are accepted.</td></tr>
+<tr><td><code>experience</code></td><td>Yes</td><td><code>required</code> or <code>optional</code>.</td></tr>
+<tr><td><code>recorders</code></td><td>No</td><td>Which recorder relations are accepted on the experience. If absent, all are.</td></tr>
+<tr><td><code>methods</code></td><td>Yes</td><td>Which kinds of method are accepted.</td></tr>
+</tbody></table></div>
+<p>A Space that lists its parties MUST check that they are independent of each other, and MUST list identifiers under common control as one party. The whole scoring rule rests on this check.</p>
+<p>A Space whose evaluators are <code>open</code> collects signals from anyone. It MUST NOT publish scores, because anyone can create any number of identifiers. Its <code>scoring</code> list is empty, and readers choose their own evaluators (<a href="#choosing">section 7.4</a>).</p>
+<p>A submission holds a signal and every experience it refers to, either in <code>experience</code> or in <code>against</code>. The evaluator sends them along, so a decision never depends on whether some other server is reachable. A withdrawal needs no experiences. The Space first checks the submission, and refuses it without a decision if:</p>
+<ul>
+<li>the form of a document is wrong (<code>malformed</code>);</li>
+<li>a proof is wrong (<code>bad-proof</code>);</li>
+<li>the signal names another Space (<code>wrong-space</code>);</li>
+<li>an experience is missing or does not match its reference (<code>incomplete</code>).</li>
+</ul>
+<p>If the signal passes the test for a reply in <a href="#replies">section 5.6</a> and its <code>id</code> has not been used here before, the Space records it as a reply. Otherwise it MUST admit the signal, or reject it with the first reason below that applies:</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Reason</th><th>When</th></tr></thead>
+<tbody>
+<tr><td><code>supersedes-mismatch</code></td><td>The earlier signal was not admitted or recorded here, does not match the reference, or has another issuer or subject.</td></tr>
+<tr><td><code>duplicate-id</code></td><td>A signal with the same <code>id</code> and other content was admitted or recorded here before.</td></tr>
+<tr><td><code>evaluator-not-listed</code></td><td>The issuer belongs to no listed party.</td></tr>
+<tr><td><code>relation-not-accepted</code></td><td>The evaluator's relation is not accepted here.</td></tr>
+<tr><td><code>method-not-accepted</code></td><td>The kind of method is not accepted here.</td></tr>
+<tr><td><code>experience-required</code></td><td>The Space needs an experience and there is none.</td></tr>
+<tr><td><code>experience-mismatch</code></td><td>The experience has another subject or another <code>release</code>.</td></tr>
+<tr><td><code>recorder-not-accepted</code></td><td>The recorder's relation is not accepted here.</td></tr>
+<tr><td><code>unknown-criterion</code></td><td>The Space does not declare the criterion.</td></tr>
+<tr><td><code>kind-mismatch</code></td><td>The judgment's kind is not the criterion's kind.</td></tr>
+<tr><td><code>out-of-scale</code></td><td>The value lies outside the scale.</td></tr>
+<tr><td><code>policy</code></td><td>Any other reason. The decision MUST explain it in <code>detail</code>.</td></tr>
+</tbody></table></div>
+<p>Only the first two reasons apply to a withdrawal.</p>
+</section>
+
+<section id="decisions">
+<h3>Decisions</h3>
+<p>For every signal it receives, the Space makes one decision within <code>decideWithin</code>. A decision is a JSON object with these members:</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>type</code></td><td>Yes</td><td><code>AGTPDecision</code>.</td></tr>
+<tr><td><code>space</code>, <code>rules</code></td><td>Yes</td><td>The Space's DID, and the content digest of the version of its rules that was applied. Once a decision names a new version, later ones MUST NOT name an older one.</td></tr>
+<tr><td><code>seq</code></td><td>Yes</td><td>1 for the Space's first decision, then one more each time, with no gaps, across all versions.</td></tr>
+<tr><td><code>signal</code>, <code>digest</code></td><td>Yes</td><td>The signal's <code>id</code> and content digest.</td></tr>
+<tr><td><code>proofDigest</code></td><td>Yes</td><td>The signal's proof digest (<a href="#digests">section 3.3</a>).</td></tr>
+<tr><td><code>issuer</code>, <code>subject</code></td><td>Yes</td><td>The signal's issuer and subject <code>id</code>.</td></tr>
+<tr><td><code>supersedes</code></td><td>If the signal has it</td><td>The content digest of the signal it replaces.</td></tr>
+<tr><td><code>decision</code></td><td>Yes</td><td><code>admitted</code>, <code>rejected</code> or <code>reply</code>.</td></tr>
+<tr><td><code>reason</code>, <code>detail</code></td><td>If rejected</td><td>A reason from <a href="#admission">section 6.2</a>, and an optional explanation.</td></tr>
+<tr><td><code>decidedAt</code></td><td>Yes</td><td>When the Space decided, in whole seconds. It MUST NOT be earlier than the previous decision's time.</td></tr>
+</tbody></table></div>
+<div class="example" data-title="The decision on Example 2"><!--JSON:v3/examples/decision.json--></div>
+<p>The unbroken <code>seq</code> makes a gap visible. If a reader holds decisions 41 and 43, the Space has to explain 42. The log refuses a second decision with the same <code>seq</code> and tells readers which one is the latest (<a href="#log">section 6.4</a>).</p>
+<p>A decision holds no judgment and no content, only identifiers and digests. It can stay public even if the signal itself has to be deleted. Because it names the issuer and the subject, readers can still see which scores a deleted signal would have affected.</p>
+</section>
+
+<section id="log">
+<h3>Log and Receipts</h3>
+<p>Each decision is registered in the log named by the Space. The log is a Transparency Service as defined by SCITT [<cite><a class="bibref" href="#bib-scitt">RFC9943</a></cite>], reached through its reference API [<cite><a class="bibref" href="#bib-scrapi">RFC10103</a></cite>].</p>
+<p>The Space signs the decision as a <code>COSE_Sign1</code> Signed Statement. The payload is the decision in canonical JSON [<cite><a class="bibref" href="#bib-jcs">RFC8785</a></cite>]. The protected header contains:</p>
+<ul>
+<li><code>alg</code> (1): <code>-19</code>, Ed25519 [<cite><a class="bibref" href="#bib-cosealg">RFC9864</a></cite>];</li>
+<li><code>content type</code> (3): <code>application/json</code>;</li>
+<li><code>kid</code> (4): the DID URL of a key listed under <code>assertionMethod</code> in the Space's DID document;</li>
+<li>CWT Claims (15): <code>iss</code> (1) is the Space's DID, <code>sub</code> (2) is the signal's <code>id</code>, and <code>iat</code> (6) is <code>decidedAt</code> in whole seconds.</li>
+</ul>
+<p>The log answers with a receipt [<cite><a class="bibref" href="#bib-receipts">RFC9942</a></cite>] that proves the statement is included in a Merkle tree of type <code>RFC9162_SHA256</code>. The log's own signature MUST also use <code>alg</code> <code>-19</code> with its DID URL as <code>kid</code>, and the CWT Claims MUST include <code>iat</code> (6), the time the receipt was signed. A statement with its receipt attached is called a Transparent Statement.</p>
+<p>Before it registers a decision, the log MUST check, against its own records and clock, that:</p>
+<ul>
+<li><code>seq</code> is one more than in the Space's previous decision, or 1 for the first;</li>
+<li><code>decidedAt</code> is not earlier than in the previous decision, not in the future, and at most one hour old.</li>
+</ul>
+<p>If a statement is already registered, the log MUST answer with a new receipt instead, without these checks.</p>
+<p>The log MUST also answer <code>GET {log}/agtp/latest?space={did}</code>, where <code>{log}</code> is the <code>href</code> in the Space document and the DID is percent-encoded. The answer is that Space's latest decision as a Transparent Statement, with a receipt made for this request, or status <code>404</code> if there is none. A reader compares its <code>seq</code> with the list the Space gave.</p>
+<p>The log SHOULD be run by someone other than the Space operator. If they are the same, these checks are only the Space's word.</p>
+</section>
+
+<section id="http">
+<h3>HTTP Interface</h3>
+<p>The Space's DID document MUST contain a service of type <code>AGTPSpace</code>. Its <code>serviceEndpoint</code> is an HTTPS address, written <code>{base}</code> here.</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Request</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td><code>GET {base}</code></td><td>The current Space document. With <code>?digest=</code>, the version that has that content digest.</td></tr>
+<tr><td><code>POST {base}/signals</code></td><td>Submits a JSON object with <code>signal</code> and <code>experiences</code>, an array. Returns <code>201</code> with an item, as below, or <code>202</code> with a <code>Location</code> to ask again.</td></tr>
+<tr><td><code>GET {base}/signals</code></td><td>Lists items in <code>seq</code> order. Filters: <code>subject</code>, <code>criterion</code>, <code>issuer</code>. Paging: <code>after</code> (a <code>seq</code>) and <code>limit</code>.</td></tr>
+<tr><td><code>GET {base}/signals/{digest}</code></td><td>One item, by the signal's content digest.</td></tr>
+<tr><td><code>GET {base}/scores?subject=</code></td><td>Scores (<a href="#scores">section 7.3</a>). OPTIONAL.</td></tr>
+</tbody></table></div>
+<p>An <a href="https://agtp.cc/v3/item.schema.json">item</a> is a JSON object with <code>statement</code>, the Transparent Statement in base64url without padding, <code>signal</code>, the signal exactly as submitted, and <code>experiences</code>. The Space MUST return all three, whatever the decision was. It MAY leave out <code>signal</code> or <code>experiences</code> only if their issuer asked for deletion or the law requires it. It MUST NOT leave out <code>statement</code>. A list is an object with <code>items</code> and <code>latest</code>, the highest <code>seq</code> so far. Across its pages, a list without filters MUST contain every decision, and a list filtered by <code>subject</code> every decision on that subject.</p>
+<p>Submitting a signal whose content digest has already been decided MUST return the decision already made, with status <code>200</code>. A signal names its Space and carries its own signature, so sending it again gains nothing. No nonce, idempotency key or sender authentication is needed. A Space MAY still require HTTP authentication to limit load.</p>
+<p>Errors use Problem Details [<cite><a class="bibref" href="#bib-problem">RFC9457</a></cite>]. Four problem types are defined. <code>https://agtp.cc/v3/terms#malformed</code> has status <code>400</code>. <code>https://agtp.cc/v3/terms#bad-proof</code>, <code>https://agtp.cc/v3/terms#wrong-space</code> and <code>https://agtp.cc/v3/terms#incomplete</code> have status <code>422</code>. A Space that is too busy answers <code>429</code>. None of these is a decision, so the evaluator can correct the submission and send it again.</p>
+</section>
+</section>

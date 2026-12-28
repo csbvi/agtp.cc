@@ -1,0 +1,66 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://agtp.cc/v3/context.jsonld"
+  ],
+  "id": "urn:uuid:26e5e30f-ee37-8ea7-ae8d-975ca1586d98",
+  "type": [
+    "VerifiableCredential",
+    "LearningSignal"
+  ],
+  "issuer": "did:web:judge.example",
+  "validFrom": "2026-12-20T10:00:00Z",
+  "credentialSubject": {
+    "id": "urn:air:solver.example:sql:agent",
+    "space": "did:web:space.example",
+    "relation": "independent",
+    "experience": {
+      "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+      "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+    },
+    "release": {
+      "version": "4.2.0",
+      "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+    },
+    "judgments": [
+      {
+        "criterion": "https://space.example/criteria/accuracy",
+        "kind": "score",
+        "value": 0.9,
+        "uncertainty": 0.05,
+        "samples": 40,
+        "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+      },
+      {
+        "criterion": "https://space.example/criteria/read-only",
+        "kind": "verdict",
+        "value": "pass"
+      }
+    ],
+    "method": {
+      "kind": "deterministic",
+      "evaluator": {
+        "id": "https://judge.example/sql-tests",
+        "version": "2.3.1",
+        "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+      },
+      "repeatable": true
+    },
+    "usage": {
+      "license": "CC-BY-4.0",
+      "training": "allowed"
+    }
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "created": "2026-12-20T10:00:00Z",
+    "verificationMethod": "did:web:judge.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://agtp.cc/v3/context.jsonld"
+    ],
+    "proofValue": "z5mjPXVk3c29mFaDcMAKYK7RQB3LMK6Zsq5cuAiUKXmbPShr33scyrrSqYrEo2UvDLgF7xwkrLKSovNemnbCC5Bx2"
+  }
+}

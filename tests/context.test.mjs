@@ -66,7 +66,7 @@ test('published schemas, download links and digests match owning sources',()=>{
  const manifest=load('context/artifacts.json');assert.equal(manifest.canonical_context,agtp);
  for(const [path,digest]of Object.entries(manifest.sha256))assert.equal(sha(fs.readFileSync(path)).toString('hex'),digest,path);
  assert.equal(fs.readFileSync('context/v2','utf8'),fs.readFileSync('context/v2.jsonld','utf8'));
- const source=fs.readFileSync('src/part13-examples-schemas.html','utf8');
+ const source=fs.readFileSync('2026/ED-agtp-2.1-20261118-binding2/index.html','utf8');
  for(const file of fs.readdirSync('json')){const schema=load('json/'+file);assert.equal(schema.$id,'https://agtp.cc/json/'+file);assert(source.includes(`href="${schema.$id}"`));}
  const sources=load('test-fixtures/sources.json');for(const [path,digest]of Object.entries(sources.sha256))assert.equal(sha(fs.readFileSync('test-fixtures/'+path)).toString('hex'),digest,path);
 });

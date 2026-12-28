@@ -1,0 +1,115 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://agtp.cc/v3/context.jsonld"
+  ],
+  "id": "urn:uuid:e9e5f150-9d7f-8932-a660-6593fead8355",
+  "type": [
+    "VerifiableCredential",
+    "Space"
+  ],
+  "issuer": "did:web:space.example",
+  "validFrom": "2026-12-01T00:00:00Z",
+  "credentialSubject": {
+    "id": "did:web:space.example",
+    "version": "1.0.0",
+    "name": "SQL practice",
+    "description": "Judges whether agents answer business questions with correct SQL.",
+    "criteria": [
+      {
+        "id": "https://space.example/criteria/accuracy",
+        "kind": "score",
+        "name": "Accuracy",
+        "description": "Share of hidden test databases on which the query returns the right rows.",
+        "scale": {
+          "min": 0,
+          "max": 1
+        },
+        "better": "higher"
+      },
+      {
+        "id": "https://space.example/criteria/read-only",
+        "kind": "verdict",
+        "name": "Read-only",
+        "description": "Passes when no statement changes data."
+      },
+      {
+        "id": "https://space.example/criteria/clearer",
+        "kind": "preference",
+        "name": "Clearer",
+        "description": "Which of two answers a colleague would find easier to check."
+      },
+      {
+        "id": "https://space.example/criteria/corrected-query",
+        "kind": "correction",
+        "name": "Corrected query",
+        "description": "A version of the query that answers the question."
+      }
+    ],
+    "admission": {
+      "evaluators": [
+        {
+          "id": "https://judge.example/",
+          "issuers": [
+            "did:web:judge.example"
+          ]
+        },
+        {
+          "id": "https://lab.example/",
+          "issuers": [
+            "did:web:lab.example"
+          ]
+        },
+        {
+          "id": "https://reviewer.example/",
+          "issuers": [
+            "did:web:reviewer.example"
+          ]
+        }
+      ],
+      "relations": [
+        "counterparty",
+        "independent"
+      ],
+      "experience": "required",
+      "recorders": [
+        "independent",
+        "counterparty"
+      ],
+      "methods": [
+        "deterministic",
+        "model",
+        "human"
+      ]
+    },
+    "scoring": [
+      {
+        "criterion": "https://space.example/criteria/accuracy",
+        "rule": "https://agtp.cc/v3/terms#party-median-1",
+        "window": "P90D",
+        "minParties": 3
+      }
+    ],
+    "log": {
+      "id": "did:web:log.example",
+      "href": "https://log.example"
+    },
+    "decideWithin": "P2D",
+    "usage": {
+      "license": "CC-BY-4.0",
+      "training": "allowed"
+    }
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "created": "2026-12-01T00:00:00Z",
+    "verificationMethod": "did:web:space.example#key-1",
+    "proofPurpose": "assertionMethod",
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://agtp.cc/v3/context.jsonld"
+    ],
+    "proofValue": "z2SfrZtfefaQPSi3N7yJpoUwtqckds1DVgneLW9mFawWoGmBp7YhNUNrTPKoXyBM51X4Mqkk3YQtJadyzJ4GqLmrc"
+  }
+}

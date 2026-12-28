@@ -1,0 +1,156 @@
+{
+  "note": "Each private key seed is SHA-256 of \"agtp-3.0 public test key: <name>\". Test use only.",
+  "documents": {
+    "did:web:solver.example": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1"
+      ],
+      "id": "did:web:solver.example",
+      "verificationMethod": [
+        {
+          "id": "did:web:solver.example#key-1",
+          "type": "Multikey",
+          "controller": "did:web:solver.example",
+          "publicKeyMultibase": "z6MkgDeYaZD8feRJnt16qRBzhJueMZnU9KF2iGkdPUxTtpWY"
+        }
+      ],
+      "assertionMethod": [
+        "did:web:solver.example#key-1"
+      ]
+    },
+    "did:web:harness.example": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1"
+      ],
+      "id": "did:web:harness.example",
+      "verificationMethod": [
+        {
+          "id": "did:web:harness.example#key-1",
+          "type": "Multikey",
+          "controller": "did:web:harness.example",
+          "publicKeyMultibase": "z6MkpyUGxfgV91tKWAz3eHXNGbbL85BhUuZQzzJKVa2mgb3L"
+        }
+      ],
+      "assertionMethod": [
+        "did:web:harness.example#key-1"
+      ]
+    },
+    "did:web:judge.example": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1"
+      ],
+      "id": "did:web:judge.example",
+      "verificationMethod": [
+        {
+          "id": "did:web:judge.example#key-1",
+          "type": "Multikey",
+          "controller": "did:web:judge.example",
+          "publicKeyMultibase": "z6MkjUoXHJ3tQ5vHrQfEw3M7AnwjpZMxp2rDKQd5seNqG5Mj"
+        }
+      ],
+      "assertionMethod": [
+        "did:web:judge.example#key-1"
+      ]
+    },
+    "did:web:lab.example": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1"
+      ],
+      "id": "did:web:lab.example",
+      "verificationMethod": [
+        {
+          "id": "did:web:lab.example#key-1",
+          "type": "Multikey",
+          "controller": "did:web:lab.example",
+          "publicKeyMultibase": "z6MkrcGCjAkZTxXVwLp1yf7LDwk3gF8o7v5KsCLhJjJCYfmK"
+        }
+      ],
+      "assertionMethod": [
+        "did:web:lab.example#key-1"
+      ]
+    },
+    "did:web:reviewer.example": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1"
+      ],
+      "id": "did:web:reviewer.example",
+      "verificationMethod": [
+        {
+          "id": "did:web:reviewer.example#key-1",
+          "type": "Multikey",
+          "controller": "did:web:reviewer.example",
+          "publicKeyMultibase": "z6MkiF86sLwdrrfMs92dRJB5YQUt3THyW9hx3w9KVxby85sH"
+        }
+      ],
+      "assertionMethod": [
+        "did:web:reviewer.example#key-1"
+      ]
+    },
+    "did:web:space.example": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1"
+      ],
+      "id": "did:web:space.example",
+      "verificationMethod": [
+        {
+          "id": "did:web:space.example#key-1",
+          "type": "Multikey",
+          "controller": "did:web:space.example",
+          "publicKeyMultibase": "z6Mkg7b7ZrWs263wmLMdqX1z6ge2Qzp2MpggWhuufxuFh6z6"
+        }
+      ],
+      "assertionMethod": [
+        "did:web:space.example#key-1"
+      ],
+      "service": [
+        {
+          "id": "did:web:space.example#agtp",
+          "type": "AGTPSpace",
+          "serviceEndpoint": "https://space.example/agtp"
+        }
+      ]
+    },
+    "did:web:log.example": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1"
+      ],
+      "id": "did:web:log.example",
+      "verificationMethod": [
+        {
+          "id": "did:web:log.example#key-1",
+          "type": "Multikey",
+          "controller": "did:web:log.example",
+          "publicKeyMultibase": "z6MkfYtYDNcoyLDSVqbh4NVk3xKBJckW1bsEooAVqV4DELsx"
+        }
+      ],
+      "assertionMethod": [
+        "did:web:log.example#key-1"
+      ]
+    },
+    "did:web:stranger.example": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1"
+      ],
+      "id": "did:web:stranger.example",
+      "verificationMethod": [
+        {
+          "id": "did:web:stranger.example#key-1",
+          "type": "Multikey",
+          "controller": "did:web:stranger.example",
+          "publicKeyMultibase": "z6Mki5cDu13838B69JwhhD7iieeaSQhh59QtWYHsG4TTLn5o"
+        }
+      ],
+      "assertionMethod": [
+        "did:web:stranger.example#key-1"
+      ]
+    }
+  }
+}

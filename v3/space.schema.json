@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agtp.cc/v3/space.schema.json",
+  "title": "AGTP 3.0 Space",
+  "type": "object",
+  "properties": {
+    "@context": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/context"
+    },
+    "id": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+    },
+    "type": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "VerifiableCredential"
+        },
+        {
+          "const": "Space"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "issuer": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/did"
+    },
+    "validFrom": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/time"
+    },
+    "validUntil": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/time"
+    },
+    "credentialSubject": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/did"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "previous": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/digest"
+        },
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/criterion"
+          }
+        },
+        "admission": {
+          "$ref": "#/$defs/admission"
+        },
+        "scoring": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scoring"
+          }
+        },
+        "log": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/did"
+            },
+            "href": {
+              "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+            }
+          },
+          "required": [
+            "id",
+            "href"
+          ],
+          "patternProperties": {
+            "^https://": true
+          },
+          "additionalProperties": false
+        },
+        "decideWithin": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/days"
+        },
+        "usage": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/usage"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "name",
+        "criteria",
+        "admission",
+        "scoring",
+        "log",
+        "decideWithin"
+      ],
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "admission": {
+            "properties": {
+              "evaluators": {
+                "const": "open"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scoring": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    "proof": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/proof"
+    }
+  },
+  "required": [
+    "@context",
+    "id",
+    "type",
+    "issuer",
+    "validFrom",
+    "credentialSubject",
+    "proof"
+  ],
+  "patternProperties": {
+    "^https://": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "criterion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        },
+        "kind": {
+          "enum": [
+            "score",
+            "verdict",
+            "preference",
+            "correction"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scale": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "patternProperties": {
+            "^https://": true
+          },
+          "additionalProperties": false
+        },
+        "better": {
+          "enum": [
+            "higher",
+            "lower"
+          ]
+        },
+        "rubric": {
+          "type": "object",
+          "properties": {
+            "href": {
+              "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+            },
+            "digest": {
+              "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/digest"
+            }
+          },
+          "required": [
+            "href",
+            "digest"
+          ],
+          "patternProperties": {
+            "^https://": true
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "description"
+      ],
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "score"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scale",
+              "better"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "scale"
+                  ]
+                },
+                {
+                  "required": [
+                    "better"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "admission": {
+      "type": "object",
+      "properties": {
+        "evaluators": {
+          "oneOf": [
+            {
+              "const": "open"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/party"
+              }
+            }
+          ]
+        },
+        "relations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/relation"
+          }
+        },
+        "experience": {
+          "enum": [
+            "required",
+            "optional"
+          ]
+        },
+        "recorders": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/relation"
+          }
+        },
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "deterministic",
+              "model",
+              "human"
+            ]
+          }
+        }
+      },
+      "required": [
+        "evaluators",
+        "relations",
+        "experience",
+        "methods"
+      ],
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false
+    },
+    "scoring": {
+      "type": "object",
+      "properties": {
+        "criterion": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        },
+        "rule": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        },
+        "window": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/days"
+        },
+        "minParties": {
+          "type": "integer",
+          "minimum": 3
+        }
+      },
+      "required": [
+        "criterion",
+        "rule",
+        "window",
+        "minParties"
+      ],
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false
+    }
+  }
+}

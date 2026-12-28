@@ -1,0 +1,23 @@
+<svg viewBox="0 0 858 310" role="img" aria-label="An agent does a task. A recorder signs an Experience. An evaluator judges it and signs a Learning Signal. The Space decides, following its signed rules, and puts the Decision in a public log. A reader checks it and computes scores. An agent learns, or a better one is chosen, and does the next task." font-size="14">
+<defs><marker id="fig-loop-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#000"></path></marker></defs>
+<rect x="0" y="0" width="146" height="58" fill="#f5f5f3"></rect><text x="73.0" y="25" text-anchor="middle" fill="#000">An agent</text><text x="73.0" y="43" text-anchor="middle" fill="#000">does a task</text>
+<rect x="178" y="0" width="146" height="58" fill="#000"></rect><text x="251.0" y="34" text-anchor="middle" fill="#fff">Experience</text>
+<rect x="356" y="0" width="146" height="58" fill="#f5f5f3"></rect><text x="429.0" y="25" text-anchor="middle" fill="#000">An evaluator</text><text x="429.0" y="43" text-anchor="middle" fill="#000">judges it</text>
+<rect x="534" y="0" width="146" height="58" fill="#000"></rect><text x="607.0" y="34" text-anchor="middle" fill="#fff">Learning Signal</text>
+<rect x="712" y="0" width="146" height="58" fill="#f5f5f3"></rect><text x="785.0" y="25" text-anchor="middle" fill="#000">The Space</text><text x="785.0" y="43" text-anchor="middle" fill="#000">decides</text>
+<path d="M149 29 L175 29" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M327 29 L353 29" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M505 29 L531 29" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M683 29 L709 29" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<rect x="534" y="126" width="146" height="58" fill="#000"></rect><text x="607.0" y="151" text-anchor="middle" fill="#fff">Space</text><text x="607.0" y="169" text-anchor="middle" fill="#fff">(the rules)</text>
+<path d="M531 155 L429 155 L429 61" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M683 155 L785 155 L785 61" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<rect x="712" y="252" width="146" height="58" fill="#000"></rect><text x="785.0" y="277" text-anchor="middle" fill="#fff">Decision,</text><text x="785.0" y="295" text-anchor="middle" fill="#fff">in a public log</text>
+<rect x="445" y="252" width="186" height="58" fill="#f5f5f3"></rect><text x="538.0" y="277" text-anchor="middle" fill="#000">A reader checks it</text><text x="538.0" y="295" text-anchor="middle" fill="#000">and computes scores</text>
+<rect x="178" y="252" width="186" height="58" fill="#f5f5f3"></rect><text x="271.0" y="277" text-anchor="middle" fill="#000">An agent learns,</text><text x="271.0" y="295" text-anchor="middle" fill="#000">or a better one is chosen</text>
+<path d="M845 61 L845 249" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M709 281 L634 281" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M607 187 L607 220 L538 220 L538 249" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M442 281 L367 281" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+<path d="M175 281 L73 281 L73 61" fill="none" stroke="#000" stroke-width="1.25" marker-end="url(#fig-loop-tip)"></path>
+</svg>

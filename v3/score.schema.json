@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agtp.cc/v3/score.schema.json",
+  "title": "AGTP 3.0 Score",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "AGTPScore"
+    },
+    "space": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/did"
+    },
+    "rules": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/digest"
+    },
+    "rule": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+    },
+    "subject": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+    },
+    "release": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/release"
+    },
+    "criterion": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+    },
+    "value": {
+      "type": "number"
+    },
+    "low": {
+      "type": "number"
+    },
+    "high": {
+      "type": "number"
+    },
+    "parties": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "experiences": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "window": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/days"
+    },
+    "asOf": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/time"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "minParties": {
+      "type": "integer",
+      "minimum": 3
+    },
+    "missing": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "evaluators": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/party"
+      }
+    }
+  },
+  "required": [
+    "type",
+    "space",
+    "rules",
+    "rule",
+    "subject",
+    "criterion",
+    "parties",
+    "minParties",
+    "experiences",
+    "missing",
+    "window",
+    "asOf",
+    "seq"
+  ],
+  "patternProperties": {
+    "^https://": true
+  },
+  "additionalProperties": false,
+  "dependentRequired": {
+    "value": [
+      "low",
+      "high"
+    ],
+    "low": [
+      "value"
+    ],
+    "high": [
+      "value"
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agtp.cc/v3/experience.schema.json",
+  "title": "AGTP 3.0 Experience",
+  "type": "object",
+  "properties": {
+    "@context": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/context"
+    },
+    "id": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+    },
+    "type": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "VerifiableCredential"
+        },
+        {
+          "const": "Experience"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "issuer": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/did"
+    },
+    "validFrom": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/time"
+    },
+    "validUntil": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/time"
+    },
+    "credentialSubject": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        },
+        "relation": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/relation"
+        },
+        "release": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/release"
+        },
+        "task": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
+        },
+        "run": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/run"
+        },
+        "startedAt": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/time"
+        },
+        "endedAt": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/time"
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/part"
+          }
+        },
+        "learnedFrom": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/ref"
+          }
+        },
+        "usage": {
+          "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/usage"
+        }
+      },
+      "required": [
+        "id",
+        "relation",
+        "parts"
+      ],
+      "patternProperties": {
+        "^https://": true
+      },
+      "additionalProperties": false
+    },
+    "proof": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/proof"
+    }
+  },
+  "required": [
+    "@context",
+    "id",
+    "type",
+    "issuer",
+    "validFrom",
+    "credentialSubject",
+    "proof"
+  ],
+  "patternProperties": {
+    "^https://": true
+  },
+  "additionalProperties": false
+}

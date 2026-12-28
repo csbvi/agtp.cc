@@ -1,0 +1,1792 @@
+[
+  {
+    "name": "value changed after signing",
+    "reason": "bad-proof",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:26e5e30f-ee37-8ea7-ae8d-975ca1586d98",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 1,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z5mjPXVk3c29mFaDcMAKYK7RQB3LMK6Zsq5cuAiUKXmbPShr33scyrrSqYrEo2UvDLgF7xwkrLKSovNemnbCC5Bx2"
+      }
+    }
+  },
+  {
+    "name": "signed by a key of another DID",
+    "reason": "bad-proof",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:a874994b-3a60-86dd-a12e-344fefeccce9",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:stranger.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z5dmFT8tusrU8XHyQxX6WkUvBJA4b1yfsdwysiTJEcFD9Sn4ejTBj6N1vwecGdQT8ZrxtdPNjFUaKiw1VDuhXd4h5"
+      }
+    }
+  },
+  {
+    "name": "no judgments and nothing superseded",
+    "reason": "malformed",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:ba4896a8-4d8d-86fe-a703-6170d1bbec31",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z466sQ9acW9sy2KdB8PbXMD3uW2FEPSiJjXArrr5aqqnxsaSJRL8EzC7vgEcyMqdEgNFn8maHX7VRB7HUQA5BPhAL"
+      }
+    }
+  },
+  {
+    "name": "no method",
+    "reason": "malformed",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:316f5bf1-4ba3-8a13-aa5a-ab13908b2fcf",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z2co2XBfLsy7fGsWT9VDjrMXDAvCPupVfG4kgzRfvczaqEAfYm1fDfM8R9Biy28c9KDruihH1zxvou1ttEYaRdCRL"
+      }
+    }
+  },
+  {
+    "name": "model or test without an evaluator",
+    "reason": "malformed",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:8852f125-54bb-8b26-a990-e819cba580c2",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "zSdQXHaxsatEXfJtKdyKLCiD9acBXQwcaF2hHFRgjibfpucQB9uExuaNLrsgRSwHoak3iH722W4NqKEGR6GDA2Tt"
+      }
+    }
+  },
+  {
+    "name": "neither an experience nor a release digest",
+    "reason": "malformed",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:1a0cd4d3-45fb-8868-a478-d6ce75874f9c",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "release": {
+          "version": "4.2.0"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z4bxTRxsdib9gFBNH52CeufcDADX17o5MsrdNcE53u8MHZgZUH7qskr6mToUdjFMRncrAwXbcqLU5kgXhzo1Vs4Jx"
+      }
+    }
+  },
+  {
+    "name": "unknown member",
+    "reason": "malformed",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:e612b996-8955-899d-a46a-23cd61feae29",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        },
+        "judgement": "typo"
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z2nzdX8LHAQuPb8yABuuionVQRsJz9L5nE4nHkd93BK2ARFwdSte2YgGs8znDndNKMjYc3Jk2AdRK5ym6DjC3zcfM"
+      }
+    }
+  },
+  {
+    "name": "a correction without a place to apply it",
+    "reason": "malformed",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:b8091fbf-61bc-8722-a04d-3e558b31c31e",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:reviewer.example",
+      "validFrom": "2026-12-20T11:30:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/clearer",
+            "kind": "preference",
+            "value": "better",
+            "against": {
+              "id": "urn:uuid:d2788d71-05ee-8207-ac06-79b67ac5367f",
+              "digest": "sha256:dacb7907f70d5586833ec0e2834197ee517043a041cd44fa71fe8e153fb8c184"
+            }
+          },
+          {
+            "criterion": "https://space.example/criteria/corrected-query",
+            "kind": "correction",
+            "reason": "Filter on the year as well as the quarter.",
+            "replacement": {
+              "name": "query",
+              "role": "output",
+              "mediaType": "application/sql",
+              "access": "public",
+              "digest": "sha256:5864af88c2ab2e9b8279f05c206efaa9c79e5ce3b20ccd473aa0a0ae153c6d70",
+              "href": "https://reviewer.example/fixes/1.sql"
+            }
+          }
+        ],
+        "method": {
+          "kind": "human"
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T11:30:00Z",
+        "verificationMethod": "did:web:reviewer.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "ztNCrpcTPyGYfvLx5oC1MtsVTrUkbCXCofd72RZTVAmyxFkAREX2jSaXSvHHkdCugJGbmQ53C2ZeJknoEiyxso3Q"
+      }
+    }
+  },
+  {
+    "name": "a public digest on a part that is not public",
+    "reason": "malformed",
+    "schema": "experience",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:8b1c7371-7f4b-8d63-a2b2-0b51a7a8e866",
+      "type": [
+        "VerifiableCredential",
+        "Experience"
+      ],
+      "issuer": "did:web:harness.example",
+      "validFrom": "2026-12-20T09:00:05Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "relation": "independent",
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "task": "https://space.example/tasks/eu-q3",
+        "run": {
+          "trace": "4bf92f3577b34da6a3ce929d0e0e4736"
+        },
+        "startedAt": "2026-12-20T09:00:00Z",
+        "endedAt": "2026-12-20T09:00:04Z",
+        "parts": [
+          {
+            "name": "question",
+            "role": "input",
+            "mediaType": "text/plain",
+            "access": "request",
+            "href": "https://harness.example/access",
+            "digest": "sha256:b56696b58079b6ed0478ed9daed9030c3e171c4a5526574b57d8d1baeb08b5e2"
+          },
+          {
+            "name": "trajectory",
+            "role": "trajectory",
+            "mediaType": "application/x-ndjson",
+            "format": "https://atif.harborframework.com/spec/v2.0",
+            "access": "request",
+            "commitment": "sha256:5bdeefff4c5ef8721f30641f2f09112f9f4ebffc2a0be2049cf788107a1ad509",
+            "href": "https://harness.example/access"
+          },
+          {
+            "name": "query",
+            "role": "output",
+            "mediaType": "application/sql",
+            "access": "public",
+            "digest": "sha256:b56696b58079b6ed0478ed9daed9030c3e171c4a5526574b57d8d1baeb08b5e2",
+            "href": "https://harness.example/runs/1/query.sql"
+          }
+        ],
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T09:00:05Z",
+        "verificationMethod": "did:web:harness.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "znUyUYBnZZUF3UmdQrxB9c8NxTTSb69NSAxQdfULgGBJMg6T7TZisANKJHiWqpBgb3rCmAXpiYKLrzEGFjbqFkJw"
+      }
+    }
+  },
+  {
+    "name": "a plain digest beside the commitment",
+    "reason": "malformed",
+    "schema": "experience",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:def3b598-2f84-8f2f-aaa1-d59f3ea92d4a",
+      "type": [
+        "VerifiableCredential",
+        "Experience"
+      ],
+      "issuer": "did:web:harness.example",
+      "validFrom": "2026-12-20T09:00:05Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "relation": "independent",
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "task": "https://space.example/tasks/eu-q3",
+        "run": {
+          "trace": "4bf92f3577b34da6a3ce929d0e0e4736"
+        },
+        "startedAt": "2026-12-20T09:00:00Z",
+        "endedAt": "2026-12-20T09:00:04Z",
+        "parts": [
+          {
+            "name": "question",
+            "role": "input",
+            "mediaType": "text/plain",
+            "access": "request",
+            "commitment": "sha256:8e745fbdee12b64be2072d48f9ab40315f949e6f8c4545758357e6e343107f77",
+            "href": "https://harness.example/access",
+            "digest": "sha256:b56696b58079b6ed0478ed9daed9030c3e171c4a5526574b57d8d1baeb08b5e2"
+          },
+          {
+            "name": "trajectory",
+            "role": "trajectory",
+            "mediaType": "application/x-ndjson",
+            "format": "https://atif.harborframework.com/spec/v2.0",
+            "access": "request",
+            "commitment": "sha256:5bdeefff4c5ef8721f30641f2f09112f9f4ebffc2a0be2049cf788107a1ad509",
+            "href": "https://harness.example/access"
+          },
+          {
+            "name": "query",
+            "role": "output",
+            "mediaType": "application/sql",
+            "access": "public",
+            "digest": "sha256:b56696b58079b6ed0478ed9daed9030c3e171c4a5526574b57d8d1baeb08b5e2",
+            "href": "https://harness.example/runs/1/query.sql"
+          }
+        ],
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T09:00:05Z",
+        "verificationMethod": "did:web:harness.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z2pdnZND8ForydjMKxap8PcSN72KMpdj8DmfXbGZPY3DJ92r3R4q12Rmh2kBHwi4XGBChGWaqQAeMY7ipju6BmQrB"
+      }
+    }
+  },
+  {
+    "name": "time without a UTC marker",
+    "reason": "malformed",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:3c11f844-9a0a-8b23-ad8e-c7dbc9ce9abe",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z33SdpRVgkiDzokHYuUcWW3nUPvA6krTbaPvXAftKkf29bENJkfdsfJSavU4HLNyMwazPHqr61VyyuD7y1W4bXRy1"
+      }
+    }
+  },
+  {
+    "name": "scoring in a Space that lets anyone judge",
+    "reason": "malformed",
+    "schema": "space",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:f4800e1a-8ec3-8383-ac0e-78b88fdb95ab",
+      "type": [
+        "VerifiableCredential",
+        "Space"
+      ],
+      "issuer": "did:web:space.example",
+      "validFrom": "2026-12-01T00:00:00Z",
+      "credentialSubject": {
+        "id": "did:web:space.example",
+        "version": "1.0.0",
+        "name": "SQL practice",
+        "description": "Judges whether agents answer business questions with correct SQL.",
+        "criteria": [
+          {
+            "id": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "name": "Accuracy",
+            "description": "Share of hidden test databases on which the query returns the right rows.",
+            "scale": {
+              "min": 0,
+              "max": 1
+            },
+            "better": "higher"
+          },
+          {
+            "id": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "name": "Read-only",
+            "description": "Passes when no statement changes data."
+          },
+          {
+            "id": "https://space.example/criteria/clearer",
+            "kind": "preference",
+            "name": "Clearer",
+            "description": "Which of two answers a colleague would find easier to check."
+          },
+          {
+            "id": "https://space.example/criteria/corrected-query",
+            "kind": "correction",
+            "name": "Corrected query",
+            "description": "A version of the query that answers the question."
+          }
+        ],
+        "admission": {
+          "evaluators": "open",
+          "relations": [
+            "counterparty",
+            "independent"
+          ],
+          "experience": "required",
+          "recorders": [
+            "independent",
+            "counterparty"
+          ],
+          "methods": [
+            "deterministic",
+            "model",
+            "human"
+          ]
+        },
+        "scoring": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "rule": "https://agtp.cc/v3/terms#party-median-1",
+            "window": "P90D",
+            "minParties": 3
+          }
+        ],
+        "log": {
+          "id": "did:web:log.example",
+          "href": "https://log.example"
+        },
+        "decideWithin": "P2D",
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-01T00:00:00Z",
+        "verificationMethod": "did:web:space.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z37Mby6Nai7kUkWUUoeHjKLCmLUGMG98tNb5kCQL6WksYQ36nqLHh4X8WBe1HFsgsnu5Fp3fxBTdZKn76LFHDqL1P"
+      }
+    }
+  },
+  {
+    "name": "sent to a Space it does not name",
+    "reason": "wrong-space",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:c2b5d217-a0a6-8097-a1e0-2ed29ce2e947",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:other.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z247CWbd5fKszwQBR1RHjSQzDKVbMcY2HtM9mU9iErfFBZ5uQfp6qcATB3iuRkRSwQAtBwZY4uJxi9S261Sy7YZmN"
+      }
+    }
+  },
+  {
+    "name": "the experience did not come with it",
+    "reason": "incomplete",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:0e47b9d4-f0d5-821b-a01c-534b0dd74593",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z3wryqMXPb4H9a6bxXetSyh1LH4KCJwPV2bq8wvQQWqikhp1xRQQd3qV2PyQaCAZbMxHLNhopgvFdDTMi5Q8T3qdM"
+      }
+    }
+  },
+  {
+    "name": "the id of an earlier signal, with other content",
+    "reason": "duplicate-id",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:26e5e30f-ee37-8ea7-ae8d-975ca1586d98",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:reviewer.example",
+      "validFrom": "2026-12-20T11:30:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/clearer",
+            "kind": "preference",
+            "value": "better",
+            "against": {
+              "id": "urn:uuid:d2788d71-05ee-8207-ac06-79b67ac5367f",
+              "digest": "sha256:dacb7907f70d5586833ec0e2834197ee517043a041cd44fa71fe8e153fb8c184"
+            }
+          },
+          {
+            "criterion": "https://space.example/criteria/corrected-query",
+            "kind": "correction",
+            "at": {
+              "part": "query"
+            },
+            "reason": "Filter on the year as well as the quarter.",
+            "replacement": {
+              "name": "query",
+              "role": "output",
+              "mediaType": "application/sql",
+              "access": "public",
+              "digest": "sha256:5864af88c2ab2e9b8279f05c206efaa9c79e5ce3b20ccd473aa0a0ae153c6d70",
+              "href": "https://reviewer.example/fixes/1.sql"
+            }
+          }
+        ],
+        "method": {
+          "kind": "human"
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T11:30:00Z",
+        "verificationMethod": "did:web:reviewer.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z4ohtTQYqzPH4JaqcQnfTn16CTseM95pR5juhT9386Tcozb7TQsTyiBmQj26GT8y6GipC2Z9KcDZbv9C7GJRDyMcD"
+      }
+    }
+  },
+  {
+    "name": "evaluator not listed",
+    "reason": "evaluator-not-listed",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:a823542b-1f3c-86a6-a5d0-90519f74992e",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:stranger.example",
+      "validFrom": "2026-12-20T10:30:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 1
+          }
+        ],
+        "method": {
+          "kind": "human"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:30:00Z",
+        "verificationMethod": "did:web:stranger.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z4HYDtRGhvVNN3qwtg6KSDpR6XRGognatmN7DMiUgE11UBSFL6rxn2BuRdCotq8DKrJ26C4U9WJ78TZogupesEaQd"
+      }
+    }
+  },
+  {
+    "name": "criterion the Space does not declare",
+    "reason": "unknown-criterion",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:279b2dfb-71df-8984-adb8-80e551252755",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/style",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z4FYXxbRVJrUMqusEDoiLVf92SmptXHZuEgqMeQWejvvN6HejJpKov6PGRSzXYdWsfnDWtwXCJkPb81XBNQE3M1ny"
+      }
+    }
+  },
+  {
+    "name": "verdict on a score criterion",
+    "reason": "kind-mismatch",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:d8904c42-f62d-8ff7-a6fd-455e3ba3d59f",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z4x9WDvRrzxdFXbKxdpGYMTXjSwp7QTBQ7Kuxgnc48u4uoApF88HvBcmdap1R9mFwFoW3swihWAunMHeHUWGp44AC"
+      }
+    }
+  },
+  {
+    "name": "value outside the scale",
+    "reason": "out-of-scale",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:a6482160-4037-89fa-a838-ef4ebe2e06c9",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z3DpMt8UMTwddyazYK4JRZ4UWkH6gC15Rih1Qmip1ZpiNqqt3cXU9DgV5oMJ6nS5CtFWUzYZpvoJgNDBZdvvgsA6A"
+      }
+    }
+  },
+  {
+    "name": "self-judgment",
+    "reason": "relation-not-accepted",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:66cdddae-9f93-8af0-a55e-e22b403ef739",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "self",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z2BvE18qPwF2R3efKuopBeqau9EdBPfZWMbLL5vJGHT5roUdKtgZFtHzc4t8S9aBebXFa3qp3nFtReFUHE63TMzwD"
+      }
+    }
+  },
+  {
+    "name": "no experience where the Space requires one",
+    "reason": "experience-required",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:4797af24-e648-85a1-afdf-3e18b0773d3e",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z2inDwSuSeksNMgFQ1CXyrDKVE3dfPaBzw3FDtvovSvoHTxBXBzHQQDkrQX1vsqZSq5HP6Y1hKqrjRaGsaVGVZ3mf"
+      }
+    }
+  },
+  {
+    "name": "judging one agent on another agent’s experience",
+    "reason": "experience-mismatch",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:6f1933c1-e389-8cbf-ae24-c5b45daf4adc",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:rival.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z4rMggq7tDBBsESDtrcm9HSFYWHke1obW7zfFJ8AKQAjucT9B5DZJeDyHhNLsnCarfKspC8iFoJpbP3YdkpmHLExA"
+      }
+    }
+  },
+  {
+    "name": "naming another version than the experience does",
+    "reason": "experience-mismatch",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:a26162c4-ed2b-8ead-ac93-32b9a0b55179",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "5.0.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z4NbroL1rFUiqtcHdNGPnnJ5Fx3preq25MCSJ4e9HprofkpcDpPF2f84HbTcxtLjyjGKGeUCFTFGgcT19Vaop7XJK"
+      }
+    }
+  },
+  {
+    "name": "leaving out the version the experience names",
+    "reason": "experience-mismatch",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:0023e9b1-4727-8663-ab14-d10a867a8ac6",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-20T10:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "judgments": [
+          {
+            "criterion": "https://space.example/criteria/accuracy",
+            "kind": "score",
+            "value": 0.9,
+            "uncertainty": 0.05,
+            "samples": 40,
+            "reason": "Two of 40 databases hold several years of orders; the query mixes them. Two more time out."
+          },
+          {
+            "criterion": "https://space.example/criteria/read-only",
+            "kind": "verdict",
+            "value": "pass"
+          }
+        ],
+        "method": {
+          "kind": "deterministic",
+          "evaluator": {
+            "id": "https://judge.example/sql-tests",
+            "version": "2.3.1",
+            "digest": "sha256:6c8f14e2d1ebc53d4cbfb65c3727f230078e674d6d853d461abc85ba845fa2ed"
+          },
+          "repeatable": true
+        },
+        "usage": {
+          "license": "CC-BY-4.0",
+          "training": "allowed"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-20T10:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z4rjM3Au7XdTCeX7yx7P5iXpNprsyt8RBaTHeGuiB6PLQpy7qWQAdyjY8wUp5isq3Jsmo6Bwk2WmjLdhyyghnr8Sf"
+      }
+    }
+  },
+  {
+    "name": "withdrawing a signal by id with the wrong digest",
+    "reason": "supersedes-mismatch",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:74a02e78-52ef-826c-a084-5e6ef2f6e668",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:judge.example",
+      "validFrom": "2026-12-22T09:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [],
+        "supersedes": {
+          "id": "urn:uuid:26e5e30f-ee37-8ea7-ae8d-975ca1586d98",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-22T09:00:00Z",
+        "verificationMethod": "did:web:judge.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z5pg28vZxjx15KFgPPhpZtxNmu1Eb1zyGcPx5VUDvVoCNEa2Ly4gSHryVRCV9KJj59ySVyXqzHFeDzafpNkcM86XE"
+      }
+    }
+  },
+  {
+    "name": "withdrawing somebody else’s signal",
+    "reason": "supersedes-mismatch",
+    "schema": "learning-signal",
+    "document": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://agtp.cc/v3/context.jsonld"
+      ],
+      "id": "urn:uuid:24aa2a06-a05a-814d-ad67-3ec8ad92cb48",
+      "type": [
+        "VerifiableCredential",
+        "LearningSignal"
+      ],
+      "issuer": "did:web:lab.example",
+      "validFrom": "2026-12-22T09:00:00Z",
+      "credentialSubject": {
+        "id": "urn:air:solver.example:sql:agent",
+        "space": "did:web:space.example",
+        "relation": "independent",
+        "experience": {
+          "id": "urn:uuid:a4ff4d44-d89b-859c-a6a9-62d71f40feb5",
+          "digest": "sha256:a7767e69f7bef156b1e264487545dd441c065daf21109afb48286154f7c382f3"
+        },
+        "release": {
+          "version": "4.2.0",
+          "digest": "sha256:264b9b6071ea60ad3cfb3464594fcce632479f623336dc3ab34f96e5220ee334"
+        },
+        "judgments": [],
+        "supersedes": {
+          "id": "urn:uuid:26e5e30f-ee37-8ea7-ae8d-975ca1586d98",
+          "digest": "sha256:36c90922a03feb0c84e3362fb5180a98894cb3d07ad7f39b539dad291d4fbc2d"
+        }
+      },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-jcs-2022",
+        "created": "2026-12-22T09:00:00Z",
+        "verificationMethod": "did:web:lab.example#key-1",
+        "proofPurpose": "assertionMethod",
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          "https://agtp.cc/v3/context.jsonld"
+        ],
+        "proofValue": "z4te85Kcgtj1FNmLUyW5UEysDxMEpz2aJYXt86ErdgZ2igjpr7u82HCy3nbMGBadpb8GMvg2gEbzb6KiNqgA3ax3r"
+      }
+    }
+  }
+]

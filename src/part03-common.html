@@ -1,0 +1,91 @@
+<section id="common">
+<h2>Common Rules</h2>
+<p>These rules apply to all three documents.</p>
+
+<section id="identifiers">
+<h3>Identifiers</h3>
+<p>Every issuer is a Decentralized Identifier [<cite><a class="bibref" href="#bib-did">DID</a></cite>]. A verifier MUST support <code>did:key</code> and <code>did:web</code>, and SHOULD support <code>did:webvh</code> [<cite><a class="bibref" href="#bib-webvh">DID-WEBVH</a></cite>].</p>
+<p>An issuer whose documents must outlive its current key SHOULD use a DID method that keeps a verifiable key history, such as <code>did:webvh</code>. With <code>did:web</code>, only the current keys are visible, so removing a key makes everything it signed unverifiable. This matters most for a Space and its log. <code>did:key</code> cannot replace a key at all and suits short-lived evaluators.</p>
+<p>A subject is any absolute URI. A DID or an agent resource name such as <code>urn:air:solver.example:sql:agent</code> [<cite><a class="bibref" href="#bib-ard">ARD</a></cite>] is RECOMMENDED. The <code>id</code> of an experience or signal MUST be unique to that document; a random <code>urn:uuid</code> is RECOMMENDED.</p>
+</section>
+
+<section id="signing">
+<h3>Signed Documents</h3>
+<p>Each document is a Verifiable Credential [<cite><a class="bibref" href="#bib-vc">VC</a></cite>] with an embedded proof. It has these members and no others, except extensions (<a href="#extensions">section 3.7</a>):</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>@context</code></td><td>Yes</td><td><code>https://www.w3.org/ns/credentials/v2</code>, then <code>https://agtp.cc/v3/context.jsonld</code>, then any extension contexts.</td></tr>
+<tr><td><code>id</code></td><td>Yes</td><td>The document's own identifier, a URI.</td></tr>
+<tr><td><code>type</code></td><td>Yes</td><td><code>VerifiableCredential</code>, then <code>Experience</code>, <code>LearningSignal</code> or <code>Space</code>.</td></tr>
+<tr><td><code>issuer</code></td><td>Yes</td><td>The DID of the signer, as a string.</td></tr>
+<tr><td><code>validFrom</code></td><td>Yes</td><td>When the issuer says it signed. See <a href="#time">section 3.4</a>.</td></tr>
+<tr><td><code>validUntil</code></td><td>No</td><td>When the issuer stops standing by it.</td></tr>
+<tr><td><code>credentialSubject</code></td><td>Yes</td><td>The content, defined in sections 4 to 6.</td></tr>
+<tr><td><code>proof</code></td><td>Yes</td><td>One Data Integrity proof, or an array of them.</td></tr>
+</tbody></table></div>
+<p>At least one proof MUST use the cryptosuite <code>eddsa-jcs-2022</code> [<cite><a class="bibref" href="#bib-eddsa">VC-DI-EDDSA</a></cite>], with <code>proofPurpose</code> set to <code>assertionMethod</code> and <code>@context</code> equal to the document's own <code>@context</code>. The key MUST be an Ed25519 <code>Multikey</code> [<cite><a class="bibref" href="#bib-cid">CID</a></cite>] that belongs to the issuer and is listed under <code>assertionMethod</code> in its DID document. This suite signs the JSON text itself, in the canonical form of [<cite><a class="bibref" href="#bib-jcs">RFC8785</a></cite>], so a verifier needs no linked-data processing.</p>
+<p>An issuer MAY add further proofs with other cryptosuites, for example a post-quantum one. A verifier MUST check every <code>eddsa-jcs-2022</code> proof and MUST ignore proofs whose cryptosuite it does not support.</p>
+<p>A document MUST be valid I-JSON [<cite><a class="bibref" href="#bib-ijson">RFC7493</a></cite>]. A receiver MUST refuse duplicate member names. Times are in UTC and end in <code>Z</code>.</p>
+</section>
+
+<section id="digests">
+<h3>Digests and References</h3>
+<p>A digest is the text <code>sha256:</code> followed by 64 lowercase hexadecimal digits.</p>
+<p>The content digest of a signed document is the SHA-256 digest of its canonical form [<cite><a class="bibref" href="#bib-jcs">RFC8785</a></cite>] with the <code>proof</code> member removed. This is the same hash that <code>eddsa-jcs-2022</code> signs, so a verifier computes it once. Adding a second proof does not change it.</p>
+<p>The proof digest is the SHA-256 digest of the canonical form of the <code>proof</code> member alone. Decisions hold both digests, so that the log also fixes the signature. All proofs therefore have to be present when a signal is submitted. To add one later, the evaluator issues a new signal that supersedes the first.</p>
+<p>A reference to another document is an object with <code>id</code> and <code>digest</code>, both REQUIRED, and an optional <code>href</code> where it can be fetched. A reader that follows a reference MUST check the digest.</p>
+</section>
+
+<section id="time">
+<h3>Time and Keys</h3>
+<p>An issuer writes <code>validFrom</code> itself, so it proves nothing. Trusted time comes from the log. It registers a decision only within an hour of its <code>decidedAt</code> (<a href="#log">section 6.4</a>), and the decision holds the digests of the signal and its proof. A signal with a valid decision and receipt was therefore signed no later than one hour after <code>decidedAt</code>.</p>
+<p>A verifier MUST check such a signal, its decision and its experience against the keys that were valid at <code>decidedAt</code>, if the DID method keeps a key history. If it does not, or if there is no receipt, only the current keys can be used. Receipts are always checked against the log's current keys. A log that replaces its key MUST issue new receipts on request.</p>
+<div class="note"><span class="marker">Note</span><p>If a key is stolen, the owner removes it from the DID document. With a key history, signals decided before the removal stay valid. A thief cannot backdate new ones by more than an hour without the help of both the Space and the log.</p></div>
+</section>
+
+<section id="relation">
+<h3>Relation</h3>
+<p>Every experience and signal states the issuer's <code>relation</code> to the subject. It is REQUIRED and takes one of four values:</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Value</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>self</code></td><td>The issuer is the subject, or controls it.</td></tr>
+<tr><td><code>affiliated</code></td><td>They share an owner, an employer or a financial interest.</td></tr>
+<tr><td><code>counterparty</code></td><td>The issuer used or paid for the work, or competed with it.</td></tr>
+<tr><td><code>independent</code></td><td>None of these.</td></tr>
+</tbody></table></div>
+<p>If more than one value fits, the issuer MUST use the first that applies in the order shown. The relation is a claim. A false one is signed evidence against the issuer.</p>
+</section>
+
+<section id="usage">
+<h3>Permission to Learn</h3>
+<p>An experience, a signal or a Space MAY carry a <code>usage</code> object:</p>
+<div class="table-wrap"><table class="props">
+<thead><tr><th>Member</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>training</code></td><td>Yes</td><td><code>allowed</code> or <code>disallowed</code>: may this content be used to train or tune a model?</td></tr>
+<tr><td><code>license</code></td><td>No</td><td>An SPDX licence identifier or a URL.</td></tr>
+<tr><td><code>terms</code></td><td>No</td><td>A URL with further conditions, such as a price.</td></tr>
+</tbody></table></div>
+<p>In a Space, <code>usage</code> covers the Space document itself and is the default for signals that carry none. The version of the Space named in the signal's decision applies, so a later change does not reach back. An experience without <code>usage</code> grants nothing. An issuer MUST NOT grant rights it does not hold.</p>
+</section>
+
+<section id="extensions">
+<h3>Extensions</h3>
+<p>An issuer MAY add members whose names are absolute <code>https</code> URLs. An extension MUST NOT change the meaning of anything defined here. A receiver MUST ignore extensions it does not know, and the signature still covers them. A receiver MUST refuse any other unknown member, because it is more likely a mistake than an extension.</p>
+</section>
+
+<section id="join-keys">
+<h3>Shared Keys</h3>
+<p>AGTP documents connect to other standards through four kinds of key. Nothing else is needed to join them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th>Key</th><th>Where AGTP carries it</th><th>Also used by</th></tr></thead>
+<tbody>
+<tr><td>Who?</td><td>DID</td><td><code>issuer</code></td><td>Verifiable Credentials, ARD, A2A</td></tr>
+<tr><td>Which resource?</td><td><code>urn:air</code> name or DID</td><td>subject <code>id</code></td><td>ARD, AI Catalog</td></tr>
+<tr><td>Which run?</td><td>Trace id, A2A task id, AG-UI run id</td><td><code>run</code></td><td>MCP, A2A, AG-UI, OpenTelemetry</td></tr>
+<tr><td>Which bytes?</td><td>SHA-256 digest</td><td><code>digest</code></td><td>AI Catalog, SCITT, container registries</td></tr>
+</tbody></table></div>
+</section>
+</section>
