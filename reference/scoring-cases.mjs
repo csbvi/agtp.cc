@@ -12,7 +12,7 @@ export const expand = (c, space) => {
     ...(r.supersedes !== undefined && {supersedes: {id: signals[r.supersedes].id, digest: contentDigest(signals[r.supersedes])}}),
     judgments: r.value === null ? [] : [{criterion, kind: c.kind ?? 'score', value: r.value, ...(r.at && {at: r.at})}]}});
   const entries = c.rows.map((r, i) => ({
-    decision: {decision: 'admitted', seq: i + 1, subject, digest: contentDigest(signals[i]), supersedes: signals[i].credentialSubject.supersedes?.digest, decidedAt: new Date(Date.parse(c.asOf) - r.daysAgo * 86400000).toISOString()},
+    decision: {decision: 'admitted', seq: i + 1, issuer: r.issuer, subject, digest: contentDigest(signals[i]), supersedes: signals[i].credentialSubject.supersedes?.digest, decidedAt: new Date(Date.parse(c.asOf) - r.daysAgo * 86400000).toISOString()},
     ...(!r.missing && {signal: signals[i]})}));
   return {space: document, entries, query: {subject, criterion, asOf: c.asOf, ...(c.selected && {evaluators: parties(c.selected)}), ...(c.open && {window: 'P90D', minParties: 3})}};
 };

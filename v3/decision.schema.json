@@ -27,6 +27,9 @@
     "proofDigest": {
       "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/digest"
     },
+    "issuer": {
+      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/did"
+    },
     "subject": {
       "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/uri"
     },
@@ -61,7 +64,9 @@
       "maxLength": 500
     },
     "decidedAt": {
-      "$ref": "https://agtp.cc/v3/common.schema.json#/$defs/time"
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
     }
   },
   "required": [
@@ -72,6 +77,7 @@
     "signal",
     "digest",
     "proofDigest",
+    "issuer",
     "subject",
     "decision",
     "decidedAt"

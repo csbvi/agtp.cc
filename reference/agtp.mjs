@@ -123,11 +123,11 @@ const seconds = time => Math.floor(Date.parse(time) / 1000);
 export const proofDigest = document => digestBytes(jcs(document.proof));
 // Builds the decision on a signal. `seq` and `decidedAt` come from the Space, `decision` and `reason` from admission.
 export const decide = (space, signal, {seq, decidedAt, decision, reason, detail}) => ({type: 'AGTPDecision', space: space.issuer, rules: contentDigest(space), seq,
-  signal: signal.id, digest: contentDigest(signal), proofDigest: proofDigest(signal), subject: signal.credentialSubject.id,
+  signal: signal.id, digest: contentDigest(signal), proofDigest: proofDigest(signal), issuer: signal.issuer, subject: signal.credentialSubject.id,
   ...(signal.credentialSubject.supersedes && {supersedes: signal.credentialSubject.supersedes.digest}), decision, ...(reason && {reason}), ...(detail && {detail}), decidedAt});
 // Section 7.1, step 2: is this the decision on exactly this signal, signature included?
 export const decisionMatches = (decision, signal) => decision.space === signal.credentialSubject.space && decision.signal === signal.id && decision.digest === contentDigest(signal)
-  && decision.proofDigest === proofDigest(signal) && decision.subject === signal.credentialSubject.id && decision.supersedes === signal.credentialSubject.supersedes?.digest;
+  && decision.proofDigest === proofDigest(signal) && decision.issuer === signal.issuer && decision.subject === signal.credentialSubject.id && decision.supersedes === signal.credentialSubject.supersedes?.digest;
 export const signDecision = (decision, key, kid) => sign1(new Map([[1, ED25519], [3, 'application/json'], [4, Buffer.from(kid)],
   [CLAIMS, new Map([[1, decision.space], [2, decision.signal], [6, seconds(decision.decidedAt)]])]]), new Map(), jcs(decision), key);
 
@@ -210,16 +210,16 @@ export const admissionReason = (signal, space, {experiences = [], earlier, known
   return null;
 };
 // Section 5.6: may this signal be recorded as a reply to `disputed`?
-export const isReply = (signal, disputed) => {
+export const isReply = (signal, disputed, known = new Map()) => {
   const s = signal.credentialSubject, subject = disputed.credentialSubject.id;
   const host = subject.match(/^urn:air:([^:]+):/)?.[1] ?? (subject.startsWith('https://') ? new URL(subject).hostname : undefined);
   const speaks = signal.issuer === subject || host && (signal.issuer === `did:web:${host}` || /^did:webvh:[^:]+:([^:]+)$/.exec(signal.issuer)?.[1] === host);
-  return Boolean(speaks) && s.id === disputed.id && s.space === disputed.credentialSubject.space && s.relation === 'self' && s.release?.digest === contentDigest(disputed)
+  return Boolean(speaks) && !known.has(signal.id) && s.id === disputed.id && s.space === disputed.credentialSubject.space && s.relation === 'self' && s.release?.digest === contentDigest(disputed)
     && !s.supersedes && s.judgments.length === 1 && s.judgments[0].kind === 'verdict' && s.judgments[0].criterion === 'https://agtp.cc/v3/terms#fair-judgment';
 };
 
 // --- The default scoring rule, party-median-1 (section 7.2) ------------------------------------------
-// `entries` holds one {decision, signal} per decision; `signal` is absent when the Space no longer serves it.
+// `entries` holds one {decision, signal} per decision; `signal` is absent when the Space does not serve one that matches the decision.
 // A reader can replace the Space's `evaluators`, `window` and `minParties`. An open Space leaves them all to the reader.
 export const partyMedian = (space, entries, {subject, criterion, asOf, release, evaluators, window, minParties}) => {
   const rules = space.credentialSubject, setting = rules.scoring.find(s => s.criterion === criterion), list = evaluators ?? rules.admission.evaluators;
@@ -227,14 +227,15 @@ export const partyMedian = (space, entries, {subject, criterion, asOf, release, 
   if (list === 'open' || !window || !(minParties >= 3)) fail('The reader has to choose evaluators, a window and minParties');
   const end = Date.parse(asOf), start = end - Number(window.slice(1, -1)) * 86400000;
   const upTo = entries.filter(e => Date.parse(e.decision.decidedAt) <= end).sort((a, b) => a.decision.seq - b.decision.seq), admitted = upTo.filter(e => e.decision.decision === 'admitted');
-  const replaced = new Set(admitted.map(e => e.decision.supersedes).filter(Boolean)), votes = new Map(), experiences = new Set();
+  const replacedBy = new Map(admitted.map(e => [`${e.decision.supersedes} ${e.decision.issuer} ${e.decision.subject}`, e])), votes = new Map(), experiences = new Set();
   let missing = 0;
   for (const {decision, signal} of admitted) {
-    if (decision.subject !== subject || replaced.has(decision.digest) || Date.parse(decision.decidedAt) <= start) continue;
+    const party = list.find(p => p.issuers.includes(decision.issuer))?.id;
+    if (decision.subject !== subject || !party || replacedBy.has(`${decision.digest} ${decision.issuer} ${subject}`) || Date.parse(decision.decidedAt) <= start) continue;
     if (!signal) { missing++; continue; }
-    const s = signal.credentialSubject, party = list.find(p => p.issuers.includes(signal.issuer))?.id;
+    const s = signal.credentialSubject;
     if (signal.validUntil && Date.parse(signal.validUntil) <= end) continue;
-    if (!['counterparty', 'independent'].includes(s.relation) || !party || release && release.digest !== s.release?.digest) continue;
+    if (!['counterparty', 'independent'].includes(s.relation) || release && release.digest !== s.release?.digest) continue;
     const j = s.judgments.find(j => j.criterion === criterion && !j.at);
     if (!j || !['score', 'verdict'].includes(j.kind) || j.value === 'inconclusive') continue;
     if (!votes.has(party)) votes.set(party, new Map());

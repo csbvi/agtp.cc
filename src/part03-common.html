@@ -33,15 +33,15 @@
 <h3>Digests and References</h3>
 <p>A digest is the text <code>sha256:</code> followed by 64 lowercase hexadecimal digits.</p>
 <p>The content digest of a signed document is the SHA-256 digest of its canonical form [<cite><a class="bibref" href="#bib-jcs">RFC8785</a></cite>] with the <code>proof</code> member removed. This is the same hash that <code>eddsa-jcs-2022</code> signs, so a verifier computes it once. Adding a second proof does not change it.</p>
-<p>The proof digest is the SHA-256 digest of the canonical form of the <code>proof</code> member alone. Decisions hold both digests, so that the log also fixes the signature.</p>
+<p>The proof digest is the SHA-256 digest of the canonical form of the <code>proof</code> member alone. Decisions hold both digests, so that the log also fixes the signature. All proofs therefore have to be present when a signal is submitted. To add one later, the evaluator issues a new signal that supersedes the first.</p>
 <p>A reference to another document is an object with <code>id</code> and <code>digest</code>, both REQUIRED, and an optional <code>href</code> where it can be fetched. A reader that follows a reference MUST check the digest.</p>
 </section>
 
 <section id="time">
 <h3>Time and Keys</h3>
-<p>An issuer writes <code>validFrom</code> itself, so it proves nothing. Trusted time comes from the log. It registers a decision only within an hour of its <code>decidedAt</code> (<a href="#log">section 6.4</a>), and the decision holds the digests of the signal and its proof. A signal with a valid decision and receipt was therefore signed no later than <code>decidedAt</code>.</p>
+<p>An issuer writes <code>validFrom</code> itself, so it proves nothing. Trusted time comes from the log. It registers a decision only within an hour of its <code>decidedAt</code> (<a href="#log">section 6.4</a>), and the decision holds the digests of the signal and its proof. A signal with a valid decision and receipt was therefore signed no later than one hour after <code>decidedAt</code>.</p>
 <p>A verifier MUST check such a signal, its decision and its experience against the keys that were valid at <code>decidedAt</code>, if the DID method keeps a key history. If it does not, or if there is no receipt, only the current keys can be used. Receipts are always checked against the log's current keys. A log that replaces its key MUST issue new receipts on request.</p>
-<div class="note"><span class="marker">Note</span><p>If a key is stolen, the owner removes it from the DID document. With a key history, signals decided before the removal stay valid. A thief cannot backdate new ones without the help of both the Space and the log.</p></div>
+<div class="note"><span class="marker">Note</span><p>If a key is stolen, the owner removes it from the DID document. With a key history, signals decided before the removal stay valid. A thief cannot backdate new ones by more than an hour without the help of both the Space and the log.</p></div>
 </section>
 
 <section id="relation">

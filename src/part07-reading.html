@@ -6,7 +6,7 @@
 <p>Before relying on a signal, a reader MUST complete these steps and stop at the first that fails:</p>
 <ol>
 <li>Check the document against the <a href="https://agtp.cc/v3/learning-signal.schema.json">schema</a> and the rules in <a href="#signing">section 3.2</a>.</li>
-<li>Check the statement's signature against the Space's keys, and its CWT claims against the decision. Check that <code>space</code> is the Space the signal names, that <code>signal</code>, <code>digest</code>, <code>proofDigest</code>, <code>subject</code> and <code>supersedes</code> match the signal, and that the decision is <code>admitted</code>.</li>
+<li>Check the statement's signature against the Space's keys, and its CWT claims against the decision. Check that <code>space</code> is the Space the signal names, that <code>signal</code>, <code>digest</code>, <code>proofDigest</code>, <code>issuer</code>, <code>subject</code> and <code>supersedes</code> match the signal, and that the decision is <code>admitted</code>.</li>
 <li>Check the receipt against the keys of the log that the Space names. Check that <code>decidedAt</code> is not later than the receipt's <code>iat</code>.</li>
 <li>Resolve the issuer's DID and check the signal's proof with the keys given by <a href="#time">section 3.4</a>.</li>
 <li>Check that <code>validUntil</code> has not passed and that no admitted signal supersedes this one.</li>
@@ -21,7 +21,7 @@
 <p>The input is a subject, a criterion of kind <code>score</code> or <code>verdict</code>, a chosen time, one version of the Space, and every decision whose <code>decidedAt</code> is not later than the chosen time. The version is the one named by the last of those decisions, unless the reader picks another. A reader can also limit the score to one <code>release</code>, compared by <code>digest</code>, or use its own list of parties, window and <code>minParties</code>.</p>
 <ol>
 <li>Take the admitted signals about the subject whose <code>decidedAt</code> is within the window that ends at the chosen time. The start of the window is excluded and its end is included.</li>
-<li>Leave out signals that are superseded by another signal admitted no later than the chosen time, signals whose <code>validUntil</code> is not after the chosen time, and signals whose relation is <code>self</code> or <code>affiliated</code>.</li>
+<li>Leave out signals that are superseded. A signal is superseded if a decision that admits another signal, no later than the chosen time, has its digest in <code>supersedes</code> and the same <code>issuer</code> and <code>subject</code>. Also leave out signals whose <code>validUntil</code> is not after the chosen time, and signals whose relation is <code>self</code> or <code>affiliated</code>.</li>
 <li>From each, take the first judgment on the criterion that has no <code>at</code>. A <code>pass</code> counts as 1 and a <code>fail</code> as 0. Leave out <code>inconclusive</code>.</li>
 <li>Group the values by party. Leave out issuers that belong to no party on the list.</li>
 <li>If a party judged the same experience more than once, keep only the value with the highest <code>seq</code>. For signals without an experience, use the release digest instead.</li>
@@ -38,9 +38,9 @@
 <h3>Scores</h3>
 <p>A score is a JSON object that says how it was computed, so that anyone can repeat it.</p>
 <div class="example" data-title="A score from three parties and two experiences"><!--JSON:v3/examples/score.json--></div>
-<p><code>low</code> and <code>high</code> are the lowest and highest party votes. When there are too few parties, <code>value</code>, <code>low</code> and <code>high</code> are absent. <code>rules</code> is the version of the Space that was used, and <code>evaluators</code> is the reader's own list, if it used one. <code>missing</code> counts admitted signals about the subject, inside the window and not superseded, that the Space no longer serves. They could have changed the result.</p>
+<p><code>low</code> and <code>high</code> are the lowest and highest party votes. When there are too few parties, <code>value</code>, <code>low</code> and <code>high</code> are absent. <code>rules</code> is the version of the Space that was used, and <code>evaluators</code> is the reader's own list, if it used one. <code>missing</code> counts the admitted signals about the subject, from parties on the list, inside the window and not superseded, for which the Space serves no signal that matches the decision. They could have changed the result.</p>
 <p>Anyone who shows a score to people or passes it to an agent MUST also give the Space, the criterion and the number of parties, and MUST say so if any signals are missing. Scores from different Spaces or criteria MUST NOT be merged into one number and presented as an AGTP score.</p>
-<p>A score object is not signed. Its authority comes from being repeatable. To publish it under a name, put it inside a signed container, such as the ARD trust manifest in <a href="#adapter-ard">Appendix A.4</a>.</p>
+<p>A score object is not signed. Its authority comes from being repeatable. It is final one hour after <code>asOf</code>, when the log no longer accepts decisions from before that time. To publish it under a name, put it inside a signed container, such as the ARD trust manifest in <a href="#adapter-ard">Appendix A.4</a>.</p>
 </section>
 
 <section id="choosing">

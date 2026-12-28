@@ -6,6 +6,7 @@
   "signal": "urn:uuid:26e5e30f-ee37-8ea7-ae8d-975ca1586d98",
   "digest": "sha256:36c90922a03feb0c84e3362fb5180a98894cb3d07ad7f39b539dad291d4fbc2d",
   "proofDigest": "sha256:45fbca61cff892f267a207745956d956d85d90c0857453b136f61cd54e1386ae",
+  "issuer": "did:web:judge.example",
   "subject": "urn:air:solver.example:sql:agent",
   "decision": "admitted",
   "decidedAt": "2026-12-20T10:00:30Z"

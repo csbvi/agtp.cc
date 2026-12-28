@@ -2738,6 +2738,13 @@
         "experience": "e1",
         "daysAgo": 1,
         "missing": true
+      },
+      {
+        "issuer": "did:web:p9.example",
+        "value": 0,
+        "experience": "e1",
+        "daysAgo": 1,
+        "missing": true
       }
     ],
     "asOf": "2026-12-28T00:00:00Z",
@@ -2748,6 +2755,100 @@
       "parties": 3,
       "experiences": 1,
       "missing": 2
+    }
+  },
+  {
+    "name": "a Space cannot erase a signal with a withdrawal from another issuer",
+    "parties": 4,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.9,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.9,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.9,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 0.1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p9.example",
+        "value": null,
+        "experience": "e1",
+        "daysAgo": 1,
+        "supersedes": 3,
+        "missing": true
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.9,
+      "low": 0.1,
+      "high": 0.9,
+      "parties": 4,
+      "experiences": 1,
+      "missing": 0
+    }
+  },
+  {
+    "name": "a withdrawal the Space does not show counts as missing",
+    "parties": 4,
+    "rows": [
+      {
+        "issuer": "did:web:p0.example",
+        "value": 0.9,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p1.example",
+        "value": 0.9,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p2.example",
+        "value": 0.9,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": 0.1,
+        "experience": "e1",
+        "daysAgo": 1
+      },
+      {
+        "issuer": "did:web:p3.example",
+        "value": null,
+        "experience": "e1",
+        "daysAgo": 1,
+        "supersedes": 3,
+        "missing": true
+      }
+    ],
+    "asOf": "2026-12-28T00:00:00Z",
+    "expected": {
+      "value": 0.9,
+      "low": 0.9,
+      "high": 0.9,
+      "parties": 3,
+      "experiences": 1,
+      "missing": 1
     }
   },
   {

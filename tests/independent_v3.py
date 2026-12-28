@@ -83,13 +83,13 @@ def verify_decision(raw, space, log):
 def score(case):
     """The party-median-1 rule written from the text of section 7.2."""
     end = instant(case['asOf'])
-    withdrawn = {r['supersedes'] for r in case['rows'] if 'supersedes' in r and r['daysAgo'] >= 0}
+    withdrawn = {r['supersedes'] for r in case['rows'] if 'supersedes' in r and r['daysAgo'] >= 0 and case['rows'][r['supersedes']]['issuer'] == r['issuer']}
     votes, missing = {}, 0
     for i, r in enumerate(case['rows']):
         party = int(r['issuer'].split(':p')[1].split('.')[0])
         listed = party < case['parties'] and (party in case['selected'] if 'selected' in case else True)
         fresh = end - timedelta(days=90) < end - timedelta(days=r['daysAgo']) <= end
-        if fresh and i not in withdrawn and r.get('missing'):
+        if listed and fresh and i not in withdrawn and r.get('missing'):
             missing += 1
             continue
         if not listed or not fresh or i in withdrawn or r['value'] in (None, 'inconclusive') or 'at' in r:
@@ -125,7 +125,7 @@ def main():
         decision, registered = verify_decision(bytes.fromhex(item['transparent']), log['space'], log['log'])
         assert decision == item['decision'] and decision['seq'] == i + 1 and registered == item['registered']
         assert valid('decision', decision) and decision['digest'] == digest(jcs(bare(signal))) and decision['signal'] == signal['id']
-        assert decision['proofDigest'] == digest(jcs(signal['proof'])) and decision['subject'] == signal['credentialSubject']['id']
+        assert decision['proofDigest'] == digest(jcs(signal['proof'])) and decision['issuer'] == signal['issuer'] and decision['subject'] == signal['credentialSubject']['id']
         assert decision.get('supersedes') == signal['credentialSubject'].get('supersedes', {}).get('digest')
         assert decision['rules'] == digest(jcs(bare(load('examples/space.json'))))
         assert valid('item', {'signal': signal}) and valid('item', {'statement': base64.urlsafe_b64encode(bytes.fromhex(item['transparent'])).decode().rstrip('=')})

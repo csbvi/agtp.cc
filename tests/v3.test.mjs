@@ -78,6 +78,7 @@ test('admission gives the documented reason for each refused signal, and none fo
 test('only the party that was judged can reply, and it can withdraw the reply', () => {
   const reply = example('reply'), disputed = example('signal'), by = issuer => ({...reply, issuer});
   assert(agtp.isReply(reply, disputed));
+  assert(!agtp.isReply(reply, disputed, new Map([[reply.id, 'sha256:other']])), 'an id already used here');
   assert(agtp.isReply(by('did:webvh:QmScid:solver.example'), disputed));
   for (const issuer of ['did:web:rival.example', 'did:web:solver.example:users:x', 'did:web:sub.solver.example', 'did:web:solver.example.evil', 'did:webvh:QmScid:solver.example:users:x']) assert(!agtp.isReply(by(issuer), disputed), issuer);
   assert(!agtp.isReply(reply, example('signal-human')));
@@ -123,7 +124,7 @@ test('scoring vectors, and the 2.1 comparison quoted in section 7.2', () => {
 test('an independent Python implementation agrees on every file', () => {
   const run = spawnSync('.test-venv/bin/python', ['tests/independent_v3.py'], {encoding: 'utf8'});
   assert.equal(run.status, 0, run.stderr);
-  assert.deepEqual(JSON.parse(run.stdout), {examples: 9, signing: 6, commitments: 4, decisions: 5, scoring: 18, invalid: 26});
+  assert.deepEqual(JSON.parse(run.stdout), {examples: 9, signing: 6, commitments: 4, decisions: 5, scoring: 20, invalid: 26});
 });
 
 test('the JSON-LD context defines every member the examples use', async () => {
